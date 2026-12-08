@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
 import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
-import { DRAW } from '@/lib/bj';
+import { DRAW, gearGroups, gearSteps } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
 import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -61,12 +61,14 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   }, []);
 
   setUnits(prefs.units);
-  const c = useMemo(() => { setUnits(prefs.units); return calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } }); }, [id, s, prefs.units]);
+  const c = useMemo(() => { setUnits(prefs.units); return calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } }, prefs.gear); }, [id, s, prefs.units, prefs.gear]);
   const st = c.st;
   const L = useMemo(() => { setUnits(prefs.units); return lines(c); }, [c, prefs.units]);
   const ctx = buildCtx(id, c, prefs.units);
   const act = activeSwaps(c);
-  const steps: string[][] = st.steps(ctx);
+  const steps: string[][] = gearSteps(st.steps(ctx), c.gear);
+  const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
+  const gearVal = (g: any) => (prefs.gear || {})[g.k] && g.opts.some((o: any) => o.k === prefs.gear[g.k]) ? prefs.gear[g.k] : (g.opts.find((o: any) => o.rec) || g.opts[0]).k;
 
   const change = (patch: Partial<S>, anim = false) => {
     setS((prev: S) => normalize(id, { ...prev, ...patch }));
@@ -122,7 +124,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   /* ----- derived text ----- */
   const bake = c.b0 + '–' + c.b1 + ' min', unitWord = r.batch === 'pan' ? 'pan' : r.perBase;
   const heatL = r.heat || (r.perBase === 'griddle batch' ? 'griddle' : 'oven'), chillL = r.chillL || (id === 'pancakes' || id === 'muffins' || id === 'waffles' ? 'rest' : 'chill');
-  const stats: [string, string][] = [[tempShort(st.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
+  const stats: [string, string][] = [[tempShort(c.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
   const svg = DRAW[id](st, c.s, r);
   const g = (k: string) => c.ing[k] || 0, fl = g('flour');
   const fat = g('butter') * .81 + g('shortening') + g('oil') + g('coconut'), sug = g('white') + g('brown'), egg = g('egg') * 50 + g('yolk') * 18;
@@ -173,6 +175,10 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               <div className="q"><h3>Pan</h3><Seg label="Pan" value={c.s.pan} onPick={k => change({ pan: k }, true)} opts={Object.entries(r.pans).map(([k, v]: any) => [k, <>{v.l}<small>{v.s}</small></>])} />
                 <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
             )}
+            <div className="q kitq"><h3>Your kitchen <small>Pick what you actually have. The temperature, timing and method adjust to match.</small></h3>
+              {gearG.map((g: any) => <div key={g.k} className="kitrow"><span className="kitl">{g.l}</span><Seg label={g.l} value={gearVal(g)} onPick={k => pickGear(g.k, k)} opts={g.opts.map((o: any) => [o.k, <>{o.l}{o.rec && <small>Recommended</small>}</>])} /></div>)}
+              {c.gear.changed && <p className="kitsum">Adjusted for your kitchen: <b>{tempShort(c.temp)}</b>, {bake}. <a href="#recipe">See the changes in the method ↓</a></p>}
+            </div>
             <div className="q"><h3>Swaps and pantry</h3>
               {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => trySw(gk, swapFor(gk, c) ? '' : PANTRY[gk][1](st))}>{PANTRY[gk][0]}</button>)}</div>}
               <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
@@ -214,7 +220,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <div className="meta">
           <span>Makes <b>{c.pieces} {r.unit}</b>{r.batch === 'pan' ? ` (${r.pans[c.s.pan].l}${c.s.pans > 1 ? ' ×' + c.s.pans : ''})` : ''}</span>
           {c.piece ? <span><b>{c.piece} g</b> each</span> : null}
-          <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(st.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
+          <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(c.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
           {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
         </div>
         <div className="rgrid">
@@ -244,6 +250,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           </div>
           <div className="card"><h3>Method</h3>
             {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
+            {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
             <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
@@ -272,13 +279,13 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <h2 style={{ marginTop: 44 }}>Meet this recipe’s cast</h2>
         <div className="cast">{r.cast.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
         <div className="two">
-          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">{r.timeline ? <>Minute by minute for your {st.t.toLowerCase()} {r.full} at {tempShort(st.temp)}, {c.b0}–{c.b1} minutes for the size you picked.</> : <>What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</>}</p>
+          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">{r.timeline ? <>Minute by minute for your {st.t.toLowerCase()} {r.full} at {tempShort(c.temp)}, {c.b0}–{c.b1} minutes for the size you picked.</> : <>What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</>}</p>
             {r.timeline ? <ol className="oven tl">{r.timeline.map(([at, f, h, p]: [number, number | null, string, string], j: number) => {
               const mid = (c.b0 + c.b1) / 2, lab = at === 0 ? 'Minute 0' : at < 1 ? `Minute ${Math.max(1, Math.round(at * mid))}` : at === 1 ? `${c.b0}–${c.b1} min` : 'After';
               const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';
               return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{h}</h3><p>{p}</p></div></li>; })}</ol>
               : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol>}</div>
-          <div><h2>Hardware</h2><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
+          <div><h2>Recommended gear</h2><p className="lede2">Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts to what you’ve got.</p><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
         </div>
       </div></section>

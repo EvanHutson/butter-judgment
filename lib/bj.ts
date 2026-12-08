@@ -14,3 +14,6 @@ export const calc: (id: string, s: any) => any = e.calc, lines: (c: any) => any[
 export const DRAW: Record<string, (st: any, s: any, r: any) => string> = g.DRAW;
 export const H1: Record<string, string> = c.H1, buildCtx: (id: string, c: any, u: string) => any = c.buildCtx, activeSwaps: (c: any) => any[] = c.activeSwaps,
   allergens: (c: any) => string = c.allergens, pantryFor: (c: any) => string[] = c.pantryFor;
+import * as GR from './gear.js';
+const gr = GR as any;
+export const GEAR: Record<string, any> = gr.GEAR, gearGroups: (id: string, style?: string) => { k: string; l: string; opts: { k: string; l: string; rec: boolean }[] }[] = gr.gearGroups, applyGear: any = gr.applyGear, gearSteps: (st: string[][], G: any) => string[][] = gr.gearSteps;

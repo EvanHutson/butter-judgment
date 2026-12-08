@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
-export type Prefs = { units: 'us' | 'metric'; level: 'beginner' | 'comfortable' | 'confident'; sciHidden: boolean; showWhy: boolean };
-const DEF: Prefs = { units: 'us', level: 'comfortable', sciHidden: false, showWhy: false };
+export type Prefs = { units: 'us' | 'metric'; level: 'beginner' | 'comfortable' | 'confident'; sciHidden: boolean; showWhy: boolean; gear: Record<string, string> };
+const DEF: Prefs = { units: 'us', level: 'comfortable', sciHidden: false, showWhy: false, gear: {} };
 const KEY = 'bj-prefs';
 function read(): Prefs { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return DEF; } }
 export function usePrefs(): [Prefs, (p: Partial<Prefs>) => void] {

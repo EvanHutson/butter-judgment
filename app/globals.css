@@ -454,3 +454,11 @@ i.lock{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;tex
 }
 .boxcount{font-family:var(--font-body);font-size:14px;font-weight:800;opacity:.6;margin-left:6px}
 .bakelog{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14.5px}.bakelog .when{opacity:.65;font-size:13px}.bakelog .st{color:#c98800}.lognote{opacity:.8}
+/* Your kitchen picker */
+.kitq h3 small{display:block;font-family:inherit;font-weight:400;font-size:.85rem;opacity:.75;margin-top:2px}
+.kitrow{display:grid;grid-template-columns:8.5rem 1fr;gap:10px;align-items:center;margin-top:8px}
+.kitl{font-weight:700;font-size:.9rem}
+.kitrow .seg{flex-wrap:wrap}
+.kitsum{margin-top:10px;font-size:.9rem}
+.kitnote ul{margin:6px 0 0;padding-left:1.1em}.kitnote li{margin:4px 0}
+@media (max-width:560px){.kitrow{grid-template-columns:1fr;gap:4px}}
