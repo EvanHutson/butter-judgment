@@ -9,7 +9,8 @@ export const R: Record<string, any> = d.R, AX: Record<string, any> = d.AX, SW: R
 export const calc: (id: string, s: any) => any = e.calc, lines: (c: any) => any[] = e.lines, normalize: (id: string, s: any) => any = e.normalize,
   setUnits: (u: string) => void = e.setUnits, swapFor: (g: string, c: any) => any = e.swapFor, groupPresent: (g: string, c: any) => boolean = e.groupPresent,
   tempTxt: (t: any) => string = e.tempTxt, tempShort: (t: any) => string = e.tempShort, fmtMin: (m: number) => string = e.fmtMin, AXW: (ax: string[], v: number) => string = e.AXW,
-  setupTags: (c: any) => string[] = e.setupTags, swSig: (c: any) => string = e.swSig;
+  setupTags: (c: any) => string[] = e.setupTags, swSig: (c: any) => string = e.swSig, swapCount: (c: any) => number = e.swapCount,
+  DIETS: Record<string, { l: string; groups: Record<string, string[]> }> = e.DIETS, dietSw: (c: any, k: string) => { sw: Record<string, string>; missing: string[]; possible: boolean } = e.dietSw, dietOn: (c: any, k: string) => boolean = e.dietOn, SUGARS: string[] = e.SUGARS;
 export const DRAW: Record<string, (st: any, s: any, r: any) => string> = g.DRAW;
 export const H1: Record<string, string> = c.H1, buildCtx: (id: string, c: any, u: string) => any = c.buildCtx, activeSwaps: (c: any) => any[] = c.activeSwaps,
   allergens: (c: any) => string = c.allergens, pantryFor: (c: any) => string[] = c.pantryFor;

@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
   const { plan } = await req.json().catch(() => ({ plan: 'yearly' }));
   const price = plan === 'monthly' ? process.env.STRIPE_PRICE_MONTHLY! : process.env.STRIPE_PRICE_YEARLY!;
-  const { data: sub } = await sb.from('subscriptions').select('stripe_customer_id,status').eq('user_id', user.id).maybeSingle();
+  const { data: sub } = await sb.from('subscriptions').select('stripe_customer_id,stripe_subscription_id,status').eq('user_id', user.id).maybeSingle();
   if (sub && ['active', 'trialing'].includes(sub.status)) return Response.json({ error: 'You’re already on Lab Pro.' }, { status: 409 });
   let customer = sub?.stripe_customer_id as string | undefined;
   if (!customer) {
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const base = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
   const session = await stripe().checkout.sessions.create({
     mode: 'subscription', customer, line_items: [{ price, quantity: 1 }], client_reference_id: user.id,
-    subscription_data: { metadata: { user_id: user.id } }, allow_promotion_codes: true,
+    subscription_data: { metadata: { user_id: user.id }, ...(sub?.stripe_subscription_id ? {} : { trial_period_days: 7 }) }, allow_promotion_codes: true,
     success_url: `${base}/account?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${base}/pro`,
   });
   return Response.json({ url: session.url });

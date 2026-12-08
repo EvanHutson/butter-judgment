@@ -17,15 +17,17 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     try { const ok = await syncFromStripe(user.id, sp.session_id); if (!ok && sp.sync) syncNote = 'We couldn’t find a Lab Pro subscription for this account.'; }
     catch (e: any) { console.error('[stripe] sync failed', e?.message); syncNote = 'We couldn’t check your subscription just now. Try again in a minute.'; }
   }
-  const [{ data: profile }, { data: sub }, { data: score }, { data: revs }] = await Promise.all([
+  const [{ data: profile }, { data: sub }, { data: score }, { data: revs }, { data: box }, { data: logs }] = await Promise.all([
     sb.from('profiles').select('first_name,level').eq('id', user.id).maybeSingle(),
     sb.from('subscriptions').select('status,plan,current_period_end').eq('user_id', user.id).maybeSingle(),
     sb.from('judge_scores').select('*').eq('user_id', user.id).maybeSingle(),
     sb.from('reviews').select('id,recipe,stars,body,tags,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }),
+    sb.from('saved_recipes').select('id,recipe,name,setup,notes,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }),
+    sb.from('bake_logs').select('id,saved_id,recipe,baked_on,result,notes').eq('user_id', user.id).order('baked_on', { ascending: false }).limit(30),
   ]);
   return (
     <section className="band"><div className="wrap acct">
-      <AccountPanel email={user.email || ''} profile={profile} sub={sub} score={score} revs={revs || []} stripe={features.stripe()} justPaid={!!sp.session_id} syncNote={syncNote} />
+      <AccountPanel email={user.email || ''} profile={profile} sub={sub} score={score} revs={revs || []} box={box || []} logs={logs || []} stripe={features.stripe()} justPaid={!!sp.session_id} syncNote={syncNote} />
     </div></section>
   );
 }

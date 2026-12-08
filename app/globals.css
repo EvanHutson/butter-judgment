@@ -419,3 +419,38 @@ a{color:inherit}
 .cathead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}.cathead h1{font-size:clamp(38px,6vw,64px);margin:8px 0}
 .catart{width:100%;max-width:380px;justify-self:center}.catcount{font-weight:800;font-size:18px;margin:12px 0 0}
 @media(max-width:760px){.cathead{grid-template-columns:minmax(0,1fr)}.catart{max-width:280px}}
+
+/* ---- Lab Pro features ---- */
+.protools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.protools .btn{min-height:40px;padding:0 14px;font-size:14px}
+i.lock{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:#2a1a10;color:#FFD23F;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.diets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.diets b{margin-right:4px;font-size:14px}
+.diets button{min-height:38px;padding:0 12px;border:2px solid #2a1a10;border-radius:999px;background:#fff;color:#2a1a10;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.diets button[aria-pressed=true]{background:var(--by);box-shadow:2px 2px 0 #2a1a10}.diets button:disabled{opacity:.4;cursor:not-allowed}
+.dietnote{font-size:13.5px;margin:8px 0 0;color:var(--soft)}
+.upsell{margin-top:12px;border:2.5px solid #2a1a10;border-radius:16px;background:#FFF4C9;color:#2a1a10;padding:14px 16px;box-shadow:4px 4px 0 #2a1a10}
+.upsell-top{display:flex;align-items:center;gap:8px}.upsell-top b{flex:1}.upsell p{margin:6px 0 10px;font-size:14.5px;line-height:1.5}
+.upsell .btn{display:inline-flex;text-decoration:none}.upsell-x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#2a1a10}
+.probadge{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:#2a1a10;color:#FFD23F;border-radius:999px;padding:3px 9px}
+.savebox{display:grid;gap:10px;border:2px dashed var(--line2);border-radius:14px;padding:14px;margin:0 0 12px}
+.savebox label{display:grid;gap:4px;font-weight:700;font-size:14px}.savebox input,.savebox textarea{font:inherit;border:2px solid #2a1a10;border-radius:10px;padding:8px 10px;background:#fff;color:#2a1a10}.savebox textarea{min-height:70px}
+.kitchen{position:fixed;inset:0;z-index:1000;background:#FFF8E6;color:#2a1a10;display:flex;flex-direction:column;outline:none}
+.k-top{display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);border-bottom:2.5px solid #2a1a10;background:#FFD23F}.k-top b{flex:1;font-family:var(--font-display);font-size:20px}.k-awake{font-size:13px;font-weight:700}
+.k-prog{height:8px;background:#f0e2bd}.k-prog i{display:block;height:100%;background:#2a1a10;transition:width .2s}
+.k-body{flex:1;overflow:auto;padding:clamp(20px,5vw,60px);max-width:900px;width:100%;margin:0 auto}
+.k-n{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px;margin:0 0 6px}.k-body h2{font-size:clamp(30px,5vw,48px);margin:0 0 16px}
+.k-text{font-size:clamp(22px,3.2vw,30px);line-height:1.45;margin:0}.k-why{font-size:18px;line-height:1.5;margin-top:20px;opacity:.8}
+.k-timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}.k-timer span{font-family:var(--font-display);font-size:56px;min-width:3.5ch}.k-timer span.done{color:#c8402c}
+.k-ings{list-style:none;padding:0;font-size:clamp(19px,2.6vw,24px);line-height:1.6}.k-ings input{width:22px;height:22px;accent-color:#2a1a10}
+.k-nav{display:flex;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,40px);border-top:2.5px solid #2a1a10;background:#fff}.k-nav .btn{min-height:56px;padding:0 26px;font-size:18px}
+@page{margin:.6in}
+@media print{
+ body>*:not(main){display:none!important}
+ main section:not(#recipe),main .adslot,.kitchen{display:none!important}
+ #recipe{background:#fff!important;color:#000!important;padding:0!important}
+ #recipe .card{border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important}
+ #recipe .acts,#recipe .protools,#recipe .savebox,#recipe .report,#recipe .upsell,#recipe .toast,#recipe .fmsg,#recipe .before,#recipe .ck,#recipe .btn,#recipe .dietnote,#recipe .allergen{display:none!important}
+ #recipe .rgrid{grid-template-columns:1fr 1.5fr!important;gap:24px!important}#recipe *{color:#000!important}#recipe .tag{border:1px solid #000}
+ #recipe .wrap::after{content:"Better bakes start with Butter Judgment · butterjudgment.com";display:block;margin-top:18px;font-size:11px}
+}
+.boxcount{font-family:var(--font-body);font-size:14px;font-weight:800;opacity:.6;margin-left:6px}
+.bakelog{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14.5px}.bakelog .when{opacity:.65;font-size:13px}.bakelog .st{color:#c98800}.lognote{opacity:.8}

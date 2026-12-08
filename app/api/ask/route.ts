@@ -3,7 +3,7 @@ import { supabaseServer } from '@/lib/supabase/server';
 import { R } from '@/lib/bj';
 
 export const runtime = 'nodejs';
-const FREE = 5, PRO = 50;
+const FREE = 3, PRO = 50;
 const LEVELS = ['beginner', 'comfortable', 'confident'];
 
 export async function POST(req: Request) {

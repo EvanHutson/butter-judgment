@@ -32,8 +32,8 @@ export default function ProPanel({ live }: { live: boolean }) {
         <div className="bill" role="radiogroup" aria-label="Billing">{(['yearly', 'monthly'] as const).map(b => <button key={b} role="radio" aria-checked={bill === b} onClick={() => setBill(b)}>{b === 'yearly' ? 'Yearly' : 'Monthly'}</button>)}</div>
         <div className="amount">{bill === 'yearly' ? <>$39<small> / year</small></> : <>$5.99<small> / month</small></>}</div>
         <p className="pnote">{bill === 'yearly' ? 'About $3.25 a month · save 46% vs monthly' : 'Billed monthly · switch to yearly any time'}</p>
-        <ul><li>50 Ask the Butter Judge questions a day</li><li>Saved settings and a bake log</li><li>Every new lab, no ads</li></ul>
-        {live ? <><button className="btn main" style={{ width: '100%', marginTop: 8 }} disabled={busy} onClick={checkout}>{user ? 'Start Lab Pro' : 'Sign in to start Lab Pro'}</button><p className="pnote">Cancel online any time from your account.</p></> : <p className="pnote">Opening soon. Join the waitlist for the first invites.</p>}
+        <ul><li>Unlimited recipe box and bake log</li><li>Stack every swap, plus one-tap gluten-free, dairy-free, egg-free and less-sugar versions</li><li>Kitchen mode with timers, and printable cards</li><li>50 Ask the Butter Judge questions a day</li><li>No ads</li></ul>
+        {live ? <><button className="btn main" style={{ width: '100%', marginTop: 8 }} disabled={busy} onClick={checkout}>{user ? 'Start your 7-day free trial' : 'Sign in to start your free trial'}</button><p className="pnote">Free for 7 days, then {bill === 'yearly' ? '$39 a year' : '$5.99 a month'}. Cancel online any time before then and you won’t be charged.</p></> : <p className="pnote">Opening soon. Join the waitlist for the first invites.</p>}
         {live && <p className="fmsg" aria-live="polite">{msg}</p>}
       </div>
       {!live && <form className="pform" onSubmit={join} noValidate>

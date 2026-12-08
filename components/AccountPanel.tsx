@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { JudgeCard, starStr } from './Reviews';
 import { R } from '@/lib/bj';
+import RecipeBox from './RecipeBox';
 
-export default function AccountPanel({ email, profile, sub, score, revs, stripe, justPaid, syncNote }: any) {
+export default function AccountPanel({ email, profile, sub, score, revs, box, logs, stripe, justPaid, syncNote }: any) {
   const [name, setName] = useState(profile?.first_name || ''), [level, setLevel] = useState(profile?.level || 'comfortable'), [msg, setMsg] = useState(''), [bmsg, setBmsg] = useState('');
   const pro = sub && ['active', 'trialing'].includes(sub.status);
   const save = async (e: React.FormEvent) => {
@@ -37,16 +38,19 @@ export default function AccountPanel({ email, profile, sub, score, revs, stripe,
           <div className="prostat">
             <h3>Lab Pro</h3>
             {pro ? <><p style={{ margin: 0 }}>You’re on <b>Lab Pro ({sub.plan})</b>{sub.current_period_end ? `, renews ${new Date(sub.current_period_end).toLocaleDateString()}` : ''}.</p><button type="button" className="btn main" onClick={portal}>Manage subscription</button></>
-              : stripe ? <><p style={{ margin: 0 }}>More Ask the Butter Judge, saved settings and no ads.</p><a className="btn main" href="/pro" style={{ textDecoration: 'none' }}>Upgrade to Lab Pro</a><a href="/account?sync=1" className="fine">Already paid? Refresh status</a></>
+              : stripe ? <><p style={{ margin: 0 }}>Unlimited recipe box, stacked swaps, diet versions, kitchen mode and no ads. Free for 7 days.</p><a className="btn main" href="/pro" style={{ textDecoration: 'none' }}>Upgrade to Lab Pro</a><a href="/account?sync=1" className="fine">Already paid? Refresh status</a></>
               : <p style={{ margin: 0 }}>Lab Pro opens soon. <a href="/pro">Join the waitlist</a>.</p>}
             <p className="fmsg" aria-live="polite" style={{ margin: 0 }}>{bmsg}</p>
           </div>
           <div className="prostat"><button type="button" className="btn" onClick={out}>Sign out</button></div>
         </form>
+        <div style={{ display: 'grid', gap: 24, minWidth: 0 }}>
+        <RecipeBox box={box} logs={logs} pro={!!pro} />
         <div className="card"><h3 style={{ fontSize: 22, marginBottom: 14 }}>My verdicts ({revs.length})</h3>
           {revs.length ? <div className="rlist">{revs.map((x: any) => <div className="ritem" key={x.id}><div className="top"><span className="st">{starStr(x.stars)}</span><a className="who" href={`/recipes/${x.recipe}`}>{R[x.recipe]?.n || x.recipe}</a><span className="when">{new Date(x.updated_at).toLocaleDateString()}</span><button className="btn" style={{ marginLeft: 'auto', padding: '2px 12px', minHeight: 34 }} onClick={() => del(x.id)}>Delete</button></div><div className="cfg">{(x.tags || []).map((t: string) => <span key={t}>{t}</span>)}</div>{x.body && <p>{x.body}</p>}</div>)}</div>
             : <p className="empty">No verdicts yet. Bake something and tell us how it went. <a href="/recipes">Pick a recipe</a>.</p>}
           <p className="fine" style={{ marginTop: 16 }}>Bake another style or try a swap to earn more crumbs. <a href="/court">How ranks work</a>.</p>
+        </div>
         </div>
       </div>
     </>

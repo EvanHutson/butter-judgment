@@ -2,12 +2,15 @@
 /* The interactive recipe page: Crumb Control sliders, presets, batch, swaps, live drawing, method and science. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
-import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW } from '@/lib/bj';
+import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
 import { DRAW } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
 import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import Fixer from './Fixer';
+import ProUpsell from './ProUpsell';
+import KitchenMode from './KitchenMode';
+import { usePro } from '@/lib/usePro';
 import Reviews from './Reviews';
 
 type S = any;
@@ -37,11 +40,16 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const [toast, setToast] = useState('');
   const [rep, setRep] = useState(''); const [repMsg, setRepMsg] = useState('');
   const [plw, setPlw] = useState(360);
+  const { user, pro } = usePro();
+  const [gate, setGate] = useState<string>(''), [loaded, setLoaded] = useState('');
+  const [saveOpen, setSaveOpen] = useState(false), [saveName, setSaveName] = useState(''), [saveNotes, setSaveNotes] = useState(''), [saveMsg, setSaveMsg] = useState<React.ReactNode>(''), [kitchen, setKitchen] = useState(false);
   const plRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let st: any = loadRecipeState(id) || {};
     const q = new URLSearchParams(window.location.search);
+    const saved = q.get('saved');
+    if (saved && /^[0-9a-f-]{36}$/.test(saved)) supabaseBrowser().from('saved_recipes').select('name,setup').eq('id', saved).maybeSingle().then(({ data }: any) => { if (data?.setup) { setS(normalize(id, data.setup)); if (data.setup.units) setPrefs({ units: data.setup.units }); setLoaded(data.name); } });
     if (q.get('style')) st = { ...st, style: q.get('style'), pos: null };
     const sw = q.get('sw'); if (sw && sw.includes(':')) { const [g, v] = sw.split(':'); st = { ...st, sw: { ...(st.sw || {}), [g]: v } }; }
     setS(normalize(id, st));
@@ -63,7 +71,28 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const change = (patch: Partial<S>, anim = false) => {
     setS((prev: S) => normalize(id, { ...prev, ...patch }));
     if (anim) { setPop(true); setTimeout(() => setPop(false), 160); }
+  };  /* Free accounts use one swap at a time; Lab Pro stacks as many as they like. */
+  const trySw = (g: string, val: string) => {
+    const others = Object.keys(SW).filter(k => k !== g && groupPresent(k, c) && swapFor(k, c)).length;
+    if (val && others >= 1 && !pro) { setGate('swaps'); return; }
+    setGate(''); change({ sw: { ...s.sw, [g]: val } });
   };
+  const toggleDiet = (key: string) => {
+    if (!pro) { setGate('diet'); return; }
+    if (key === 'ls') { change({ ls: !s.ls }); return; }
+    const d = dietSw(c, key); if (!d.possible) return;
+    const on = dietOn(c, key), sw = { ...s.sw };
+    for (const [g, v] of Object.entries(d.sw)) { if (on) delete sw[g]; else sw[g] = v; }
+    change({ sw });
+  };
+  const doSave = async () => {
+    if (!user) { setSaveMsg(<><a href={`/login?next=/recipes/${id}`}>Sign in</a> (free) to save versions to your recipe box.</>); return; }
+    const name = (saveName || `${st.t} ${r.n.toLowerCase()}`).slice(0, 60);
+    const { error } = await supabaseBrowser().from('saved_recipes').insert({ user_id: user.id, recipe: id, name, setup: { ...s, units: prefs.units }, notes: saveNotes.slice(0, 1000) || null });
+    if (error) setSaveMsg(/free_limit/.test(error.message) ? <>Your recipe box is full: free accounts keep 3 versions. <a href="/pro">Lab Pro saves unlimited</a>, or delete one in <a href="/account">My bakes</a>.</> : 'Couldn’t save just now. Try again in a moment.');
+    else { setSaveMsg(<>Saved to your <a href="/account#box">recipe box</a>.</>); setSaveOpen(false); setSaveName(''); setSaveNotes(''); }
+  };
+
 
   /* ----- Crumb Control ----- */
   const single = Object.keys(r.styles).length === 1;
@@ -145,13 +174,19 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
                 <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
             )}
             <div className="q"><h3>Swaps and pantry</h3>
-              {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => change({ sw: { ...s.sw, [gk]: swapFor(gk, c) ? '' : PANTRY[gk][1](st) } })}>{PANTRY[gk][0]}</button>)}</div>}
+              {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => trySw(gk, swapFor(gk, c) ? '' : PANTRY[gk][1](st))}>{PANTRY[gk][0]}</button>)}</div>}
               <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
                 const opts = SW[gk].filter((o: any) => !o.ok || o.ok(st)), so = swapFor(gk, c);
                 return <div key={gk} className={so ? 'on' : ''}><label htmlFor={'sw-' + gk}>{GLABEL[gk]}</label>
-                  <select id={'sw-' + gk} value={so?.id || ''} onChange={e => change({ sw: { ...s.sw, [gk]: e.target.value } })}><option value="">As written</option>{opts.map((o: any) => <option key={o.id} value={o.id}>{o.l}</option>)}</select>
+                  <select id={'sw-' + gk} value={so?.id || ''} onChange={e => trySw(gk, e.target.value)}><option value="">As written</option>{opts.map((o: any) => <option key={o.id} value={o.id}>{o.l}</option>)}</select>
                   {so && <div className="effs">{so.eff.map((e: string) => <span key={e}>{e}</span>)}</div>}</div>;
               })}</div>
+              {gate === 'swaps' && <ProUpsell title="Stack as many swaps as you like" onClose={() => setGate('')}>Free accounts use one swap at a time. Lab Pro combines them, so you can go dairy-free and egg-free and use brown butter in one recipe.</ProUpsell>}
+              <div className="diets"><b>Make it:</b>{Object.entries(DIETS).map(([k, d]: [string, any]) => { const ds = dietSw(c, k), on = dietOn(c, k); return <button key={k} type="button" aria-pressed={on} disabled={!ds.possible} title={ds.possible ? '' : `No ${d.l.toLowerCase()} version for this recipe yet`} onClick={() => toggleDiet(k)}>{d.l}{!pro && <i className="lock" aria-label="Lab Pro">Pro</i>}</button>; })}
+                <button type="button" aria-pressed={!!s.ls} onClick={() => toggleDiet('ls')}>25% less sugar{!pro && <i className="lock" aria-label="Lab Pro">Pro</i>}</button></div>
+              {gate === 'diet' && <ProUpsell title="One-tap diet versions" onClose={() => setGate('')}>Lab Pro rebuilds any recipe gluten-free, dairy-free, egg-free or with 25% less sugar, with every swap applied and explained.</ProUpsell>}
+              {pro && Object.keys(DIETS).filter(k => dietOn(c, k) && dietSw(c, k).missing.length).map(k => <p key={k} className="dietnote">{DIETS[k].l}: no swap yet for {dietSw(c, k).missing.map((g: string) => GLABEL[g].toLowerCase()).join(', ')}. Check the allergen note below.</p>)}
+              {s.ls && <p className="dietnote">Sugar cut by 25%. Expect a little less spread and browning, and a slightly drier, less tender crumb.</p>}
             </div>
             <div className="q"><h3>{r.mixL}</h3><Seg label={r.mixL} value={c.s.mix} onPick={k => change({ mix: k }, true)} opts={Object.entries(r.mix).map(([k, v]: any) => [k, v.l])} /></div>
             <div className="q"><h3>Extras and units</h3>
@@ -184,6 +219,21 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         </div>
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
+            <div className="protools">
+              <button className="btn" onClick={() => { setSaveOpen(o => !o); setSaveMsg(''); }}>★ Save this version</button>
+              <button className="btn" onClick={() => pro ? setKitchen(true) : setGate('kitchen')}>Kitchen mode{!pro && <i className="lock">Pro</i>}</button>
+              <button className="btn" onClick={() => pro ? window.print() : setGate('print')}>Print card{!pro && <i className="lock">Pro</i>}</button>
+            </div>
+            {loaded && <p className="dietnote">Loaded your saved version: <b>{loaded}</b></p>}
+            {saveOpen && <div className="savebox">
+              <label>Name<input value={saveName} maxLength={60} placeholder={`${st.t} ${r.n.toLowerCase()}`} onChange={e => setSaveName(e.target.value)} /></label>
+              <label>Notes (optional)<textarea value={saveNotes} maxLength={1000} placeholder="What worked, what to change next time" onChange={e => setSaveNotes(e.target.value)} /></label>
+              <button className="btn main" onClick={doSave}>Save to my recipe box</button>
+              <p className="fine">Saves your texture, size, batch, swaps and extras. {pro ? 'Lab Pro saves unlimited versions.' : 'Free accounts keep 3; Lab Pro saves unlimited.'}</p>
+            </div>}
+            {saveMsg && <p className="fmsg" aria-live="polite">{saveMsg}</p>}
+            {gate === 'kitchen' && <ProUpsell title="Kitchen mode" onClose={() => setGate('')}>Big text, one step at a time, built-in timers, and your screen stays on while your hands are covered in flour.</ProUpsell>}
+            {gate === 'print' && <ProUpsell title="Printable recipe cards" onClose={() => setGate('')}>A clean, one-page card with your exact version: amounts, method and notes, no ads or extras.</ProUpsell>}
             <ul className="ings">{L.map((x: any, i: number) => <li key={x.k + i}><label><input className="ck" type="checkbox" /><span className="itx"><span className="amt">{x.amt}</span> {x.name}{x.sw && <span className="tag">swap</span>}{x.note && <span className="inote">{x.note}</span>}</span></label></li>)}</ul>
             <p className="toast" aria-live="polite">{toast}</p>
             <p className="allergen">{allergens(c)}</p>
@@ -201,6 +251,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         </div>
       </div></section>
 
+      {kitchen && <KitchenMode title={`${st.t} ${r.full}`} steps={steps} ingredients={L} onClose={() => setKitchen(false)} />}
       <Reviews id={id} c={c} />
 
       <section className="band station" id="station"><div className="wrap">

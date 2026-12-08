@@ -65,3 +65,25 @@ describe('method wording',()=>{
       expect(allergens(c)).toMatch(/^Contains/)});
   }
 });
+
+import { dietSw, dietOn, DIETS } from '../lib/engine.js';
+describe('diet converters and less sugar', () => {
+  for (const id of Object.keys(R)) {
+    it(`${id}: every diet version and less sugar recalculate cleanly`, () => {
+      const c0 = calc(id, normalize(id, {}));
+      for (const key of Object.keys(DIETS)) {
+        const d = dietSw(c0, key); if (!d.possible) continue;
+        const c = calc(id, normalize(id, { sw: d.sw }));
+        expect(dietOn(c, key)).toBe(true);
+        for (const x of lines(c)) expect(x.amt).not.toMatch(/NaN|undefined/);
+      }
+      const ls = calc(id, normalize(id, { ls: true }));
+      for (const x of lines(ls)) expect(x.amt).not.toMatch(/NaN|undefined/);
+      if (c0.ing.white) expect(ls.ing.white).toBeCloseTo(c0.ing.white * .75);
+    });
+  }
+  it('gluten-free is not offered for yeast doughs', () => {
+    const c = calc('pizza-dough', normalize('pizza-dough', {}));
+    expect(dietSw(c, 'gf').possible).toBe(false);
+  });
+});
