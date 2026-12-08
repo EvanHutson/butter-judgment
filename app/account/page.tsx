@@ -3,12 +3,20 @@ import { redirect } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
 import AccountPanel from '@/components/AccountPanel';
 import { features } from '@/lib/site';
+import { syncFromStripe } from '@/lib/subs';
 export const metadata: Metadata = { title: 'My bakes', robots: { index: false } };
 export const dynamic = 'force-dynamic';
-export default async function Account() {
+
+export default async function Account({ searchParams }: { searchParams: Promise<{ session_id?: string; sync?: string }> }) {
+  const sp = await searchParams;
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect('/login?next=/account');
+  let syncNote = '';
+  if (features.stripe() && (sp.session_id || sp.sync)) {
+    try { const ok = await syncFromStripe(user.id, sp.session_id); if (!ok && sp.sync) syncNote = 'We couldn’t find a Lab Pro subscription for this account.'; }
+    catch (e: any) { console.error('[stripe] sync failed', e?.message); syncNote = 'We couldn’t check your subscription just now. Try again in a minute.'; }
+  }
   const [{ data: profile }, { data: sub }, { data: score }, { data: revs }] = await Promise.all([
     sb.from('profiles').select('first_name,level').eq('id', user.id).maybeSingle(),
     sb.from('subscriptions').select('status,plan,current_period_end').eq('user_id', user.id).maybeSingle(),
@@ -17,8 +25,7 @@ export default async function Account() {
   ]);
   return (
     <section className="band"><div className="wrap acct">
-      <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>My bakes</h1>
-      <AccountPanel email={user.email || ''} profile={profile} sub={sub} score={score} revs={revs || []} stripe={features.stripe()} />
+      <AccountPanel email={user.email || ''} profile={profile} sub={sub} score={score} revs={revs || []} stripe={features.stripe()} justPaid={!!sp.session_id} syncNote={syncNote} />
     </div></section>
   );
 }

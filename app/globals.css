@@ -394,6 +394,14 @@ a{color:inherit}
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;background:#fff;color:#2a1a10;border:2.5px solid #2a1a10;border-radius:16px;box-shadow:5px 5px 0 #2a1a10;padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .consent p{margin:0;flex:1 1 280px;font-size:14.5px}
 .adslot{border:2px dashed var(--line2);border-radius:14px;min-height:120px;display:grid;place-content:center;color:var(--soft);font-size:13px;margin:24px auto;max-width:970px}
-.acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:800px){.acct{grid-template-columns:minmax(0,1fr)}}
+.acct .ahead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.acct .ahead .jc{margin-top:0}
+.acct .agrid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr);gap:24px;align-items:start;margin-top:28px}
+.acct .agrid>*{min-width:0}
+.acct .agrid .pform h3{font-size:22px;margin-top:6px}
+.acct .rlist{display:grid;gap:12px}
+.acct .prostat{border-top:1px solid var(--line2);padding-top:16px;margin-top:6px;display:grid;gap:10px;justify-items:start}
+@media(max-width:860px){.acct .ahead,.acct .agrid{grid-template-columns:minmax(0,1fr)}}
 .notice{background:var(--tint);border:2px solid var(--line2);border-radius:12px;padding:12px 14px;font-weight:700}
 @media(max-width:700px){.nav .wrap{justify-content:space-between}.nav nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}.nav nav::-webkit-scrollbar{display:none}.nav nav a{white-space:nowrap;flex:0 0 auto}.navacct{min-height:38px;font-size:14px}}
+@media(min-width:701px) and (max-width:1220px){.nav nav a{padding:8px 8px;font-size:14px}.nav .wrap{gap:8px 12px}}

@@ -15,13 +15,14 @@ export async function POST(req: Request) {
   if (!customer) {
     const c = await stripe().customers.create({ email: user.email, metadata: { user_id: user.id } });
     customer = c.id;
-    await supabaseAdmin().from('subscriptions').upsert({ user_id: user.id, stripe_customer_id: customer, status: 'incomplete' });
+    const { error } = await supabaseAdmin().from('subscriptions').upsert({ user_id: user.id, stripe_customer_id: customer, status: 'incomplete' });
+    if (error) console.error('[stripe] could not save customer', error.message);
   }
   const base = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
   const session = await stripe().checkout.sessions.create({
     mode: 'subscription', customer, line_items: [{ price, quantity: 1 }], client_reference_id: user.id,
     subscription_data: { metadata: { user_id: user.id } }, allow_promotion_codes: true,
-    success_url: `${base}/account?pro=1`, cancel_url: `${base}/pro`,
+    success_url: `${base}/account?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${base}/pro`,
   });
   return Response.json({ url: session.url });
 }
