@@ -45,15 +45,15 @@ describe('every recipe, style and slider position',()=>{
 
 describe('scaling',()=>{
   it('doubles flour when the cookie count doubles',()=>{
-    const f=n=>{const c=calc('cookies',normalize('cookies',{count:n}));return c.ing.flour*c.sc};
+    const f=n=>{const c=calc('chocolate-chip-cookies',normalize('chocolate-chip-cookies',{count:n}));return c.ing.flour*c.sc};
     expect(f(48)/f(24)).toBeCloseTo(2,5);
   });
   it('scales brownies by pan area',()=>{
     const f=pan=>{const c=calc('brownies',normalize('brownies',{pan}));return c.sc};
     expect(f('p913')/f('p8')).toBeCloseTo(117/64,5);
   });
-  it('rejects bad saved state',()=>{const s=normalize('cookies',{style:'nope',count:-5,pos:[3,4],size:'huge'});
-    expect(s.style).toBe('chewy');expect(s.count).toBe(R.cookies.def);expect(s.pos).toBe(null);expect(s.size).toBe('regular')});
+  it('rejects bad saved state',()=>{const s=normalize('chocolate-chip-cookies',{style:'nope',count:-5,pos:[3,4],size:'huge'});
+    expect(s.style).toBe('chewy');expect(s.count).toBe(R['chocolate-chip-cookies'].def);expect(s.pos).toBe(null);expect(s.size).toBe('regular')});
 });
 
 import {buildCtx,allergens} from '../lib/ctx.js';

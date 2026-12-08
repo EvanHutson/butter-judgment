@@ -30,7 +30,7 @@ export async function siteCard() {
           <div style={{ fontSize: 28, fontWeight: 700, marginTop: 36, background: '#2a1a10', color: '#FFD23F', padding: '10px 22px', borderRadius: 14, alignSelf: 'flex-start' }}>{SITE.url.replace('https://', '')}</div>
         </div>
         <div style={{ display: 'flex', position: 'absolute', right: 30, top: 60, width: 440, height: 520 }}>
-          <img src={art('cookies')} width={300} height={300} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
+          <img src={art('chocolate-chip-cookies')} width={300} height={300} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
           <img src={art('cinnamon-rolls')} width={260} height={260} style={{ position: 'absolute', right: 0, top: 120 }} alt="" />
           <img src={art('croissants')} width={280} height={280} style={{ position: 'absolute', left: 40, top: 250 }} alt="" />
         </div>

@@ -28,7 +28,7 @@ export function LevelPicker({ label = 'I bake like a' }: { label?: string }) {
 
 export function HubFixer() {
   const [prefs] = usePrefs();
-  const [k, setK] = useState('cookies');
+  const [k, setK] = useState('chocolate-chip-cookies');
   return (
     <>
       <div className="bakepick"><label htmlFor="fixbake"><b>Which bake?</b></label> <select id="fixbake" value={k} onChange={e => setK(e.target.value)}>{Object.entries(R).map(([id, v]: any) => <option key={id} value={id}>{v.n}</option>)}</select></div>

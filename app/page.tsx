@@ -14,7 +14,7 @@ export default function Home() {
           <span className="eyebrow">Free baking labs · every step explained</span>
           <h1>Better bakes start with Butter Judgment.</h1>
           <p>Tell us how you like it: chewy or cakey, flaky or fudgy. We scale the recipe, swap what you’re missing and explain every step, so your next batch beats your last.</p>
-          <div className="cta"><a className="cta1" href="/recipes/cookies">Start with cookies →</a><a className="cta2" href="/recipes">Browse every recipe</a></div>
+          <div className="cta"><a className="cta1" href="/recipes/chocolate-chip-cookies">Start with chocolate chip cookies →</a><a className="cta2" href="/recipes">Browse every recipe</a></div>
           <div className="jump"><span>Or jump to</span><a href="/recipes/cinnamon-rolls">Cinnamon rolls</a><a href="/recipes/pizza-dough">Pizza dough</a><a href="/recipes/brownies">Brownies</a><a href="/fix">Fix a bad bake</a></div>
           <LevelPicker />
           <div className="trust"><span>{SLUGS.length} recipe labs</span><span>{swaps} swaps explained</span><span>3 skill levels</span><span>Free to use</span></div>
