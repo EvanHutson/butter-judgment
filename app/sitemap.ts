@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { SLUGS } from '@/lib/recipes';
+import { SLUGS, CATS } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     ...['', '/recipes', '/fix', '/science', '/swaps', '/court', '/pro', '/about'].map(p => ({ url: SITE.url + p, lastModified: now, priority: p === '' ? 1 : 0.7 })),
+    ...Object.keys(CATS).map(k => ({ url: `${SITE.url}/recipes/category/${k}`, lastModified: now, priority: 0.8 })),
     ...SLUGS.map(id => ({ url: `${SITE.url}/recipes/${id}`, lastModified: now, priority: 0.9 })),
   ];
 }

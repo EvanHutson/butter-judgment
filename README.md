@@ -16,7 +16,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, row security) · Str
 | Lab Pro billing | `app/api/stripe/*`, `components/ProPanel.tsx` |
 | Ads | `components/AdSlot.tsx`, `components/Consent.tsx` (off until `NEXT_PUBLIC_ADS_ENABLED=1`) |
 
-Recipes: 18 labs in four categories (see `lib/data.js`). **All are written from standard baker’s ratios and need test bakes; recipes with `isNew:1` show "New: test bake pending".** Remove the flag from a recipe once it passes.
+Recipes: 26 labs in four categories (a recipe may have one style, in which case only size and batch change) (see `lib/data.js`). **All are written from standard baker’s ratios and need test bakes; recipes with `isNew:1` show "New: test bake pending".** Remove the flag from a recipe once it passes.
 
 Google recipe stars: each recipe page emits Recipe JSON-LD, and adds `aggregateRating` only from real on-site verdicts (the `recipe_ratings` view). Never seed reviews.
 

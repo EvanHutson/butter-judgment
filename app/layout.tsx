@@ -14,9 +14,9 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: interactive baking recipes with the science`, template: `%s · ${SITE.name}` },
+  title: { default: `${SITE.name} | Better bakes start with Butter Judgment`, template: `%s · ${SITE.name}` },
   description: SITE.description,
-  openGraph: { siteName: SITE.name, type: 'website', locale: 'en_US' },
+  openGraph: { siteName: SITE.name, type: 'website', locale: 'en_US', title: SITE.name, description: `Better bakes start with Butter Judgment. ${SITE.description}` },
   twitter: { card: 'summary_large_image' },
   alternates: { canonical: '/' },
 };

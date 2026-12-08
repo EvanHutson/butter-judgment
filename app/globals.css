@@ -410,3 +410,12 @@ a{color:inherit}
 .catsec{margin-top:36px;scroll-margin-top:90px}.catsec h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
 .moreall{text-align:center;margin:22px 0 0}.moreall .cta2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;border:2.5px solid #2a1a10}
 .bakepick select{min-height:46px;font:inherit;font-weight:700;padding:0 14px;border:2.5px solid #2a1a10;border-radius:12px;background:#fff;color:#2a1a10;margin:0 0 14px 8px}
+
+.q.onestyle .onenote{margin:0;line-height:1.55}
+.catgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.azlist{margin-top:44px}.azlist h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.azlist ul{list-style:none;padding:0;margin:0;columns:4 200px;column-gap:24px}.azlist li{break-inside:avoid;padding:4px 0}.azlist a{font-weight:700}.azlist small{font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.cathero{background:var(--c);color:#fff}.cathero .crumbs a,.cathero .crumbs{color:#fff}.cathero .lede{color:#fff;opacity:.92}
+.cathead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}.cathead h1{font-size:clamp(38px,6vw,64px);margin:8px 0}
+.catart{width:100%;max-width:380px;justify-self:center}.catcount{font-weight:800;font-size:18px;margin:12px 0 0}
+@media(max-width:760px){.cathead{grid-template-columns:minmax(0,1fr)}.catart{max-width:280px}}

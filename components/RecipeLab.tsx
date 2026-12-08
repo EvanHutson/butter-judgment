@@ -1,7 +1,7 @@
 'use client';
 /* The interactive recipe page: Crumb Control sliders, presets, batch, swaps, live drawing, method and science. */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { R, AX, SW, GLABEL, PANTRY, OVEN } from '@/lib/bj';
+import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
 import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW } from '@/lib/bj';
 import { DRAW } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
@@ -66,6 +66,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   };
 
   /* ----- Crumb Control ----- */
+  const single = Object.keys(r.styles).length === 1;
   const A = AX[id], P: number[] = s.pos || A.pos[c.s.style];
   const same = (q: number[]) => Math.hypot(q[0] - P[0], q[1] - P[1]) < .03;
   let pre = A.presets.map((x: any) => ({ l: x[0], k: x[1], p: x[1] ? A.pos[x[1]] : x[2], d: x[1] ? r.styles[x[1]].d : x[3], easy: x[1] && r.styles[x[1]].easy }));
@@ -111,14 +112,15 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   return (
     <div style={{ ['--hero' as any]: r.hero }}>
       <section className="rhero band" id="rtop"><div className="wrap">
-        <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a> / <span>{r.n}</span></div>
+        <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a>{r.cat && CATS[r.cat] ? <> / <a href={`/recipes/category/${r.cat}`}>{CATS[r.cat]}</a></> : null} / <span>{r.n}</span></div>
         <h1>{id in H1 ? (H1 as any)[id] : r.n}{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
         <p className="lede">{r.lede}</p>
         <a className="stars" href="#reviews">{initialRating && initialRating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(initialRating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(initialRating.avg_stars))}</b> {Number(initialRating.avg_stars).toFixed(1)} from {initialRating.review_count} baker verdict{initialRating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
         <div className="lab">
           <div className="panel">
             <div className="q"><h3 id="lvlLab">Your level</h3><div className="lvlseg" role="radiogroup" aria-labelledby="lvlLab">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
-            <div className="q"><h3>Crumb Control: how do you like them?</h3>
+            {single ? <div className="q onestyle"><h3>One right way</h3><p className="onenote"><b>{st.t}.</b> {st.d}. {r.n} have one classic method, so instead of a texture dial you choose the size and how many. Every amount, time and step below rescales to match.</p></div> : (
+              <div className="q"><h3>Crumb Control: how do you like them?</h3>
               <div className="presets" aria-label="Presets">{pre.map((x: any) => <button key={x.l} aria-pressed={same(x.p)} onClick={() => goPos(x.p)}>{x.l}{x.easy && <i className="badge">{prefs.level === 'beginner' ? 'Start here' : 'Easy'}</i>}<small>{x.d}</small></button>)}</div>
               {slider('A', 0, A.a)}{slider('B', 1, A.b)}
               <p className="blendnote" aria-live="polite">
@@ -127,6 +129,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
                 {c.blend ? `Custom blend: amounts, oven and timing are interpolated between our tested styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
               </p>
             </div>
+            )}
             {r.sizes && <div className="q"><h3>Size</h3><Seg label="Size" value={c.s.size} onPick={k => change({ size: k }, true)} opts={Object.entries(r.sizes).map(([k, v]: any) => [k, <>{v.l}<small>{v.s ? v.s : Math.round(st.piece * v.m) + ' g each'}</small></>])} /></div>}
             {r.batch === 'count' ? (
               <div className="q"><h3><label htmlFor="count">How many {r.unit}?</label></h3>
@@ -142,8 +145,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
                 <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
             )}
             <div className="q"><h3>Swaps and pantry</h3>
-              {pantryFor(c).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => change({ sw: { ...s.sw, [gk]: swapFor(gk, c) ? '' : PANTRY[gk][1](st) } })}>{PANTRY[gk][0]}</button>)}</div>}
-              <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c)).map(gk => {
+              {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => change({ sw: { ...s.sw, [gk]: swapFor(gk, c) ? '' : PANTRY[gk][1](st) } })}>{PANTRY[gk][0]}</button>)}</div>}
+              <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
                 const opts = SW[gk].filter((o: any) => !o.ok || o.ok(st)), so = swapFor(gk, c);
                 return <div key={gk} className={so ? 'on' : ''}><label htmlFor={'sw-' + gk}>{GLABEL[gk]}</label>
                   <select id={'sw-' + gk} value={so?.id || ''} onChange={e => change({ sw: { ...s.sw, [gk]: e.target.value } })}><option value="">As written</option>{opts.map((o: any) => <option key={o.id} value={o.id}>{o.l}</option>)}</select>
@@ -225,12 +228,12 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         </div>
       </div></section>
 
-      <section className="band cmp" id="compare"><div className="wrap">
+      {!single && <section className="band cmp" id="compare"><div className="wrap">
         <h2>The {Object.keys(r.styles).length} styles side by side</h2>
         <p className="lede2">Same pantry, different handling. Your current style is highlighted. Tap a row to switch.</p>
         <div className="scroll"><table className="stack"><thead><tr><th>Style</th>{r.cmpRows.map((x: string) => <th key={x}>{x}</th>)}</tr></thead>
           <tbody>{Object.entries(r.styles).map(([k, v]: any) => <tr key={k} className={k === c.s.style ? 'hl' : ''} style={{ cursor: 'pointer' }} onClick={() => { change({ style: k, pos: null }, true); document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' }); }}><th scope="row">{v.t}</th>{v.cmp.map((x: string, i: number) => <td key={i} data-l={r.cmpRows[i]}>{x}</td>)}</tr>)}</tbody></table></div>
-      </div></section>
+      </div></section>}
     </div>
   );
 }

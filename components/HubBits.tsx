@@ -37,7 +37,7 @@ export function HubFixer() {
   );
 }
 
-export const VOPTS: [string, string][] = [['chocolate-cake', 'Chocolate layer cake'], ['focaccia', 'Focaccia'], ['sandwich-bread', 'Sandwich bread'], ['cheesecake', 'Cheesecake'], ['apple-pie', 'Apple pie (with filling)']];
+export const VOPTS: [string, string][] = [['apple-pie', 'Apple pie (with filling)'], ['sourdough', 'Sourdough bread'], ['carrot-cake', 'Carrot cake'], ['macarons', 'Macarons'], ['lemon-bars', 'Lemon bars']];
 export function Vote() {
   const { user, ready } = useUser();
   const [counts, setCounts] = useState<Record<string, number> | null>(null);

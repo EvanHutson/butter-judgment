@@ -15,7 +15,7 @@ export function generateStaticParams() { return SLUGS.map(slug => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const r = R[slug]; if (!r) return {};
   const title = (H1 as any)[slug] || r.n;
-  return { title, description: `${blurb(slug)} Pick your texture, scale the batch, swap ingredients and see the science.`, alternates: { canonical: `/recipes/${slug}` }, openGraph: { title, url: `/recipes/${slug}` } };
+  return { title, description: `${blurb(slug)} Pick your texture, scale the batch, swap ingredients and see the science.`, alternates: { canonical: `/recipes/${slug}` }, openGraph: { title: `${title} · Butter Judgment`, url: `/recipes/${slug}`, siteName: 'Butter Judgment', type: 'article' } };
 }
 
 async function rating(slug: string) {
