@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import CatTile from '@/components/CatTile';
 import { SLUGS, R, CATS } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Recipes', description: `The Butter Judgment recipe library: ${SLUGS.length} interactive recipes across cookies, cakes, breakfast and bread, each with texture sliders, batch scaling, swaps and the science.`, alternates: { canonical: '/recipes' } };
+export const metadata: Metadata = pageMeta('Recipes', `The Butter Judgment recipe library: ${SLUGS.length} interactive recipes across cookies, cakes, breakfast and bread, each with texture sliders, batch scaling, swaps and the science.`, '/recipes');
 
 export default function Library() {
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: Object.keys(CATS).map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/recipes/category/${k}`, name: CATS[k] })) };

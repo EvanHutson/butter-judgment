@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { HubFixer } from '@/components/HubBits';
-export const metadata: Metadata = { title: 'Bake Fixer: what went wrong?', description: 'Flat cookies, dry brownies, sunken banana bread? Find the likely cause, the fix and what to change next time, or ask the Butter Judge.', alternates: { canonical: '/fix' } };
+export const metadata: Metadata = pageMeta("Bake Fixer: what went wrong?", "Flat cookies, dry brownies, sunken banana bread? Find the likely cause, the fix and what to change next time, or ask the Butter Judge.", '/fix');
 export default function Fix() {
   return (
     <section className="band"><div className="wrap">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { SW, GLABEL } from '@/lib/bj';
-export const metadata: Metadata = { title: 'The swap guide: every baking substitution explained', description: 'Shortening for butter, oil for butter, flax eggs, cake flour, DIY buttermilk and more: ratios, what changes and the science behind each swap.', alternates: { canonical: '/swaps' } };
+export const metadata: Metadata = pageMeta("The swap guide: every baking substitution explained", "Shortening for butter, oil for butter, flax eggs, cake flour, DIY buttermilk and more: ratios, what changes and the science behind each swap.", '/swaps');
 export default function Swaps() {
   return (
     <section className="band swg"><div className="wrap">

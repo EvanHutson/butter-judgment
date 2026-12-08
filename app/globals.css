@@ -471,3 +471,32 @@ i.lock{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;tex
 .affnote,.affnote2{font-size:12px;opacity:.75}
 .affnote{flex-basis:100%;margin:6px 0 0}
 @media print{.sharebar{display:none!important}}
+
+/* ---- Pre-launch audit fixes (Dec 2026) ---- */
+/* Card text sits on a darkened shade of the card colour so cream and yellow text pass 4.5:1 */
+.tile .tx{background:var(--cd,var(--c));flex:1}
+/* Level buttons never push the page wider than a 320px phone */
+.lvlseg{max-width:100%}
+@media(max-width:380px){.lvlseg button{padding:0 9px;font-size:14px}}
+/* Header: below 900px the links get their own row and wrap, so nothing hides off-screen */
+@media(max-width:900px){.nav .wrap{justify-content:space-between}.nav nav{order:3;flex:1 0 100%;flex-wrap:wrap;overflow:visible;margin:0 -4px;gap:2px 0}.nav nav a{white-space:nowrap;padding:7px 9px;font-size:14px}.navacct{min-height:38px;font-size:14px}}
+@media(max-width:380px){.brand{font-size:19px;gap:8px}.brand svg{width:34px}}
+/* Homepage on phones: small mascot beside its quip, compact two-column recipe grid */
+@media(max-width:700px){.mwrap{flex-direction:row;gap:12px;justify-content:center;margin-top:8px}.mascotbtn{max-width:110px;flex:none}.bubble{margin:0;font-size:14px;padding:10px 12px;min-height:0}.bubble::after{display:none}}
+@media(max-width:560px){.hhero .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hhero .tile h2{font-size:18px;line-height:1.15}.hhero .tile .tested{display:block;width:max-content;margin:4px 0 0}.hhero .tile p:not(.go),.hhero .tile .chips{display:none}.hhero .tile .tx{padding:10px 12px 12px}.hhero .tile .go{font-size:14px;margin-top:6px !important}.trust{gap:4px 14px}}
+/* Small labels at least 12px */
+i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
+/* Faint note on the dark Court band */
+.court .fine{color:#e8d8c6cc}
+/* Recipe page: jump link, collapsible kitchen and swaps, units beside the ingredients */
+.rjump{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 8px;font-weight:800;color:#2a1a10;background:var(--by);border:2px solid #2a1a10;border-radius:999px;padding:4px 14px;min-height:36px;text-decoration:none;font-size:15px}
+.fold{border:2px solid var(--line);border-radius:14px;padding:0 14px;margin:0 0 20px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 0;font-weight:800}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .fsum{display:block;font-weight:600;font-size:14px;color:var(--soft);margin-top:2px}
+.fold>summary .fchg{flex:none;font-size:14px;font-weight:800;border:2px solid var(--line2);border-radius:999px;padding:2px 12px}
+.fold[open]>summary .fchg::after{content:" ▲"}.fold:not([open])>summary .fchg::after{content:" ▼"}
+.fold[open]{padding-bottom:14px}
+.unitsw{margin:6px 0 4px}.unitsw .seg button{min-height:38px;font-size:14px}
+.vwait{color:var(--soft);font-weight:700;font-size:14px}
+.vote.pending{display:flex;flex-wrap:wrap;gap:10px}.vote.pending .vrow{display:flex;align-items:center;gap:8px}.vote.pending .vrow button{padding:0 16px}

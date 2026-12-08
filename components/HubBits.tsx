@@ -45,7 +45,7 @@ export function Vote() {
   const load = async () => {
     const sb = supabaseBrowser();
     const { data, error } = await sb.rpc('vote_counts');
-    if (error) { setNote('Results are unavailable right now.'); setCounts({}); return; }
+    if (error) { setCounts({}); return; }
     setCounts(Object.fromEntries((data || []).map((r: any) => [r.choice, r.votes])));
   };
   useEffect(() => { load(); }, []);
@@ -58,10 +58,12 @@ export function Vote() {
     const { error } = await supabaseBrowser().from('votes').upsert({ user_id: user.id, choice: v, updated_at: new Date().toISOString() });
     if (error) { setMine(prev); setNote('Couldn’t save your vote. Try again in a moment.'); } else { setNote('Vote counted. You can change it any time.'); load(); }
   };
+  const show = total >= 10; /* hide a wall of zeros until there's a real result */
   return (
     <>
-      <div className="vote">{VOPTS.map(([k, l]) => { const n = (counts || {})[k] || 0, p = total ? Math.round(n / total * 100) : 0;
-        return <div className="vrow" key={k}><button aria-pressed={mine === k} onClick={() => vote(k)}>{l}</button><div className="vbar" aria-hidden="true"><i style={{ width: p + '%' }} /></div><span>{counts ? n + (n === 1 ? ' vote' : ' votes') : '–'}</span></div>; })}</div>
+      <div className={"vote" + (show ? "" : " pending")}>{VOPTS.map(([k, l]) => { const n = (counts || {})[k] || 0, p = total ? Math.round(n / total * 100) : 0;
+        return <div className="vrow" key={k}><button aria-pressed={mine === k} onClick={() => vote(k)}>{l}</button>{show ? <><div className="vbar" aria-hidden="true"><i style={{ width: p + '%' }} /></div><span>{n + (n === 1 ? ' vote' : ' votes')}</span></> : mine === k ? <span className="vwait">Your pick</span> : null}</div>; })}</div>
+      {counts && !show && <p className="vnote">Results show once 10 bakers have voted.</p>}
       <p className="vnote" aria-live="polite">{note || (ready && !user ? <><a href="/login?next=/%23vote">Sign in</a> to vote. Anyone can see the results.</> : '')}</p>
     </>
   );

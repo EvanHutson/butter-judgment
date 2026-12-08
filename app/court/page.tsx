@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Court from '@/components/Court';
-export const metadata: Metadata = { title: 'The Butter Court', description: 'Bake, post a verdict, earn crumbs and climb the ranks from Taste Tester to Supreme Butter Court.', alternates: { canonical: '/court' } };
+export const metadata: Metadata = pageMeta("The Butter Court", "Bake, post a verdict, earn crumbs and climb the ranks from Taste Tester to Supreme Butter Court.", '/court');
 export default function CourtPage() {
   return (
     <section className="band court"><div className="wrap">

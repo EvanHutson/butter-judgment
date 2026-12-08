@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'About', description: 'Why Butter Judgment exists, how the recipes work and how we test them.', alternates: { canonical: '/about' } };
+import { pageMeta } from '@/lib/meta';
+export const metadata: Metadata = pageMeta("About", "Why Butter Judgment exists, how the recipes work and how we test them.", '/about');
 export default function About() {
   return (
     <section className="band"><div className="wrap prose">

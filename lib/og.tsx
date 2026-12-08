@@ -1,3 +1,4 @@
+import { readableBg } from './contrast';
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -95,6 +96,7 @@ export async function siteCard() {
 
 /** Share card for one recipe: big plate, the texture dial and a call to action. */
 export async function recipeCard(id: string, title: string, color: string) {
+  color = readableBg(color);
   const d = dial(id);
   const name = title.split(',')[0];
   return new ImageResponse(
@@ -120,6 +122,7 @@ export async function recipeCard(id: string, title: string, color: string) {
 
 /** Tall Pinterest pin for one recipe (2:3). */
 export async function pinCard(id: string, title: string, color: string) {
+  color = readableBg(color);
   const d = dial(id), name = title.split(',')[0];
   return new ImageResponse(
     (

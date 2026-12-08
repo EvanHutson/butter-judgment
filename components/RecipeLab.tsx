@@ -14,6 +14,7 @@ import { usePro } from '@/lib/usePro';
 import { shopLink, AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
 import ShareBar from './ShareBar';
 import Reviews from './Reviews';
+import { readableBg } from '@/lib/contrast';
 
 type S = any;
 const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
@@ -143,12 +144,13 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   };
 
   return (
-    <div style={{ ['--hero' as any]: r.hero }}>
+    <div style={{ ['--hero' as any]: readableBg(r.hero) }}>
       <section className="rhero band" id="rtop"><div className="wrap">
         <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a>{r.cat && CATS[r.cat] ? <> / <a href={`/recipes/category/${r.cat}`}>{CATS[r.cat]}</a></> : null} / <span>{r.n}</span></div>
         <h1>{id in H1 ? (H1 as any)[id] : r.n}{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
         <p className="lede">{r.lede}</p>
         <a className="stars" href="#reviews">{initialRating && initialRating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(initialRating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(initialRating.avg_stars))}</b> {Number(initialRating.avg_stars).toFixed(1)} from {initialRating.review_count} baker verdict{initialRating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
+        <a className="rjump" href="#recipe">Jump to recipe ↓</a>
         <div className="lab">
           <div className="panel">
             <div className="q"><h3 id="lvlLab">Your level</h3><div className="lvlseg" role="radiogroup" aria-labelledby="lvlLab">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
@@ -177,11 +179,12 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               <div className="q"><h3>Pan</h3><Seg label="Pan" value={c.s.pan} onPick={k => change({ pan: k }, true)} opts={Object.entries(r.pans).map(([k, v]: any) => [k, <>{v.l}<small>{v.s}</small></>])} />
                 <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
             )}
-            <div className="q kitq"><h3>Your kitchen <small>Pick what you actually have. The temperature, timing and method adjust to match.</small></h3>
+            <details className="fold kitq"><summary><span>Your kitchen<span className="fsum">{gearG.map((g: any) => (g.opts.find((o: any) => o.k === gearVal(g)) || g.opts[0]).l).join(' · ')}</span></span><span className="fchg">Change</span></summary>
+              <p className="fine" style={{ marginTop: 0 }}>Pick what you actually have. The temperature, timing and method adjust to match.</p>
               {gearG.map((g: any) => <div key={g.k} className="kitrow"><span className="kitl">{g.l}</span><Seg label={g.l} value={gearVal(g)} onPick={k => pickGear(g.k, k)} opts={g.opts.map((o: any) => [o.k, <>{o.l}{o.rec && <small>Recommended</small>}</>])} /></div>)}
               {c.gear.changed && <p className="kitsum">Adjusted for your kitchen: <b>{tempShort(c.temp)}</b>, {bake}. <a href="#recipe">See the changes in the method ↓</a></p>}
-            </div>
-            <div className="q"><h3>Swaps and pantry</h3>
+            </details>
+            <details className="fold" open={act.length > 0 || !!s.ls || !!gate || undefined}><summary><span>Swaps and diet versions<span className="fsum">{act.length ? act.map(([gk, o]: any) => `${GLABEL[gk]} → ${o.l}`).join(' · ') : 'Out of something? Swap it here.'}{s.ls ? ' · 25% less sugar' : ''}</span></span><span className="fchg">{act.length ? 'Edit' : 'Open'}</span></summary>
               {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => trySw(gk, swapFor(gk, c) ? '' : PANTRY[gk][1](st))}>{PANTRY[gk][0]}</button>)}</div>}
               <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
                 const opts = SW[gk].filter((o: any) => !o.ok || o.ok(st)), so = swapFor(gk, c);
@@ -195,12 +198,11 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               {gate === 'diet' && <ProUpsell title="One-tap diet versions" onClose={() => setGate('')}>Lab Pro rebuilds any recipe gluten-free, dairy-free, egg-free or with 25% less sugar, with every swap applied and explained.</ProUpsell>}
               {pro && Object.keys(DIETS).filter(k => dietOn(c, k) && dietSw(c, k).missing.length).map(k => <p key={k} className="dietnote">{DIETS[k].l}: no swap yet for {dietSw(c, k).missing.map((g: string) => GLABEL[g].toLowerCase()).join(', ')}. Check the allergen note below.</p>)}
               {s.ls && <p className="dietnote">Sugar cut by 25%. Expect a little less spread and browning, and a slightly drier, less tender crumb.</p>}
-            </div>
+            </details>
             <div className="q"><h3>{r.mixL}</h3><Seg label={r.mixL} value={c.s.mix} onPick={k => change({ mix: k }, true)} opts={Object.entries(r.mix).map(([k, v]: any) => [k, v.l])} /></div>
-            <div className="q"><h3>Extras and units</h3>
-              {Object.keys(r.extras || {}).length > 0 && <div className="seg">{Object.entries(r.extras).map(([k, v]: any) => <button key={k} aria-pressed={!!s.ex[k]} onClick={() => change({ ex: { ...s.ex, [k]: !s.ex[k] } }, true)}>{v.l}</button>)}</div>}
-              <div style={{ marginTop: 6 }}><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>
-            </div>
+            {Object.keys(r.extras || {}).length > 0 && <div className="q"><h3>Extras</h3>
+              <div className="seg">{Object.entries(r.extras).map(([k, v]: any) => <button key={k} aria-pressed={!!s.ex[k]} onClick={() => change({ ex: { ...s.ex, [k]: !s.ex[k] } }, true)}>{v.l}</button>)}</div>
+            </div>}
           </div>
 
           <div className="stage">
@@ -228,6 +230,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <ShareBar id={id} title={`${st.t} ${r.full}`} />
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
+            <div className="unitsw"><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>
             <div className="protools">
               <button className="btn" onClick={() => { setSaveOpen(o => !o); setSaveMsg(''); }}>★ Save this version</button>
               <button className="btn" onClick={() => pro ? setKitchen(true) : setGate('kitchen')}>Kitchen mode{!pro && <i className="lock">Pro</i>}</button>
@@ -262,13 +265,12 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
       </div></section>
 
       {kitchen && <KitchenMode title={`${st.t} ${r.full}`} steps={steps} ingredients={L} onClose={() => setKitchen(false)} />}
-      <Reviews id={id} c={c} />
 
-      <section className="band station" id="station"><div className="wrap">
+      {act.length > 0 && <section className="band station" id="station"><div className="wrap">
         <h2>The swap science</h2>
         <p className="lede2">Pick swaps in the panel at the top. Each one shows up here with what changes and why. <a href="/swaps">See every swap</a>.</p>
         <div className="swc">{act.length ? act.map(([gk, o]: any) => <article key={gk}><h3>{GLABEL[gk]} → {o.l}</h3><div className="eff">{o.eff.map((e: string) => <span key={e}>{e}</span>)}</div><p><b>Ratio:</b> {o.ratio}</p><p>{o.sci}</p>{o.how && <p className="how2"><b>Technique:</b> {o.how}</p>}</article>) : <p className="empty">No swaps yet. Pick one in the panel at the top and its science shows up here. Options that would wreck this texture (oil where the butter has to be cold, say) are left out on purpose.</p>}</div>
-      </div></section>
+      </div></section>}
 
       <section className="band" id="rfix"><div className="wrap">
         <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Bake Fixer: {r.n.toLowerCase()} edition</h2>
@@ -292,6 +294,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
         </div>
       </div></section>
+
+      <Reviews id={id} c={c} />
 
       {!single && <section className="band cmp" id="compare"><div className="wrap">
         <h2>The {Object.keys(r.styles).length} styles side by side</h2>

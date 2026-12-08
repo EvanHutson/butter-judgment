@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import ProPanel from '@/components/ProPanel';
 import { features } from '@/lib/site';
-export const metadata: Metadata = { title: 'Lab Pro', description: 'Lab Pro: pantry mode, more Ask the Butter Judge, saved settings and no ads. The free labs stay free.', alternates: { canonical: '/pro' } };
+export const metadata: Metadata = pageMeta("Lab Pro", "Lab Pro: stack every swap, one-tap gluten-free, dairy-free, egg-free and less-sugar versions, kitchen mode, printable cards, 50 Butter Judge questions a day and no ads. Every recipe stays free.", '/pro');
 export const dynamic = 'force-dynamic';
 export default function Pro() {
   const live = features.stripe();

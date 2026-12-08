@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { OVEN, OVENHUB } from '@/lib/bj';
-export const metadata: Metadata = { title: 'Baking science 101', description: 'Meet the cast: what flour, fat, sugar, eggs, leaveners and salt actually do, and what happens inside the oven from melt to caramel.', alternates: { canonical: '/science' } };
+export const metadata: Metadata = pageMeta("Baking science 101", "Meet the cast: what flour, fat, sugar, eggs, leaveners and salt actually do, and what happens inside the oven from melt to caramel.", '/science');
 const CAST: [string, string, string][] = [
   ['Flour', 'The builder', 'Flour carries two proteins, glutenin and gliadin, that link up when they meet water and get stirred. The result is gluten, a stretchy net that traps gas. Want chewy? Build more net. Want tender? Stir less, add fat, or use lower-protein flour.'],
   ['Fat', 'The peacekeeper', 'Fat coats flour proteins so they can’t join hands, which keeps things tender. Butter is about 80% fat and 16% water, and that water becomes steam. Shortening and oil are pure fat. Same job, different results.'],
