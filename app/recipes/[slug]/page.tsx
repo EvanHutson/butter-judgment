@@ -37,6 +37,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   const ld: any = {
     '@context': 'https://schema.org', '@type': 'Recipe', name: `${st.t} ${r.full}`, description: r.lede,
     author: { '@type': 'Organization', name: SITE.name }, url: `${SITE.url}/recipes/${slug}`,
+    image: [`${SITE.url}/recipes/${slug}/opengraph-image`, `${SITE.url}/pin/${slug}`],
+    prepTime: iso((st.prep || 15) + (st.chill || 0)), keywords: `${r.n.toLowerCase()}, ${Object.values(r.styles).map((x: any) => x.t.toLowerCase()).join(', ')}`,
     recipeYield: `${c.pieces} ${r.unit}`, cookTime: iso(c.b1), totalTime: iso(c.total), recipeCategory: 'Baking', recipeCuisine: 'American',
     recipeIngredient: lines(c).map((x: any) => `${x.amt} ${x.name}${x.note ? ', ' + x.note : ''}`),
     recipeInstructions: [],

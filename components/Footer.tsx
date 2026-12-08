@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LogoMark } from './Logo';
+import { AMAZON_TAG, AFF_NOTE } from '@/lib/aff';
 export default function Footer() {
   return (
     <footer className="band"><div className="wrap">
@@ -9,6 +10,7 @@ export default function Footer() {
       <Link href="/swaps">Swap guide</Link><Link href="/court">Butter Court</Link><Link href="/pro">Lab Pro</Link>
       <Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
       <span>© {new Date().getFullYear()} Butter Judgment</span>
+      {AMAZON_TAG && <p className="affnote">{AFF_NOTE}</p>}
     </div></footer>
   );
 }

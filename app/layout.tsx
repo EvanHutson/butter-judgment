@@ -10,6 +10,9 @@ import Consent from '@/components/Consent';
 import { SITE } from '@/lib/site';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import AdsLoader from '@/components/AdsLoader';
+import GA from '@/components/GA';
+import { ADSENSE } from '@/lib/ads';
 
 
 export const metadata: Metadata = {
@@ -19,6 +22,14 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: 'website', locale: 'en_US', title: SITE.name, description: `Better bakes start with Butter Judgment. ${SITE.description}` },
   twitter: { card: 'summary_large_image' },
   alternates: { canonical: '/' },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFY || undefined,
+    other: {
+      ...(process.env.NEXT_PUBLIC_BING_VERIFY ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFY } : {}),
+      ...(process.env.NEXT_PUBLIC_PINTEREST_VERIFY ? { 'p:domain_verify': process.env.NEXT_PUBLIC_PINTEREST_VERIFY } : {}),
+      ...(ADSENSE ? { 'google-adsense-account': ADSENSE } : {}),
+    },
+  },
 };
 export const viewport: Viewport = { themeColor: '#FFD23F' };
 
@@ -33,6 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Consent />
         <Analytics />
         <SpeedInsights />
+        <AdsLoader />
+        <GA />
       </body>
     </html>
   );

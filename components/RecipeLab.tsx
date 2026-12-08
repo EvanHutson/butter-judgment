@@ -11,6 +11,8 @@ import Fixer from './Fixer';
 import ProUpsell from './ProUpsell';
 import KitchenMode from './KitchenMode';
 import { usePro } from '@/lib/usePro';
+import { shopLink, AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
+import ShareBar from './ShareBar';
 import Reviews from './Reviews';
 
 type S = any;
@@ -223,6 +225,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(c.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
           {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
         </div>
+        <ShareBar id={id} title={`${st.t} ${r.full}`} />
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
             <div className="protools">
@@ -285,7 +288,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';
               return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{h}</h3><p>{p}</p></div></li>; })}</ol>
               : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol>}</div>
-          <div><h2>Recommended gear</h2><p className="lede2">Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts to what you’ve got.</p><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
+          <div><h2>Recommended gear</h2><p className="lede2">Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts to what you’ve got.</p><div className="hw">{r.hw.map((x: string[]) => { const u = shopLink(x[0]); return <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p>{u && <a className="shop" href={u} target="_blank" rel="sponsored nofollow noopener">See options on Amazon</a>}</div>; })}</div>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
         </div>
       </div></section>

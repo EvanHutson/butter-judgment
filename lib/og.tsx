@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { recipeArt } from './art';
+import { AX, R } from './bj';
 import { SITE } from './site';
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -15,24 +16,76 @@ async function fonts() {
   return [{ name: 'Fredoka', data: b, weight: 700 as const, style: 'normal' as const }, { name: 'Fredoka', data: s, weight: 600 as const, style: 'normal' as const }];
 }
 
-/** Site-wide share card: logo, name and the catchphrase. */
+
+const INK = '#2a1a10', BUTTER = '#FFD23F', CREAM = '#FFF6DF';
+export const PIN_SIZE = { width: 1000, height: 1500 };
+
+/* A pretend texture slider: shows at a glance that the recipe is something you tune. */
+function Slider({ labels, at = .3, w = 520, dark = false }: { labels: string[]; at?: number; w?: number; dark?: boolean }) {
+  const fg = dark ? CREAM : INK;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', width: w }}>
+      <div style={{ display: 'flex', position: 'relative', height: 44, alignItems: 'center' }}>
+        <div style={{ display: 'flex', width: '100%', height: 14, borderRadius: 7, background: dark ? '#ffffff33' : '#2a1a1026', border: `3px solid ${fg}` }} />
+        <div style={{ display: 'flex', position: 'absolute', left: 0, width: w * at, height: 14, borderRadius: 7, background: BUTTER, border: `3px solid ${fg}` }} />
+        <div style={{ display: 'flex', position: 'absolute', left: w * at - 22, width: 44, height: 44, borderRadius: 22, background: BUTTER, border: `5px solid ${fg}`, boxShadow: `0 4px 0 ${fg}` }} />
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontSize: 26, fontWeight: 600, color: fg }}>
+        {labels.map(l => <span key={l}>{l}</span>)}
+      </div>
+    </div>
+  );
+}
+const Plate = ({ id, d }: { id: string; d: number }) => (
+  <div style={{ display: 'flex', width: d, height: d, borderRadius: d / 2, background: CREAM, border: `6px solid ${INK}`, boxShadow: `0 14px 0 ${INK}`, alignItems: 'center', justifyContent: 'center' }}>
+    <img src={art(id)} width={d * .92} height={d * .92} alt="" />
+  </div>
+);
+const Brand = ({ size = 40, dark = false }: { size?: number; dark?: boolean }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: size * .4 }}>
+    <img src={uri(LOGO)} width={size * 2} height={size * 1.6} alt="" />
+    <div style={{ fontSize: size, fontWeight: 700, color: dark ? CREAM : INK }}>Butter Judgment</div>
+  </div>
+);
+const Cta = ({ children, size = 32 }: { children: React.ReactNode; size?: number }) => (
+  <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: size, fontWeight: 700, background: BUTTER, color: INK, padding: `${size * .4}px ${size * .8}px`, borderRadius: size * .6, border: `4px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`, alignItems: 'center', gap: size * .35 }}>{children}<svg width={size * .9} height={size * .9} viewBox="0 0 24 24"><path d="M4 12h14M12 5l7 7-7 7" stroke={INK} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
+);
+const host = SITE.url.replace('https://', '');
+
+/* The texture words for a recipe's main slider, or its sizes for one-style recipes. */
+function dial(id: string): { name: string; labels: string[] } {
+  const ax = AX[id];
+  if (ax?.a) return { name: ax.a[0], labels: ax.a.slice(1) };
+  const r = R[id], sz = r.sizes ? Object.values(r.sizes).map((x: any) => x.l) : [];
+  return { name: 'Size', labels: sz.length >= 2 ? sz.slice(0, 3) : ['Small', 'Regular', 'Big'] };
+}
+function pitch(id: string) {
+  const ax = AX[id];
+  if (!ax?.a) return 'One right way, scaled to exactly how many you need.';
+  const a = ax.a.slice(1).map((x: string) => x.toLowerCase()), b = ax.b ? ax.b.slice(1).map((x: string) => x.toLowerCase()) : [];
+  const one = a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+  return one[0].toUpperCase() + one.slice(1) + '.' + (b.length >= 2 ? ' ' + b[0][0].toUpperCase() + b[0].slice(1) + ' to ' + b[b.length - 1] + '.' : '');
+}
+/** Site-wide share card. */
 export async function siteCard() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#FFD23F', fontFamily: 'Fredoka', color: '#2a1a10', padding: 64, position: 'relative' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: 700 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-            <img src={uri(LOGO)} width={150} height={120} alt="" />
-            <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1 }}>Butter Judgment</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: INK, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -260, top: -140, width: 860, height: 860, borderRadius: 430, background: BUTTER }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '52px 0 52px 64px', width: 640 }}>
+          <Brand size={38} dark />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.04, color: BUTTER, width: 500 }}>Better bakes start with Butter Judgment.</div>
+            <div style={{ fontSize: 30, fontWeight: 600, marginTop: 22, lineHeight: 1.25, width: 520 }}>Slide to your texture. Scale the batch. Use the pan you own.</div>
           </div>
-          <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.1, marginTop: 40 }}>Better bakes start with Butter Judgment.</div>
-          <div style={{ fontSize: 30, fontWeight: 600, marginTop: 28, opacity: .8 }}>Interactive baking recipes · texture, batch, swaps and the science</div>
-          <div style={{ fontSize: 28, fontWeight: 700, marginTop: 36, background: '#2a1a10', color: '#FFD23F', padding: '10px 22px', borderRadius: 14, alignSelf: 'flex-start' }}>{SITE.url.replace('https://', '')}</div>
+          <Cta size={30}>Start baking free</Cta>
         </div>
-        <div style={{ display: 'flex', position: 'absolute', right: 30, top: 60, width: 440, height: 520 }}>
-          <img src={art('chocolate-chip-cookies')} width={300} height={300} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
-          <img src={art('cinnamon-rolls')} width={260} height={260} style={{ position: 'absolute', right: 0, top: 120 }} alt="" />
-          <img src={art('croissants')} width={280} height={280} style={{ position: 'absolute', left: 40, top: 250 }} alt="" />
+        <div style={{ display: 'flex', position: 'absolute', right: 24, top: 40, width: 450, height: 550 }}>
+          <div style={{ display: 'flex', position: 'absolute', left: 10, top: 10 }}><Plate id="chocolate-chip-cookies" d={270} /></div>
+          <div style={{ display: 'flex', position: 'absolute', right: 0, top: 170 }}><Plate id="cinnamon-rolls" d={230} /></div>
+          <div style={{ display: 'flex', position: 'absolute', left: 50, top: 272 }}><Plate id="croissants" d={230} /></div>
+          <div style={{ display: 'flex', position: 'absolute', right: 6, bottom: -22, fontSize: 24, fontWeight: 700, color: INK }}>{host}</div>
+          <div style={{ display: 'flex', position: 'absolute', right: 20, top: 20, fontSize: 28, fontWeight: 700, background: CREAM, color: INK, padding: '10px 20px', borderRadius: 40, border: `4px solid ${INK}`, transform: 'rotate(8deg)' }}>26 recipes</div>
         </div>
       </div>
     ),
@@ -40,27 +93,49 @@ export async function siteCard() {
   );
 }
 
-/** Share card for one recipe: its drawing, name and the catchphrase. */
+/** Share card for one recipe: big plate, the texture dial and a call to action. */
 export async function recipeCard(id: string, title: string, color: string) {
+  const d = dial(id);
+  const name = title.split(',')[0];
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: color, fontFamily: 'Fredoka', color: '#fff', padding: 56 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 660 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <img src={uri(LOGO)} width={80} height={64} alt="" />
-            <div style={{ fontSize: 40, fontWeight: 700 }}>Butter Judgment</div>
-          </div>
-          <div style={{ fontSize: title.length > 34 ? 64 : 76, fontWeight: 700, lineHeight: 1.05 }}>{title}</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: color, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -120, top: -60, width: 760, height: 760, borderRadius: 380, background: '#ffffff22' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 0 50px 60px', width: 660 }}>
+          <Brand size={34} dark />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: 32, fontWeight: 600, opacity: .9 }}>Pick your texture, scale the batch, swap what you’re missing.</div>
-            <div style={{ fontSize: 34, fontWeight: 700, marginTop: 18, color: '#FFD23F' }}>Better bakes start with Butter Judgment.</div>
+            <div style={{ fontSize: name.length > 22 ? 70 : 84, fontWeight: 700, lineHeight: 1, color: CREAM }}>{name}</div>
+            <div style={{ fontSize: 34, fontWeight: 600, marginTop: 14, color: BUTTER }}>{pitch(id)}</div>
+            <div style={{ display: 'flex', marginTop: 30 }}><Slider labels={d.labels} at={.36} w={540} dark /></div>
           </div>
+          <Cta size={30}>Tune this recipe</Cta>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 430, background: '#ffffff1f', borderRadius: 28, border: '4px solid #2a1a10' }}>
-          <img src={art(id)} width={400} height={400} alt="" />
-        </div>
+        <div style={{ display: 'flex', position: 'absolute', right: 50, top: 70 }}><Plate id={id} d={470} /></div>
+        <div style={{ display: 'flex', position: 'absolute', right: 44, bottom: 30, fontSize: 24, fontWeight: 700, color: CREAM, opacity: .85 }}>{host}</div>
       </div>
     ),
     { ...OG_SIZE, fonts: await fonts() },
+  );
+}
+
+/** Tall Pinterest pin for one recipe (2:3). */
+export async function pinCard(id: string, title: string, color: string) {
+  const d = dial(id), name = title.split(',')[0];
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', background: color, fontFamily: 'Fredoka', color: CREAM, padding: '60px 64px', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', left: -150, top: 330, width: 1300, height: 1300, borderRadius: 650, background: '#ffffff1c' }} />
+        <Brand size={40} dark />
+        <div style={{ display: 'flex', fontSize: name.length > 20 ? 92 : 108, fontWeight: 700, lineHeight: 1, textAlign: 'center', marginTop: 46, justifyContent: 'center' }}>{name}</div>
+        <div style={{ display: 'flex', fontSize: 42, fontWeight: 600, color: BUTTER, marginTop: 20, textAlign: 'center', justifyContent: 'center' }}>{pitch(id)}</div>
+        <div style={{ display: 'flex', marginTop: 50 }}><Plate id={id} d={620} /></div>
+        <div style={{ display: 'flex', marginTop: 60 }}><Slider labels={d.labels} at={.36} w={720} dark /></div>
+        <div style={{ display: 'flex', gap: 16, marginTop: 44, fontSize: 30, fontWeight: 600 }}>
+          {['Any batch size', 'Swaps', 'The science'].map(t => <div key={t} style={{ display: 'flex', padding: '8px 20px', borderRadius: 30, border: `3px solid ${CREAM}` }}>{t}</div>)}
+        </div>
+        <div style={{ display: 'flex', position: 'absolute', bottom: 60, left: 0, right: 0, justifyContent: 'center' }}><Cta size={38}>Get the recipe at {host}</Cta></div>
+      </div>
+    ),
+    { ...PIN_SIZE, fonts: await fonts() },
   );
 }

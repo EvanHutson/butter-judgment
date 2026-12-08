@@ -393,7 +393,7 @@ a{color:inherit}
 .gbtn{min-height:50px;border-radius:12px;border:2.5px solid var(--line2);background:var(--card);font-weight:800;font-size:16px;cursor:pointer;color:var(--ink)}
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;background:#fff;color:#2a1a10;border:2.5px solid #2a1a10;border-radius:16px;box-shadow:5px 5px 0 #2a1a10;padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .consent p{margin:0;flex:1 1 280px;font-size:14.5px}
-.adslot{border:2px dashed var(--line2);border-radius:14px;min-height:120px;display:grid;place-content:center;color:var(--soft);font-size:13px;margin:24px auto;max-width:970px}
+.adslot{margin:28px auto;max-width:970px;padding:0 16px;min-height:100px}.adlabel{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:center;margin-bottom:4px}
 .acct .ahead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .acct .ahead .jc{margin-top:0}
 .acct .agrid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.8fr);gap:24px;align-items:start;margin-top:28px}
@@ -462,3 +462,12 @@ i.lock{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;tex
 .kitsum{margin-top:10px;font-size:.9rem}
 .kitnote ul{margin:6px 0 0;padding-left:1.1em}.kitnote li{margin:4px 0}
 @media (max-width:560px){.kitrow{grid-template-columns:1fr;gap:4px}}
+
+/* Share and shop */
+.sharebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sharebar .btn{min-height:40px}
+.pinbtn{background:#E60023!important;color:#fff!important;border-color:#E60023!important}
+.hw .shop{display:inline-block;margin-top:6px;font-weight:700;font-size:14px}
+.affnote,.affnote2{font-size:12px;opacity:.75}
+.affnote{flex-basis:100%;margin:6px 0 0}
+@media print{.sharebar{display:none!important}}

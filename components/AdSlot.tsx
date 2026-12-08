@@ -1,21 +1,28 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { getConsent } from './Consent';
-import { supabaseBrowser } from '@/lib/supabase/client';
-/** Reserved ad space. Shown only when ads are enabled, never to Lab Pro members, never inside the recipe controls. */
+import { useEffect, useRef, useState } from 'react';
+import { ADS_ON, ADSENSE, AD_SLOT } from '@/lib/ads';
+declare global { interface Window { adsbygoogle?: unknown[] } }
+/** One in-page ad unit. Shown only when ads are on and an ad unit id is set; never to Lab Pro (the script never loads for them). */
 export default function AdSlot({ name }: { name: string }) {
-  const [on, setOn] = useState(false);
+  const [ready, setReady] = useState(false);
+  const pushed = useRef(false);
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_ADS_ENABLED !== '1') return;
-    let alive = true;
-    (async () => {
-      const sb = supabaseBrowser();
-      const { data } = await sb.auth.getUser();
-      if (data.user) { const { data: pro } = await sb.rpc('am_i_pro'); if (pro) return; }
-      if (alive) setOn(true);
-    })();
-    return () => { alive = false; };
+    if (!ADS_ON || !AD_SLOT) return;
+    const go = () => setReady(true);
+    if (document.getElementById('bj-adsense')) go();
+    window.addEventListener('bj-ads-ready', go);
+    return () => window.removeEventListener('bj-ads-ready', go);
   }, []);
-  if (!on) return null;
-  return <div className="adslot" data-ad-slot={name} data-consent={getConsent() || 'none'} aria-label="Advertisement">Advertisement</div>;
+  useEffect(() => {
+    if (!ready || pushed.current) return;
+    pushed.current = true;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+  }, [ready]);
+  if (!ready) return null;
+  return (
+    <div className="adslot" aria-label="Advertisement" data-name={name}>
+      <span className="adlabel">Advertisement</span>
+      <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-client={ADSENSE} data-ad-slot={AD_SLOT} data-ad-format="auto" data-full-width-responsive="true" />
+    </div>
+  );
 }
