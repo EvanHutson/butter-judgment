@@ -272,8 +272,12 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <h2 style={{ marginTop: 44 }}>Meet this recipe’s cast</h2>
         <div className="cast">{r.cast.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
         <div className="two">
-          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</p>
-            <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol></div>
+          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">{r.timeline ? <>Minute by minute for your {st.t.toLowerCase()} {r.full} at {tempShort(st.temp)}, {c.b0}–{c.b1} minutes for the size you picked.</> : <>What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</>}</p>
+            {r.timeline ? <ol className="oven tl">{r.timeline.map(([at, f, h, p]: [number, number | null, string, string], j: number) => {
+              const mid = (c.b0 + c.b1) / 2, lab = at === 0 ? 'Minute 0' : at < 1 ? `Minute ${Math.max(1, Math.round(at * mid))}` : at === 1 ? `${c.b0}–${c.b1} min` : 'After';
+              const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';
+              return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{h}</h3><p>{p}</p></div></li>; })}</ol>
+              : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol>}</div>
           <div><h2>Hardware</h2><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
         </div>
