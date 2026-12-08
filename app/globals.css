@@ -405,3 +405,8 @@ a{color:inherit}
 .notice{background:var(--tint);border:2px solid var(--line2);border-radius:12px;padding:12px 14px;font-weight:700}
 @media(max-width:700px){.nav .wrap{justify-content:space-between}.nav nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px}.nav nav::-webkit-scrollbar{display:none}.nav nav a{white-space:nowrap;flex:0 0 auto}.navacct{min-height:38px;font-size:14px}}
 @media(min-width:701px) and (max-width:1220px){.nav nav a{padding:8px 8px;font-size:14px}.nav .wrap{gap:8px 12px}}
+
+.catnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.catnav a{border:2.5px solid #2a1a10;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;color:#2a1a10;background:#fff}.catnav a small{opacity:.6;margin-left:4px}.catnav a:hover{background:var(--by)}
+.catsec{margin-top:36px;scroll-margin-top:90px}.catsec h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+.moreall{text-align:center;margin:22px 0 0}.moreall .cta2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;border:2.5px solid #2a1a10}
+.bakepick select{min-height:46px;font:inherit;font-weight:700;padding:0 14px;border:2.5px solid #2a1a10;border-radius:12px;background:#fff;color:#2a1a10;margin:0 0 14px 8px}

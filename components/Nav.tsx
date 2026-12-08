@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { LogoMark } from './Logo';
 import { useUser } from '@/lib/useUser';
 
-const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/recipes/cookies', 'Cookies'], ['/recipes/brownies', 'Brownies'], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/court', 'Butter Court']];
+const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/court', 'Butter Court']];
 
 export default function Nav() {
   const path = usePathname();
@@ -13,7 +13,7 @@ export default function Nav() {
     <header className="nav"><div className="wrap">
       <Link className="brand" href="/"><LogoMark />Butter Judgment</Link>
       <nav aria-label="Main">
-        {LINKS.map(([h, l]) => <Link key={h} href={h} className={path === h ? 'on' : ''} aria-current={path === h ? 'page' : undefined}>{l}</Link>)}
+        {LINKS.map(([h, l]) => <Link key={h} href={h} className={path === h || (h === '/recipes' && path.startsWith('/recipes')) ? 'on' : ''} aria-current={path === h ? 'page' : undefined}>{l}</Link>)}
         <Link className={'pro' + (path === '/pro' ? ' on' : '')} href="/pro">Lab Pro</Link>
       </nav>
       <Link className="navacct" href={user ? '/account' : '/login'}>{user ? 'My bakes' : 'Sign in'}</Link>

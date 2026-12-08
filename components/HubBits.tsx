@@ -31,13 +31,13 @@ export function HubFixer() {
   const [k, setK] = useState('cookies');
   return (
     <>
-      <div className="bakepick seg" role="radiogroup" aria-label="Which bake?">{Object.entries(R).map(([id, v]: any) => <button key={id} role="radio" aria-checked={k === id} onClick={() => setK(id)}>{v.n}</button>)}</div>
+      <div className="bakepick"><label htmlFor="fixbake"><b>Which bake?</b></label> <select id="fixbake" value={k} onChange={e => setK(e.target.value)}>{Object.entries(R).map(([id, v]: any) => <option key={id} value={id}>{v.n}</option>)}</select></div>
       <Fixer key={k} id={k} level={prefs.level} />
     </>
   );
 }
 
-export const VOPTS: [string, string][] = [['yellow-cake', 'Yellow cake'], ['cinnamon-rolls', 'Cinnamon rolls'], ['sugar-cookies', 'Sugar cookies'], ['pizza-dough', 'Pizza dough'], ['cornbread', 'Cornbread']];
+export const VOPTS: [string, string][] = [['chocolate-cake', 'Chocolate layer cake'], ['focaccia', 'Focaccia'], ['sandwich-bread', 'Sandwich bread'], ['cheesecake', 'Cheesecake'], ['apple-pie', 'Apple pie (with filling)']];
 export function Vote() {
   const { user, ready } = useUser();
   const [counts, setCounts] = useState<Record<string, number> | null>(null);

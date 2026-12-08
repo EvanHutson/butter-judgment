@@ -11,7 +11,6 @@ import Fixer from './Fixer';
 import Reviews from './Reviews';
 
 type S = any;
-const NEW = new Set(['pancakes', 'banana', 'scones', 'pie']);
 const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
 
 function Seg({ label, opts, value, onPick }: { label: string; opts: [string, React.ReactNode][]; value: string; onPick: (k: string) => void }) {
@@ -92,7 +91,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
 
   /* ----- derived text ----- */
   const bake = c.b0 + '–' + c.b1 + ' min', unitWord = r.batch === 'pan' ? 'pan' : r.perBase;
-  const stats: [string, string][] = [[tempShort(st.temp), r.perBase === 'griddle batch' ? 'griddle' : 'oven'], [bake, r.perBase === 'griddle batch' ? 'per batch' : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', id === 'pancakes' || id === 'muffins' ? 'rest' : 'chill'], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? 's' : '')]];
+  const heatL = r.heat || (r.perBase === 'griddle batch' ? 'griddle' : 'oven'), chillL = r.chillL || (id === 'pancakes' || id === 'muffins' || id === 'waffles' ? 'rest' : 'chill');
+  const stats: [string, string][] = [[tempShort(st.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
   const svg = DRAW[id](st, c.s, r);
   const g = (k: string) => c.ing[k] || 0, fl = g('flour');
   const fat = g('butter') * .81 + g('shortening') + g('oil') + g('coconut'), sug = g('white') + g('brown'), egg = g('egg') * 50 + g('yolk') * 18;
@@ -112,7 +112,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     <div style={{ ['--hero' as any]: r.hero }}>
       <section className="rhero band" id="rtop"><div className="wrap">
         <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a> / <span>{r.n}</span></div>
-        <h1>{id in H1 ? (H1 as any)[id] : r.n}{NEW.has(id) && <span className="tested">New: test bake pending</span>}</h1>
+        <h1>{id in H1 ? (H1 as any)[id] : r.n}{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
         <p className="lede">{r.lede}</p>
         <a className="stars" href="#reviews">{initialRating && initialRating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(initialRating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(initialRating.avg_stars))}</b> {Number(initialRating.avg_stars).toFixed(1)} from {initialRating.review_count} baker verdict{initialRating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
         <div className="lab">
@@ -176,7 +176,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <div className="meta">
           <span>Makes <b>{c.pieces} {r.unit}</b>{r.batch === 'pan' ? ` (${r.pans[c.s.pan].l}${c.s.pans > 1 ? ' ×' + c.s.pans : ''})` : ''}</span>
           {c.piece ? <span><b>{c.piece} g</b> each</span> : null}
-          <span>{r.perBase === 'griddle batch' ? 'Griddle' : 'Oven'} <b>{tempTxt(st.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
+          <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(st.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
           {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
         </div>
         <div className="rgrid">
@@ -218,7 +218,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <h2 style={{ marginTop: 44 }}>Meet this recipe’s cast</h2>
         <div className="cast">{r.cast.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
         <div className="two">
-          <div><h2>Inside the {r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</p>
+          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</p>
             <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol></div>
           <div><h2>Hardware</h2><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>

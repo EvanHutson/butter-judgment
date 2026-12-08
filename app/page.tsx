@@ -2,7 +2,7 @@ import Tile from '@/components/Tile';
 import { MascotQuip, LevelPicker, HubFixer, Vote, Newsletter } from '@/components/HubBits';
 import Court from '@/components/Court';
 import AdSlot from '@/components/AdSlot';
-import { SLUGS } from '@/lib/recipes';
+import { SLUGS, FEATURED } from '@/lib/recipes';
 import { SW } from '@/lib/bj';
 
 export default function Home() {
@@ -15,11 +15,12 @@ export default function Home() {
           <h1>Better bakes start with Butter Judgment.</h1>
           <p>Tell us how you like it: chewy or cakey, flaky or fudgy. We scale the recipe, swap what you’re missing and explain every step, so your next batch beats your last.</p>
           <div className="cta"><a className="cta1" href="/recipes/cookies">Start with cookies →</a><a className="cta2" href="/recipes">Browse every recipe</a></div>
-          <div className="jump"><span>Or jump to</span><a href="/recipes/brownies">Brownies</a><a href="/recipes/pancakes">Pancakes</a><a href="/recipes/banana">Banana bread</a><a href="/fix">Fix a bad bake</a></div>
+          <div className="jump"><span>Or jump to</span><a href="/recipes/cinnamon-rolls">Cinnamon rolls</a><a href="/recipes/pizza-dough">Pizza dough</a><a href="/recipes/brownies">Brownies</a><a href="/fix">Fix a bad bake</a></div>
           <LevelPicker />
           <div className="trust"><span>{SLUGS.length} recipe labs</span><span>{swaps} swaps explained</span><span>3 skill levels</span><span>Free to use</span></div>
         </div><MascotQuip /></div>
-        <div className="tiles">{SLUGS.map(id => <Tile key={id} id={id} />)}</div>
+        <div className="tiles">{FEATURED.map(id => <Tile key={id} id={id} />)}</div>
+        <p className="moreall"><a className="cta2" href="/recipes">See all {SLUGS.length} recipes →</a></p>
         <div className="how">
           <div><b>Make the call</b><span>Chewy or crumbly, fudgy or cakey. Slide between tested styles and the recipe rebuilds itself.</span></div>
           <div><b>Scale the batch</b><span>Any count or pan size. Eggs, sticks of butter and teaspoons all recalculate.</span></div>
