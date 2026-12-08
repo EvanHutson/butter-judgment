@@ -1,0 +1,236 @@
+'use client';
+/* The interactive recipe page: Crumb Control sliders, presets, batch, swaps, live drawing, method and science. */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { R, AX, SW, GLABEL, PANTRY, OVEN } from '@/lib/bj';
+import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW } from '@/lib/bj';
+import { DRAW } from '@/lib/bj';
+import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
+import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
+import { supabaseBrowser } from '@/lib/supabase/client';
+import Fixer from './Fixer';
+import Reviews from './Reviews';
+
+type S = any;
+const NEW = new Set(['pancakes', 'banana', 'scones', 'pie']);
+const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
+
+function Seg({ label, opts, value, onPick }: { label: string; opts: [string, React.ReactNode][]; value: string; onPick: (k: string) => void }) {
+  return <div className="seg" role="radiogroup" aria-label={label}>{opts.map(([k, l]) => <button key={k} role="radio" aria-checked={value === k} onClick={() => onPick(k)}>{l}</button>)}</div>;
+}
+
+function presetLabels(pre: any[], i: number, same: (p: number[]) => boolean, width: number, onPick: (p: number[]) => void) {
+  const items = pre.map(x => ({ x, v: x.p[i] })).sort((a, b) => a.v - b.v), rows: number[] = [];
+  const ppx = Math.max(1, width / 100);
+  const out = items.map(it => {
+    const w = (it.x.l.length * 6.6 + 22) / ppx, side = it.v < .08 ? 'l' : it.v > .92 ? 'r' : '', on = same(it.x.p), c = it.v * 100;
+    const x0 = side === 'l' ? c - 1 : side === 'r' ? c - w : c - w / 2, x1 = x0 + w;
+    let r = 0; while (rows[r] !== undefined && x0 < rows[r] + 1.5) r++; rows[r] = x1;
+    return <button type="button" key={it.x.l} className={`${side} ${on ? 'on' : ''}`} style={{ left: `${c}%`, top: r * 30 }} aria-label={`Jump to preset ${it.x.l}`} aria-current={on || undefined} onClick={() => onPick(it.x.p)}>{it.x.l}</button>;
+  });
+  return { out, rows: Math.max(1, rows.length) };
+}
+
+export default function RecipeLab({ id, initialRating }: { id: string; initialRating?: { avg_stars: number; review_count: number } | null }) {
+  const r = R[id];
+  const [prefs, setPrefs] = usePrefs();
+  const [s, setS] = useState<S>(() => normalize(id, {}));
+  const [pop, setPop] = useState(false);
+  const [toast, setToast] = useState('');
+  const [rep, setRep] = useState(''); const [repMsg, setRepMsg] = useState('');
+  const [plw, setPlw] = useState(360);
+  const plRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let st: any = loadRecipeState(id) || {};
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('style')) st = { ...st, style: q.get('style'), pos: null };
+    const sw = q.get('sw'); if (sw && sw.includes(':')) { const [g, v] = sw.split(':'); st = { ...st, sw: { ...(st.sw || {}), [g]: v } }; }
+    setS(normalize(id, st));
+  }, [id]);
+  useEffect(() => { saveRecipeState(id, s); }, [id, s]);
+  useEffect(() => {
+    const el = plRef.current; if (!el) return;
+    const ro = new ResizeObserver(() => setPlw(el.clientWidth || 360)); ro.observe(el); return () => ro.disconnect();
+  }, []);
+
+  setUnits(prefs.units);
+  const c = useMemo(() => { setUnits(prefs.units); return calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } }); }, [id, s, prefs.units]);
+  const st = c.st;
+  const L = useMemo(() => { setUnits(prefs.units); return lines(c); }, [c, prefs.units]);
+  const ctx = buildCtx(id, c, prefs.units);
+  const act = activeSwaps(c);
+  const steps: string[][] = st.steps(ctx);
+
+  const change = (patch: Partial<S>, anim = false) => {
+    setS((prev: S) => normalize(id, { ...prev, ...patch }));
+    if (anim) { setPop(true); setTimeout(() => setPop(false), 160); }
+  };
+
+  /* ----- Crumb Control ----- */
+  const A = AX[id], P: number[] = s.pos || A.pos[c.s.style];
+  const same = (q: number[]) => Math.hypot(q[0] - P[0], q[1] - P[1]) < .03;
+  let pre = A.presets.map((x: any) => ({ l: x[0], k: x[1], p: x[1] ? A.pos[x[1]] : x[2], d: x[1] ? r.styles[x[1]].d : x[3], easy: x[1] && r.styles[x[1]].easy }));
+  if (prefs.level === 'beginner') pre = [...pre].sort((a: any, b: any) => (b.easy ? 1 : 0) - (a.easy ? 1 : 0));
+  const hit = pre.find((x: any) => same(x.p));
+  const goPos = (p: number[]) => change({ pos: p }, true);
+
+  const slider = (n: 'A' | 'B', i: 0 | 1, ax: string[]) => {
+    const pl = presetLabels(pre, i, same, plw, goPos), v = Math.round(P[i] * 100);
+    return (
+      <div className={'sl' + (hit ? ' onp' : '')}>
+        <label htmlFor={'sl' + n}><span>{ax[0]}</span><output htmlFor={'sl' + n}>{AXW(ax, P[i])}</output></label>
+        <div className="track">
+          <input type="range" id={'sl' + n} min={0} max={100} step={1} value={v} style={{ ['--v' as any]: v + '%' }}
+            onChange={e => { const nv = +e.target.value / 100; change({ pos: i === 0 ? [nv, P[1]] : [P[0], nv] }); }} />
+          <div className="ticks" aria-hidden="true">{pre.map((x: any) => <i key={x.l} className={same(x.p) ? 'on' : ''} style={{ left: x.p[i] * 100 + '%' }} />)}</div>
+        </div>
+        <div className="plabels" ref={i === 0 ? plRef : undefined} style={{ height: pl.rows * 30 }}>{pl.out}</div>
+        <div className="ends"><span>{ax[1]}</span><span>{ax[3]}</span></div>
+      </div>
+    );
+  };
+
+  /* ----- derived text ----- */
+  const bake = c.b0 + '–' + c.b1 + ' min', unitWord = r.batch === 'pan' ? 'pan' : r.perBase;
+  const stats: [string, string][] = [[tempShort(st.temp), r.perBase === 'griddle batch' ? 'griddle' : 'oven'], [bake, r.perBase === 'griddle batch' ? 'per batch' : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', id === 'pancakes' || id === 'muffins' ? 'rest' : 'chill'], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? 's' : '')]];
+  const svg = DRAW[id](st, c.s, r);
+  const g = (k: string) => c.ing[k] || 0, fl = g('flour');
+  const fat = g('butter') * .81 + g('shortening') + g('oil') + g('coconut'), sug = g('white') + g('brown'), egg = g('egg') * 50 + g('yolk') * 18;
+
+  const copy = async () => {
+    const t = st.t + ' ' + r.full + ' (' + c.pieces + ')\n' + L.map((x: any) => '- ' + x.amt + ' ' + x.name + (x.note ? ', ' + x.note : '')).join('\n');
+    try { await navigator.clipboard.writeText(t); setToast('Ingredient list copied.'); } catch { setToast('Copying was blocked. Select the list and copy it by hand.'); }
+  };
+  const sendReport = async () => {
+    if (!rep.trim()) { setRepMsg('Tell us what happened first.'); return; }
+    const sb = supabaseBrowser(); const { data } = await sb.auth.getUser();
+    const { error } = await sb.from('recipe_reports').insert({ recipe: id, user_id: data.user?.id ?? null, setup: { style: c.s.style, pos: s.pos, sw: s.sw, size: s.size, units: prefs.units }, body: rep.trim().slice(0, 1000) });
+    if (error) setRepMsg('Couldn’t send just now. Try again in a moment.'); else { setRep(''); setRepMsg('Thanks. Every report gets read before the next test bake.'); }
+  };
+
+  return (
+    <div style={{ ['--hero' as any]: r.hero }}>
+      <section className="rhero band" id="rtop"><div className="wrap">
+        <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a> / <span>{r.n}</span></div>
+        <h1>{id in H1 ? (H1 as any)[id] : r.n}{NEW.has(id) && <span className="tested">New: test bake pending</span>}</h1>
+        <p className="lede">{r.lede}</p>
+        <a className="stars" href="#reviews">{initialRating && initialRating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(initialRating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(initialRating.avg_stars))}</b> {Number(initialRating.avg_stars).toFixed(1)} from {initialRating.review_count} baker verdict{initialRating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
+        <div className="lab">
+          <div className="panel">
+            <div className="q"><h3 id="lvlLab">Your level</h3><div className="lvlseg" role="radiogroup" aria-labelledby="lvlLab">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
+            <div className="q"><h3>Crumb Control: how do you like them?</h3>
+              <div className="presets" aria-label="Presets">{pre.map((x: any) => <button key={x.l} aria-pressed={same(x.p)} onClick={() => goPos(x.p)}>{x.l}{x.easy && <i className="badge">{prefs.level === 'beginner' ? 'Start here' : 'Easy'}</i>}<small>{x.d}</small></button>)}</div>
+              {slider('A', 0, A.a)}{slider('B', 1, A.b)}
+              <p className="blendnote" aria-live="polite">
+                {hit && <><b>You’re on a preset:</b><span className="hit">{hit.l}</span><br /></>}
+                <b>Your bake:</b> {AXW(A.a, P[0]).toLowerCase()} and {AXW(A.b, P[1]).toLowerCase()}. Dots and labels on the sliders mark the presets.<br />
+                {c.blend ? `Custom blend: amounts, oven and timing are interpolated between our tested styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
+              </p>
+            </div>
+            {r.sizes && <div className="q"><h3>Size</h3><Seg label="Size" value={c.s.size} onPick={k => change({ size: k }, true)} opts={Object.entries(r.sizes).map(([k, v]: any) => [k, <>{v.l}<small>{v.s ? v.s : Math.round(st.piece * v.m) + ' g each'}</small></>])} /></div>}
+            {r.batch === 'count' ? (
+              <div className="q"><h3><label htmlFor="count">How many {r.unit}?</label></h3>
+                <div className="count">
+                  <button className="step" aria-label="Fewer" onClick={() => change({ count: c.s.count - (c.s.count > 24 ? 6 : c.s.count > 12 ? 2 : 1) })}>−</button>
+                  <input id="count" type="number" inputMode="numeric" min={r.min} max={r.max} value={c.s.count} onChange={e => { const n = Math.round(+e.target.value); if (isFinite(n)) change({ count: Math.min(r.max, Math.max(r.min, n)) }); }} />
+                  <button className="step" aria-label="More" onClick={() => change({ count: c.s.count + (c.s.count >= 24 ? 6 : c.s.count >= 12 ? 2 : 1) })}>+</button>
+                  <span className="cunit">{r.unit}</span>
+                  <div className="quick">{r.quick.map((n: number) => <button key={n} aria-pressed={c.s.count === n} onClick={() => change({ count: n })}>{n}</button>)}</div>
+                </div></div>
+            ) : (
+              <div className="q"><h3>Pan</h3><Seg label="Pan" value={c.s.pan} onPick={k => change({ pan: k }, true)} opts={Object.entries(r.pans).map(([k, v]: any) => [k, <>{v.l}<small>{v.s}</small></>])} />
+                <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
+            )}
+            <div className="q"><h3>Swaps and pantry</h3>
+              {pantryFor(c).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => change({ sw: { ...s.sw, [gk]: swapFor(gk, c) ? '' : PANTRY[gk][1](st) } })}>{PANTRY[gk][0]}</button>)}</div>}
+              <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c)).map(gk => {
+                const opts = SW[gk].filter((o: any) => !o.ok || o.ok(st)), so = swapFor(gk, c);
+                return <div key={gk} className={so ? 'on' : ''}><label htmlFor={'sw-' + gk}>{GLABEL[gk]}</label>
+                  <select id={'sw-' + gk} value={so?.id || ''} onChange={e => change({ sw: { ...s.sw, [gk]: e.target.value } })}><option value="">As written</option>{opts.map((o: any) => <option key={o.id} value={o.id}>{o.l}</option>)}</select>
+                  {so && <div className="effs">{so.eff.map((e: string) => <span key={e}>{e}</span>)}</div>}</div>;
+              })}</div>
+            </div>
+            <div className="q"><h3>{r.mixL}</h3><Seg label={r.mixL} value={c.s.mix} onPick={k => change({ mix: k }, true)} opts={Object.entries(r.mix).map(([k, v]: any) => [k, v.l])} /></div>
+            <div className="q"><h3>Extras and units</h3>
+              {Object.keys(r.extras || {}).length > 0 && <div className="seg">{Object.entries(r.extras).map(([k, v]: any) => <button key={k} aria-pressed={!!s.ex[k]} onClick={() => change({ ex: { ...s.ex, [k]: !s.ex[k] } }, true)}>{v.l}</button>)}</div>}
+              <div style={{ marginTop: 6 }}><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>
+            </div>
+          </div>
+
+          <div className="stage">
+            <div className="vt"><h2>{st.t}</h2><p>{st.sub}</p></div>
+            <div className="fig"><svg id="art" className={pop ? 'pop' : ''} viewBox="0 0 400 400" role="img" aria-label={`Illustration of ${st.t.toLowerCase()} ${r.full}`} dangerouslySetInnerHTML={{ __html: svg }} /></div>
+            <p className="cap">{r.cap}</p>
+            <div className="stats">{stats.map(([b, t]) => <div key={t}><b>{b}</b><span>{t}</span></div>)}</div>
+            {prefs.sciHidden ? <button className="sciopen" onClick={() => setPrefs({ sciHidden: false })}>Show the science here</button> : (
+              <div className="verdict"><h3>The science, in brief<button onClick={() => setPrefs({ sciHidden: true })}>Hide</button></h3>
+                <ul>{st.why.slice(0, 2).map((w: string[]) => <li key={w[0]}><b>{w[0]}:</b> {w[1]}</li>)}{act.map(([gk, o]: any) => <li key={gk}><b>{GLABEL[gk]} → {o.l}:</b> {o.eff.join(', ').toLowerCase()}.</li>)}</ul>
+                <a className="more" href="#rsci">Full science and the oven timeline ↓</a></div>
+            )}
+          </div>
+        </div>
+      </div></section>
+
+      <section className="band recipe" id="recipe"><div className="wrap">
+        <h2>{st.t} {r.full}</h2>
+        <div className="meta">
+          <span>Makes <b>{c.pieces} {r.unit}</b>{r.batch === 'pan' ? ` (${r.pans[c.s.pan].l}${c.s.pans > 1 ? ' ×' + c.s.pans : ''})` : ''}</span>
+          {c.piece ? <span><b>{c.piece} g</b> each</span> : null}
+          <span>{r.perBase === 'griddle batch' ? 'Griddle' : 'Oven'} <b>{tempTxt(st.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
+          {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
+        </div>
+        <div className="rgrid">
+          <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
+            <ul className="ings">{L.map((x: any, i: number) => <li key={x.k + i}><label><input className="ck" type="checkbox" /><span className="itx"><span className="amt">{x.amt}</span> {x.name}{x.sw && <span className="tag">swap</span>}{x.note && <span className="inote">{x.note}</span>}</span></label></li>)}</ul>
+            <p className="toast" aria-live="polite">{toast}</p>
+            <p className="allergen">{allergens(c)}</p>
+            <details className="report"><summary>Report a problem with this recipe</summary>
+              <label className="sr" htmlFor="repText">What happened?</label>
+              <textarea id="repText" value={rep} onChange={e => setRep(e.target.value)} maxLength={1000} placeholder="What happened? Which texture and swaps did you use?" />
+              <button className="btn main" style={{ marginTop: 6 }} onClick={sendReport}>Send report</button><p className="fmsg" aria-live="polite">{repMsg}</p></details>
+          </div>
+          <div className="card"><h3>Method</h3>
+            {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
+            {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
+            {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
+            <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
+          </div>
+        </div>
+      </div></section>
+
+      <Reviews id={id} c={c} />
+
+      <section className="band station" id="station"><div className="wrap">
+        <h2>The swap science</h2>
+        <p className="lede2">Pick swaps in the panel at the top. Each one shows up here with what changes and why. <a href="/swaps">See every swap</a>.</p>
+        <div className="swc">{act.length ? act.map(([gk, o]: any) => <article key={gk}><h3>{GLABEL[gk]} → {o.l}</h3><div className="eff">{o.eff.map((e: string) => <span key={e}>{e}</span>)}</div><p><b>Ratio:</b> {o.ratio}</p><p>{o.sci}</p>{o.how && <p className="how2"><b>Technique:</b> {o.how}</p>}</article>) : <p className="empty">No swaps yet. Pick one in the panel at the top and its science shows up here. Options that would wreck this texture (oil where the butter has to be cold, say) are left out on purpose.</p>}</div>
+      </div></section>
+
+      <section className="band" id="rfix"><div className="wrap">
+        <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Bake Fixer: {r.n.toLowerCase()} edition</h2>
+        <p className="lede2">Something went sideways last time? Pick what happened.</p>
+        <Fixer id={id} onApply={(a: any) => { if (a.style) change({ style: a.style, pos: null }, true); if (a.sw) change({ sw: { ...s.sw, [a.sw[0]]: a.sw[1] } }, true); document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' }); }} level={prefs.level} styleName={st.t} />
+      </div></section>
+
+      <section className="band sci" id="rsci"><div className="wrap">
+        <h2>Why {st.t.toLowerCase().replace(' & ', ' and ')} works</h2>
+        <div className="whyg">{st.why.map((w: string[]) => <div key={w[0]}><b>{w[0]}</b><p>{w[1]}</p></div>)}</div>
+        <h2 style={{ marginTop: 44 }}>Meet this recipe’s cast</h2>
+        <div className="cast">{r.cast.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
+        <div className="two">
+          <div><h2>Inside the {r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</p>
+            <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol></div>
+          <div><h2>Hardware</h2><div className="hw">{r.hw.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p></div>)}</div>
+            <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
+        </div>
+      </div></section>
+
+      <section className="band cmp" id="compare"><div className="wrap">
+        <h2>The {Object.keys(r.styles).length} styles side by side</h2>
+        <p className="lede2">Same pantry, different handling. Your current style is highlighted. Tap a row to switch.</p>
+        <div className="scroll"><table className="stack"><thead><tr><th>Style</th>{r.cmpRows.map((x: string) => <th key={x}>{x}</th>)}</tr></thead>
+          <tbody>{Object.entries(r.styles).map(([k, v]: any) => <tr key={k} className={k === c.s.style ? 'hl' : ''} style={{ cursor: 'pointer' }} onClick={() => { change({ style: k, pos: null }, true); document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' }); }}><th scope="row">{v.t}</th>{v.cmp.map((x: string, i: number) => <td key={i} data-l={r.cmpRows[i]}>{x}</td>)}</tr>)}</tbody></table></div>
+      </div></section>
+    </div>
+  );
+}

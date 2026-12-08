@@ -1,0 +1,84 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { R, QUIPS } from '@/lib/bj';
+import { Mascot } from './Logo';
+import { usePrefs } from '@/lib/prefs';
+import { supabaseBrowser } from '@/lib/supabase/client';
+import { useUser } from '@/lib/useUser';
+import Fixer from './Fixer';
+
+const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function MascotQuip() {
+  const [i, setI] = useState(0);
+  return (
+    <div className="mwrap"><div className="bubble" aria-live="polite">{QUIPS[i]}</div>
+      <button className="mascotbtn" aria-label="Tap the butter for another verdict" onClick={() => setI((i + 1) % QUIPS.length)}><Mascot /></button></div>
+  );
+}
+
+export function LevelPicker({ label = 'I bake like a' }: { label?: string }) {
+  const [prefs, setPrefs] = usePrefs();
+  return (
+    <div className="lvl"><span id="hlvl">{label}</span>
+      <div className="lvlseg" role="radiogroup" aria-labelledby="hlvl">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
+  );
+}
+
+export function HubFixer() {
+  const [prefs] = usePrefs();
+  const [k, setK] = useState('cookies');
+  return (
+    <>
+      <div className="bakepick seg" role="radiogroup" aria-label="Which bake?">{Object.entries(R).map(([id, v]: any) => <button key={id} role="radio" aria-checked={k === id} onClick={() => setK(id)}>{v.n}</button>)}</div>
+      <Fixer key={k} id={k} level={prefs.level} />
+    </>
+  );
+}
+
+export const VOPTS: [string, string][] = [['yellow-cake', 'Yellow cake'], ['cinnamon-rolls', 'Cinnamon rolls'], ['sugar-cookies', 'Sugar cookies'], ['pizza-dough', 'Pizza dough'], ['cornbread', 'Cornbread']];
+export function Vote() {
+  const { user, ready } = useUser();
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  const [mine, setMine] = useState<string | null>(null), [note, setNote] = useState('');
+  const load = async () => {
+    const sb = supabaseBrowser();
+    const { data, error } = await sb.rpc('vote_counts');
+    if (error) { setNote('Results are unavailable right now.'); setCounts({}); return; }
+    setCounts(Object.fromEntries((data || []).map((r: any) => [r.choice, r.votes])));
+  };
+  useEffect(() => { load(); }, []);
+  useEffect(() => { if (user) supabaseBrowser().from('votes').select('choice').eq('user_id', user.id).maybeSingle().then(({ data }: any) => setMine(data?.choice || null)); }, [user]);
+  const total = VOPTS.reduce((a, [k]) => a + ((counts || {})[k] || 0), 0);
+  const vote = async (v: string) => {
+    if (!user) { setNote('Sign in (free) to vote.'); return; }
+    if (v === mine) return;
+    const prev = mine; setMine(v);
+    const { error } = await supabaseBrowser().from('votes').upsert({ user_id: user.id, choice: v, updated_at: new Date().toISOString() });
+    if (error) { setMine(prev); setNote('Couldn’t save your vote. Try again in a moment.'); } else { setNote('Vote counted. You can change it any time.'); load(); }
+  };
+  return (
+    <>
+      <div className="vote">{VOPTS.map(([k, l]) => { const n = (counts || {})[k] || 0, p = total ? Math.round(n / total * 100) : 0;
+        return <div className="vrow" key={k}><button aria-pressed={mine === k} onClick={() => vote(k)}>{l}</button><div className="vbar" aria-hidden="true"><i style={{ width: p + '%' }} /></div><span>{counts ? n + (n === 1 ? ' vote' : ' votes') : '–'}</span></div>; })}</div>
+      <p className="vnote" aria-live="polite">{note || (ready && !user ? <><a href="/login?next=/%23vote">Sign in</a> to vote. Anyone can see the results.</> : '')}</p>
+    </>
+  );
+}
+
+export function Newsletter({ source = 'hub' }: { source?: string }) {
+  const [prefs] = usePrefs();
+  const [em, setEm] = useState(''), [msg, setMsg] = useState('');
+  const go = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!EMAIL.test(em.trim())) { setMsg('That email doesn’t look right.'); return; }
+    const { error } = await supabaseBrowser().from('newsletter_subscribers').insert({ email: em.trim().toLowerCase(), level: prefs.level, source });
+    if (error && error.code !== '23505') setMsg('Couldn’t sign you up just now. Try again in a moment.');
+    else { setMsg('You’re in. Watch for Thursday.'); setEm(''); }
+  };
+  return (
+    <div><form className="form" onSubmit={go} noValidate><label className="sr" htmlFor={'news-' + source}>Email address</label><input type="email" id={'news-' + source} value={em} onChange={e => setEm(e.target.value)} placeholder="you@example.com" autoComplete="email" /><button type="submit">Join free</button></form>
+      <p className="fmsg" aria-live="polite">{msg}</p><p className="fine">One email a week. Unsubscribe any time. We never sell your address.</p></div>
+  );
+}

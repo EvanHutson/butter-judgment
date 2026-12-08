@@ -1,0 +1,53 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import RecipeLab from '@/components/RecipeLab';
+import AdSlot from '@/components/AdSlot';
+import { SLUGS, R, blurb } from '@/lib/recipes';
+import { H1, buildCtx } from '@/lib/bj';
+import { calc, lines, setUnits, normalize } from '@/lib/bj';
+import { supabasePublic } from '@/lib/supabase/server';
+import { SITE } from '@/lib/site';
+
+export const revalidate = 3600;
+export const dynamicParams = false;
+export function generateStaticParams() { return SLUGS.map(slug => ({ slug })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params; const r = R[slug]; if (!r) return {};
+  const title = (H1 as any)[slug] || r.n;
+  return { title, description: `${blurb(slug)} Pick your texture, scale the batch, swap ingredients and see the science.`, alternates: { canonical: `/recipes/${slug}` }, openGraph: { title, url: `/recipes/${slug}` } };
+}
+
+async function rating(slug: string) {
+  try {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return null;
+    const { data } = await supabasePublic().from('recipe_ratings').select('avg_stars,review_count').eq('recipe', slug).maybeSingle();
+    return data && data.review_count > 0 ? { avg_stars: Number(data.avg_stars), review_count: data.review_count } : null;
+  } catch { return null; }
+}
+const iso = (m: number) => 'PT' + (m >= 60 ? Math.floor(m / 60) + 'H' : '') + (m % 60 ? (m % 60) + 'M' : (m < 60 ? '0M' : ''));
+
+export default async function RecipePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params; const r = R[slug]; if (!r) notFound();
+  const rt = await rating(slug);
+  setUnits('us');
+  const k0 = Object.keys(r.styles)[0];
+  const c = calc(slug, normalize(slug, { style: k0 }));
+  const st = c.st;
+  const ld: any = {
+    '@context': 'https://schema.org', '@type': 'Recipe', name: `${st.t} ${r.full}`, description: r.lede,
+    author: { '@type': 'Organization', name: SITE.name }, url: `${SITE.url}/recipes/${slug}`,
+    recipeYield: `${c.pieces} ${r.unit}`, cookTime: iso(c.b1), totalTime: iso(c.total), recipeCategory: 'Baking', recipeCuisine: 'American',
+    recipeIngredient: lines(c).map((x: any) => `${x.amt} ${x.name}${x.note ? ', ' + x.note : ''}`),
+    recipeInstructions: [],
+  };
+  try {  ld.recipeInstructions = st.steps(buildCtx(slug, c, 'us')).map((s: string[]) => ({ '@type': 'HowToStep', name: s[0], text: s[1] })); } catch {}
+  if (rt) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: rt.avg_stars.toFixed(1), ratingCount: rt.review_count, bestRating: 5, worstRating: 1 };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <RecipeLab id={slug} initialRating={rt} />
+      <AdSlot name={`recipe-${slug}`} />
+    </>
+  );
+}
