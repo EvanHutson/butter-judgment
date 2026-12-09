@@ -20,6 +20,8 @@ export default function Terms() {
       <p>Recipes, drawings and text on this site belong to Butter Judgment. Share links freely, but don’t copy the site or its recipes wholesale. The site is provided as it is: we work hard to keep recipes accurate, but we can’t promise every bake turns out, and we aren’t liable for kitchen mishaps, allergic reactions or losses from using the site, as far as the law allows.</p>
       <h2>Changes</h2>
       <p>We may update these terms. We’ll change the date at the top, and tell signed-in members about big changes.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms, Lab Pro or billing? Email <a href="mailto:hello@butterjudgment.com">hello@butterjudgment.com</a>.</p>
     </div></section>
   );
 }

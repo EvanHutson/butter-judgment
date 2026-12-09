@@ -36,7 +36,9 @@ export default function Privacy() {
       <h2>Affiliate links</h2>
       <p>Some gear links go to Amazon. As an Amazon Associate, Butter Judgment earns from qualifying purchases, at no extra cost to you.</p>
       <h2>Your choices</h2>
-      <p>You can delete your verdicts from your account page and unsubscribe from any email. To delete your account entirely, email us and we’ll remove it.</p>
+      <p>You can delete your verdicts from your account page and unsubscribe from any email. To delete your account entirely, email <a href="mailto:hello@butterjudgment.com">hello@butterjudgment.com</a> and we’ll remove it.</p>
+      <h2>Contact</h2>
+      <p>Questions about your data? Email <a href="mailto:hello@butterjudgment.com">hello@butterjudgment.com</a>.</p>
       <p>Depending on where you live (for example the EU, UK or California), you may have the right to see, correct, export or delete the personal information we hold about you, and to object to how we use it. Ask us and we’ll respond within 30 days.</p>
       <h2>How long we keep it</h2>
       <p>We keep your account data while your account is open. When you delete your account we remove your personal information, except billing records we’re required to keep for tax purposes.</p>

@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon.svg`, email: SITE.email, slogan: SITE.tagline, sameAs: [] }) }} />
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>

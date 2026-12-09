@@ -8,7 +8,7 @@ export default function Footer() {
       <span className="brand" style={{ color: 'var(--by)' }}><LogoMark />Butter Judgment</span>
       <Link href="/recipes">All recipes</Link><Link href="/fix">Bake Fixer</Link><Link href="/science">Science 101</Link>
       <Link href="/swaps">Swap guide</Link><Link href="/court">Butter Court</Link><Link href="/pro">Lab Pro</Link>
-      <Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
+      <Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><a href="mailto:hello@butterjudgment.com">Contact</a>
       <span>© {new Date().getFullYear()} Butter Judgment</span>
       {AMAZON_TAG && <p className="affnote">{AFF_NOTE}</p>}
     </div></footer>

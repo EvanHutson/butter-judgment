@@ -12,6 +12,8 @@ export default function About() {
       <p>Recipes are built from standard baker’s ratios and then baked. Recipes marked “New: test bake pending” haven’t finished their test bakes yet. Baker verdicts, with the exact setup each baker used, are how we find out which versions win, and every recipe report gets read before the next round of testing.</p>
       <h2>Reviews are real</h2>
       <p>Every star rating on this site comes from a signed-in baker. We don’t buy, seed or edit reviews, and the ratings shown in search results are the same ones you see on the page.</p>
+      <h2>Say hello</h2>
+      <p>Recipe question, bake that went sideways, or a partnership idea? Email <a href="mailto:hello@butterjudgment.com">hello@butterjudgment.com</a>. A real person reads every message.</p>
       <p><b>Better bakes start with Butter Judgment.</b></p>
     </div></section>
   );

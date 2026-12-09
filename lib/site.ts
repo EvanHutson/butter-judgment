@@ -1,6 +1,7 @@
 export const SITE = {
   name: 'Butter Judgment',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://butterjudgment.com',
+  email: 'hello@butterjudgment.com',
   tagline: 'Better bakes start with Butter Judgment.',
   description: 'Interactive baking recipes you can tune: pick your texture with sliders, scale the batch, swap ingredients and learn the science behind every step.',
 };
