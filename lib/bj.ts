@@ -7,7 +7,7 @@ const d = D as any, e = E as any, g = G as any, c = C as any;
 export const R: Record<string, any> = d.R, AX: Record<string, any> = d.AX, SW: Record<string, any[]> = d.SW, GLABEL: Record<string, string> = d.GLABEL,
   PANTRY: Record<string, any> = d.PANTRY, OVEN: any[] = d.OVEN, OVENHUB: Record<string, string> = d.OVENHUB, FIX: Record<string, any[]> = d.FIX, QUIPS: string[] = d.QUIPS, CATS: Record<string, string> = d.CATS, ING: Record<string, any> = d.ING;
 export const calc: (id: string, s: any) => any = e.calc, lines: (c: any) => any[] = e.lines, normalize: (id: string, s: any) => any = e.normalize,
-  setUnits: (u: string) => void = e.setUnits, swapFor: (g: string, c: any) => any = e.swapFor, groupPresent: (g: string, c: any) => boolean = e.groupPresent,
+  setUnits: (u: string, noScale?: boolean) => void = e.setUnits, swapFor: (g: string, c: any) => any = e.swapFor, groupPresent: (g: string, c: any) => boolean = e.groupPresent,
   tempTxt: (t: any) => string = e.tempTxt, tempShort: (t: any) => string = e.tempShort, fmtMin: (m: number) => string = e.fmtMin, AXW: (ax: string[], v: number) => string = e.AXW,
   setupTags: (c: any) => string[] = e.setupTags, swSig: (c: any) => string = e.swSig, swapCount: (c: any) => number = e.swapCount,
   DIETS: Record<string, { l: string; groups: Record<string, string[]> }> = e.DIETS, dietSw: (c: any, k: string) => { sw: Record<string, string>; missing: string[]; possible: boolean } = e.dietSw, dietOn: (c: any, k: string) => boolean = e.dietOn, SUGARS: string[] = e.SUGARS;

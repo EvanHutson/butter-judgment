@@ -63,10 +63,11 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     const ro = new ResizeObserver(() => setPlw(el.clientWidth || 360)); ro.observe(el); return () => ro.disconnect();
   }, []);
 
-  setUnits(prefs.units);
-  const c = useMemo(() => { setUnits(prefs.units); return calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } }, prefs.gear); }, [id, s, prefs.units, prefs.gear]);
+  const noScale = prefs.gear?.scale === 'no';
+  setUnits(prefs.units, noScale);
+  const c = useMemo(() => { setUnits(prefs.units, noScale); return calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } }, prefs.gear); }, [id, s, prefs.units, prefs.gear, noScale]);
   const st = c.st;
-  const L = useMemo(() => { setUnits(prefs.units); return lines(c); }, [c, prefs.units]);
+  const L = useMemo(() => { setUnits(prefs.units, noScale); return lines(c); }, [c, prefs.units, noScale]);
   const ctx = buildCtx(id, c, prefs.units);
   const act = activeSwaps(c);
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear);
@@ -231,6 +232,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
             <div className="unitsw"><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>
+            {noScale && prefs.units === 'metric' && <p className="fine kitunits">No kitchen scale picked, so amounts are in cups and spoons. Temperatures stay in °C.</p>}
             <div className="protools">
               <button className="btn" onClick={() => { setSaveOpen(o => !o); setSaveMsg(''); }}>★ Save this version</button>
               <button className="btn" onClick={() => pro ? setKitchen(true) : setGate('kitchen')}>Kitchen mode{!pro && <i className="lock">Pro</i>}</button>
@@ -259,7 +261,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
-            <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
+            <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
           </div>
         </div>
       </div></section>

@@ -500,3 +500,6 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .unitsw{margin:6px 0 4px}.unitsw .seg button{min-height:38px;font-size:14px}
 .vwait{color:var(--soft);font-weight:700;font-size:14px}
 .vote.pending{display:flex;flex-wrap:wrap;gap:10px}.vote.pending .vrow{display:flex;align-items:center;gap:8px}.vote.pending .vrow button{padding:0 16px}
+/* Steps rewritten for the picked kitchen gear */
+.steps b+.kitadj,.kitadj{display:table;margin:3px 0 6px;padding:1px 8px;border-radius:999px;background:var(--butter);color:var(--bInk);font-size:12px;font-weight:800;letter-spacing:.01em}
+.kitunits{margin:4px 0 8px}

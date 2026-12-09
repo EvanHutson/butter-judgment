@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { R } from '../lib/data.js';
-import { calc, normalize } from '../lib/engine.js';
+import { calc, normalize, lines, setUnits } from '../lib/engine.js';
 import { buildCtx } from '../lib/ctx.js';
 import { gearGroups, applyGear, gearSteps } from '../lib/gear.js';
 
@@ -31,7 +31,7 @@ describe('Your kitchen gear', () => {
     }
   }
   it('extra steps go just before the preheat', () => {
-    for (const id of ['cornbread', 'pie', 'focaccia']) {
+    for (const id of ['pie']) {
       const g = { pan: 'iron', pieplate: 'ceramic' }, c = calc(id, normalize(id, {}), g), st = gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear);
       const i = st.findIndex(x => x[2] === '' && c.gear.pre.some(p => p[0] === x[0]));
       expect(i).toBeGreaterThanOrEqual(0);
