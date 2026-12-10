@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
 import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
-import { DRAW, gearGroups, gearSteps } from '@/lib/bj';
+import { DRAW, gearGroups, gearSteps, dialFor, sizeSet, nearestKey, drawBatch } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
 import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -130,6 +130,10 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const heatL = r.heat || (r.perBase === 'griddle batch' ? 'griddle' : 'oven'), chillL = r.chillL || (id === 'pancakes' || id === 'muffins' || id === 'waffles' ? 'rest' : 'chill');
   const stats: [string, string][] = [[tempShort(c.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
   const svg = DRAW[id](st, c.s, r);
+  const dial: any = r.sizes ? dialFor(id, c.s.style) : null;
+  const dialPct = (v: number) => dial ? Math.round((v - dial.lo) / (dial.hi - dial.lo) * 1000) / 10 : 0;
+  const dialEnd = (v: number) => dial.u === 'in' ? (prefs.units === 'metric' ? Math.round(v * 2.54) + ' cm' : v + ' in') : dial.u === 'tbsp' ? v + ' tbsp' : v === dial.lo ? 'Smaller' : 'Bigger';
+  const batch = useMemo(() => drawBatch(id, c, prefs.units), [id, c, prefs.units]);
   const g = (k: string) => c.ing[k] || 0, fl = g('flour');
   const fat = g('butter') * .81 + g('shortening') + g('oil') + g('coconut'), sug = g('white') + g('brown'), egg = g('egg') * 50 + g('yolk') * 18;
 
@@ -166,7 +170,19 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               </p>
             </div>
             )}
-            {r.sizes && <div className="q"><h3>Size</h3><Seg label="Size" value={c.s.size} onPick={k => change({ size: k }, true)} opts={Object.entries(r.sizes).map(([k, v]: any) => [k, <>{v.l}<small>{v.s ? v.s : Math.round(st.piece * v.m) + ' g each'}</small></>])} /></div>}
+            {r.sizes && <div className="q"><h3>{dial ? <label htmlFor="sizeDial">How big?</label> : 'How big?'}</h3><Seg label="Size" value={c.size?.key || c.s.size} onPick={k => change({ size: k, ...(dial ? { dv: dial.v[k] } : {}) }, true)} opts={Object.entries(sizeSet(id, c.s.style)).map(([k, v]: any) => [k, <>{v.l}<small>{v.s ? v.s : noScale ? 'sized by eye' : Math.round(st.piece * v.m) + ' g each'}</small></>])} />
+              {dial && <div className="sl dial">
+                <label htmlFor="sizeDial"><span>Exact size</span><output htmlFor="sizeDial">{c.size.l}</output></label>
+                <div className="track">
+                  <input type="range" id="sizeDial" min={dial.lo} max={dial.hi} step={dial.step} value={c.size.v} style={{ ['--v' as any]: dialPct(c.size.v) + '%' }} aria-valuetext={c.size.l}
+                    onChange={e => { const v = +e.target.value; change({ dv: v, size: nearestKey(dial, v) }); }} />
+                  <div className="ticks" aria-hidden="true">{Object.entries(dial.v).map(([k, v]: any) => <i key={k} className={c.size.v === v ? 'on' : ''} style={{ left: dialPct(v) + '%' }} />)}</div>
+                </div>
+                <div className="ends"><span>{dialEnd(dial.lo)}</span><span>{dialEnd(dial.hi)}</span></div>
+              </div>}
+              {dial?.warn && c.size.v >= dial.warn[0] && <p className="fine dialwarn">{dial.warn[1]}</p>}
+              {r.batch === 'count' && !noScale && c.piece > 0 && <p className="fine dough">{c.pieces} × {c.piece} g = <b>{c.pieces * c.piece >= 1000 ? (c.pieces * c.piece / 1000).toFixed(2).replace(/0$/, '') + ' kg' : c.pieces * c.piece + ' g'}</b> of {r.pieceKind === 'batter' || id === 'pancakes' || id === 'muffins' || id === 'cupcakes' ? 'batter' : 'dough'}{c.b0 ? `, baked ${c.b0}–${c.b1} min ${r.slots === 1 ? 'each' : 'per batch'}` : ''}</p>}
+            </div>}
             {r.batch === 'count' ? (
               <div className="q"><h3><label htmlFor="count">How many {r.unit}?</label></h3>
                 <div className="count">
@@ -180,6 +196,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               <div className="q"><h3>Pan</h3><Seg label="Pan" value={c.s.pan} onPick={k => change({ pan: k }, true)} opts={Object.entries(r.pans).map(([k, v]: any) => [k, <>{v.l}<small>{v.s}</small></>])} />
                 <div className="count" style={{ marginTop: 8 }}><button className="step" aria-label="Fewer pans" onClick={() => change({ pans: Math.max(1, c.s.pans - 1) })}>−</button><b style={{ minWidth: '5ch', textAlign: 'center' }}>{c.s.pans} {c.s.pans > 1 ? 'pans' : 'pan'}</b><button className="step" aria-label="More pans" onClick={() => change({ pans: Math.min(4, c.s.pans + 1) })}>+</button></div></div>
             )}
+            {batch && <figure className="batch"><figcaption><b>Your batch, to scale</b><span>{batch.cap}{batch.more > 0 ? ` (picture shows ${r.batch === 'count' && r.slots === 1 ? c.pieces - batch.more : c.units - batch.more} of ${r.batch === 'count' && r.slots === 1 ? c.pieces : c.units})` : ''}</span></figcaption>
+              <svg viewBox={`0 0 400 ${batch.h}`} role="img" aria-label={`To-scale picture: ${batch.cap}`} dangerouslySetInnerHTML={{ __html: batch.svg }} /></figure>}
             <details className="fold kitq"><summary><span>Your kitchen<span className="fsum">{gearG.map((g: any) => (g.opts.find((o: any) => o.k === gearVal(g)) || g.opts[0]).l).join(' · ')}</span></span><span className="fchg">Change</span></summary>
               <p className="fine" style={{ marginTop: 0 }}>Pick what you actually have. The temperature, timing and method adjust to match.</p>
               {gearG.map((g: any) => <div key={g.k} className="kitrow"><span className="kitl">{g.l}</span><Seg label={g.l} value={gearVal(g)} onPick={k => pickGear(g.k, k)} opts={g.opts.map((o: any) => [o.k, <>{o.l}{o.rec && <small>Recommended</small>}</>])} /></div>)}
@@ -223,8 +241,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
       <section className="band recipe" id="recipe"><div className="wrap">
         <h2>{st.t} {r.full}</h2>
         <div className="meta">
-          <span>Makes <b>{c.pieces} {r.unit}</b>{r.batch === 'pan' ? ` (${r.pans[c.s.pan].l}${c.s.pans > 1 ? ' ×' + c.s.pans : ''})` : ''}</span>
-          {c.piece ? <span><b>{c.piece} g</b> each</span> : null}
+          <span>Makes <b>{c.pieces} {r.unit}</b>{r.batch === 'pan' ? ` (${r.pans[c.s.pan].l}${c.s.pans > 1 ? ' ×' + c.s.pans : ''})` : c.size && (!c.size.dial || c.size.dial.u === 'in') ? `, ${c.size.l}` : ''}</span>
+          {c.piece && !noScale ? <span><b>{c.piece} g</b> each</span> : null}
           <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(c.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
           {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
         </div>

@@ -17,3 +17,7 @@ export const H1: Record<string, string> = c.H1, buildCtx: (id: string, c: any, u
 import * as GR from './gear.js';
 const gr = GR as any;
 export const GEAR: Record<string, any> = gr.GEAR, gearGroups: (id: string, style?: string) => { k: string; l: string; opts: { k: string; l: string; rec: boolean }[] }[] = gr.gearGroups, applyGear: any = gr.applyGear, gearSteps: (st: string[][], G: any) => string[][] = gr.gearSteps;
+import * as SZ from './size.js';
+const sz = SZ as any;
+export const dialFor: (id: string, style: string) => any = sz.dialFor, sizeSet: (id: string, style: string) => Record<string, any> = sz.sizeSet, nearestKey: (D: any, v: number) => string = sz.nearestKey,
+  drawBatch: (id: string, c: any, units: string) => { svg: string; h: number; cap: string; more: number } | null = sz.drawBatch, sizeAt: (id: string, s: any) => any = sz.sizeAt;

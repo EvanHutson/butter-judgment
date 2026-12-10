@@ -503,3 +503,10 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 /* Steps rewritten for the picked kitchen gear */
 .steps b+.kitadj,.kitadj{display:table;margin:3px 0 6px;padding:1px 8px;border-radius:999px;background:var(--butter);color:var(--bInk);font-size:12px;font-weight:800;letter-spacing:.01em}
 .kitunits{margin:4px 0 8px}
+
+/* Size dial and "your batch, to scale" */
+.dial{margin-top:12px}.dial label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}.dial output{font-family:Fredoka,sans-serif;font-size:17px}
+.dough,.dialwarn{margin:8px 0 0}.dialwarn{color:#8a3b12;font-weight:700}
+.batch{margin:-6px 0 20px;background:#FFF6DF;border:2.5px solid #2a1a10;border-radius:16px;padding:10px 12px}
+.batch figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px;margin-bottom:6px}.batch figcaption span{color:#5a4232}
+.batch svg{display:block;width:100%;height:auto;max-height:300px}
