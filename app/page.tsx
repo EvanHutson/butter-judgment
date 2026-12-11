@@ -43,9 +43,9 @@ export default function Home() {
           <div className="msg bot"><b>Butter Judge</b><ul><li>Likely cause: underbaked centre, or too much leavening</li><li>The fix: bake until a skewer comes out with a few moist crumbs, not wet batter</li><li>Next time: level your baking soda and use a light metal pan</li></ul></div>
           <div className="mock">Example answer</div></div>
       </div></section>
-      <section className="band court" id="court"><div className="wrap">
-        <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>The Butter Court: bake, judge, rank up</h2>
-        <p className="lede2">Post a verdict after you bake and earn crumbs. Climb from Taste Tester to Supreme Butter Court, collect badges, and unlock real perks.</p>
+      <section className="band court" id="proof-it"><div className="wrap">
+        <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Proof It: bake it, then prove it</h2>
+        <p className="lede2">Post a verdict after you bake and earn crumbs. Climb from Taste Tester to Supreme Butter Judge, collect badges, and unlock real perks.</p>
         <Court />
       </div></section>
       <section className="band" id="vote" style={{ background: 'var(--tint)' }}><div className="wrap">

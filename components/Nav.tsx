@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { LogoMark } from './Logo';
 import { useUser } from '@/lib/useUser';
 
-const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/holiday-cookies', 'Holiday'], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/court', 'Butter Court']];
+const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/holiday-cookies', 'Holiday'], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/proof-it', 'Proof It']];
 
 export default function Nav() {
   const path = usePathname();

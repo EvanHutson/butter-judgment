@@ -19,7 +19,7 @@ export default function Court() {
   const mi = rankOf(me?.crumbs || 0);
   return (
     <div className="courtgrid">
-      <div>{ready && (user ? <JudgeCard score={me} /> : <p className="lede2"><a href="/login?next=/court">Sign in</a> to track your crumbs and badges.</p>)}
+      <div>{ready && (user ? <JudgeCard score={me} /> : <p className="lede2"><a href="/login?next=/proof-it">Sign in</a> to track your crumbs and badges.</p>)}
         <h3 style={{ fontSize: 22, marginTop: 22 }}>Ranks and rewards</h3>
         <div className="ladder">{RANKS.map((r, j) => <div key={r[1]} className={me && j <= mi ? 'got' : j === mi + 1 || (!me && j === 1) ? 'next' : ''}><em aria-hidden="true">{r[2]}</em><div><b>{r[1]}</b><span>{r[3]}</span></div><small>{r[0]} crumbs</small></div>)}</div>
       </div>

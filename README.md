@@ -1,6 +1,6 @@
 # Butter Judgment
 
-**Better bakes start with Butter Judgment.** Interactive baking recipes you can tune: Crumb Control sliders for texture, batch scaling, ingredient swaps with the science, a Bake Fixer, Ask the Butter Judge (AI), gamified reviews (the Butter Court) and Lab Pro subscriptions.
+**Better bakes start with Butter Judgment.** Interactive baking recipes you can tune: Crumb Control sliders for texture, batch scaling, ingredient swaps with the science, a Bake Fixer, Ask the Butter Judge (AI), gamified reviews (Proof It) and Lab Pro subscriptions.
 
 Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, row security) · Stripe Billing · Anthropic API · Vercel.
 

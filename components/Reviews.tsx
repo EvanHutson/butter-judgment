@@ -73,7 +73,7 @@ export default function Reviews({ id, c }: { id: string; c: any }) {
   return (
     <section className="band" id="reviews"><div className="wrap">
       <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Baker verdicts: {R[id].n.toLowerCase()}</h2>
-      <p className="lede2">Real reviews from people who baked it, with the exact setup they used, so you can see which version wins. Every verdict earns crumbs toward your next rank in the <a href="/court">Butter Court</a>.</p>
+      <p className="lede2">Real reviews from people who baked it, with the exact setup they used, so you can see which version wins. Every verdict earns crumbs toward your next rank in <a href="/proof-it">Proof It</a>.</p>
       {user && <JudgeCard score={me} />}
       <div className="rev">
         <form className="rform" onSubmit={submit} noValidate><h3>I baked this</h3>

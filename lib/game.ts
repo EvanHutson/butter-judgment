@@ -1,10 +1,10 @@
-// Butter Court ranks and badges. Crumbs themselves are computed in the database (judge_scores view).
+// Proof It ranks and badges. Crumbs themselves are computed in the database (judge_scores view).
 export const RANKS: [number, string, string, string][] = [
   [0, 'Taste Tester', '🥄', 'Post your first verdict to get started'],
   [25, 'Junior Judge', '⚖', 'Unlocks the printable swap chart'],
   [60, 'Crumb Critic', '🧈', 'Early access to new labs, and your recipe votes count double'],
   [120, 'Head Judge', '🎖', 'A free month of Lab Pro'],
-  [220, 'Supreme Butter Court', '👑', 'Your name in the Hall of Judges, and you help name a new recipe'],
+  [220, 'Supreme Butter Judge', '👑', 'Your name in the Hall of Judges, and you help name a new recipe'],
 ];
 export type Score = { user_id: string; display_name: string | null; crumbs: number; verdicts: number; recipes: number; styles: number; any_swap: boolean; any_blend: boolean; long_notes: number };
 export const BADGES: [string, string, (s: Score) => boolean][] = [

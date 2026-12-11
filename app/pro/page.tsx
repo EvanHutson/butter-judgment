@@ -26,7 +26,7 @@ export default function Pro() {
           <tr><th scope="row">Kitchen mode: big steps, timers, screen stays on</th><td>—</td><td>✓</td></tr>
           <tr><th scope="row">Printable recipe cards</th><td>—</td><td>✓</td></tr>
           <tr><th scope="row">Ask the Butter Judge</th><td>3 a day</td><td>50 a day</td></tr>
-          <tr><th scope="row">Butter Court verdicts, ranks and badges</th><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Proof It verdicts, ranks and badges</th><td>✓</td><td>✓</td></tr>
           <tr><th scope="row">Ads</th><td>Light</td><td>None</td></tr></tbody></table></div>
         <div className="faq" style={{ marginTop: 28 }}><h2 style={{ fontSize: 28 }}>Questions</h2>
           <details><summary>Will the free labs stay free?</summary><p>Yes. Every recipe, every texture, the batch calculator, one swap at a time and the swap guide stay free. Pro adds depth and convenience on top.</p></details>
