@@ -11,7 +11,10 @@ import Fixer from './Fixer';
 import ProUpsell from './ProUpsell';
 import KitchenMode from './KitchenMode';
 import { usePro } from '@/lib/usePro';
-import { shopLink, AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
+import { AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
+import { gearFor } from '@/lib/shop';
+import GearCard from './GearCard';
+import { ProCard, ProNudge } from './ProCta';
 import ShareBar from './ShareBar';
 import { decodeSetup } from '@/lib/share';
 import Reviews from './Reviews';
@@ -77,7 +80,9 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
   const gearVal = (g: any) => (prefs.gear || {})[g.k] && g.opts.some((o: any) => o.k === prefs.gear[g.k]) ? prefs.gear[g.k] : (g.opts.find((o: any) => o.rec) || g.opts[0]).k;
 
+  const [tweaks, setTweaks] = useState(0);
   const change = (patch: Partial<S>, anim = false) => {
+    setTweaks(n => n + 1);
     setS((prev: S) => normalize(id, { ...prev, ...patch }));
     if (anim) { setPop(true); setTimeout(() => setPop(false), 160); }
   };  /* Free accounts use one swap at a time; Lab Pro stacks as many as they like. */
@@ -287,6 +292,9 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         </div>
       </div></section>
 
+      {!pro && <div className="band procardband"><div className="wrap"><ProCard name={r.n.toLowerCase()} recipe={id} /></div></div>}
+      {!pro && <ProNudge changes={tweaks} recipe={id} />}
+
       {kitchen && <KitchenMode title={`${st.t} ${r.full}`} steps={steps} ingredients={L} onClose={() => setKitchen(false)} />}
 
       {act.length > 0 && <section className="band station" id="station"><div className="wrap">
@@ -313,7 +321,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';
               return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{h}</h3><p>{p}</p></div></li>; })}</ol>
               : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol>}</div>
-          <div><h2>Recommended gear</h2><p className="lede2">Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts to what you’ve got.</p><div className="hw">{r.hw.map((x: string[]) => { const u = shopLink(x[0]); return <div key={x[0]}><b>{x[0]}</b><p>{x[1]}</p>{u && <a className="shop" href={u} target="_blank" rel="sponsored nofollow noopener">See options on Amazon</a>}</div>; })}</div>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
+          <div><h2>Recommended gear</h2><p className="lede2">What we use for this one. Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts.</p><div className="hw gearlist">{r.hw.map((x: string[]) => { const g = gearFor(x[0]); return g ? <GearCard key={x[0]} p={g} place="recipe_gear" note={x[0]} why={x[1]} compact recipe={id} /> : <div key={x[0]} className="hwplain"><b>{x[0]}</b><p>{x[1]}</p></div>; })}</div>
+            <a className="shoplink" href="/shop">🎁 See all our favourite gear and gift ideas →</a>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
         </div>
       </div></section>

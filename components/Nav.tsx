@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { LogoMark } from './Logo';
 import { useUser } from '@/lib/useUser';
 
-const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/holiday-baking', 'Holiday'], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/proof-it', 'Proof It']];
+const gifty = () => { const m = new Date().getMonth(); return m >= 10 ? 'Gifts' : 'Gear'; };
+const LINKS: [string, string][] = [['/recipes', 'Recipes'], ['/holiday-baking', 'Holiday'], ['/shop', gifty()], ['/fix', 'Fix a bake'], ['/science', 'Science'], ['/swaps', 'Swaps'], ['/proof-it', 'Proof It']];
 
 export default function Nav() {
   const path = usePathname();

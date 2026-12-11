@@ -5,6 +5,8 @@ import HolidayTile from '@/components/HolidayTile';
 import { SITE } from '@/lib/site';
 import { Newsletter } from '@/components/HubBits';
 import PunchCard from '@/components/PunchCard';
+import ShopShelf from '@/components/ShopShelf';
+import { P } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: 'Holiday baking: cookies, Christmas morning, dinner rolls, desserts and gifts',
@@ -54,6 +56,10 @@ export default function HolidayBaking() {
       <section className="band" id="punch"><div className="wrap" style={{ maxWidth: 640 }}>
         <PunchCard only="holiday" here="/holiday-baking#punch" />
       </div></section>
+      <div className="band homeshop"><div className="wrap">
+        <ShopShelf id="holiday-gear" title="🎁 Gear for holiday baking, and gifts for bakers" d="Cutters, pie plates, Bundt pans, tins and the gifts we would love to unwrap." items={P.filter(p => p.cats.includes('holiday') || p.tier === 'gift' || p.tier === 'splurge')} place="holiday_hub" />
+        <a className="shoplink" href="/shop">See the full gift guide →</a>
+      </div></div>
       <section className="band news"><div className="wrap newsgrid"><div>
         <h2>Bake Better, every Thursday</h2>
         <p>Holiday timing tips, one swap and one busted myth a week, straight to your inbox.</p></div>

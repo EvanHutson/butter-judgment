@@ -6,12 +6,15 @@ import { SLUGS, FEATURED } from '@/lib/recipes';
 import { SW } from '@/lib/bj';
 import HolidayTile from '@/components/HolidayTile';
 import { seasonFor } from '@/lib/seasons';
+import ShopShelf from '@/components/ShopShelf';
+import { P, SHELVES } from '@/lib/shop';
 
 // The seasonal feature is picked by date, so rebuild the page hourly to roll it over on time.
 export const revalidate = 3600;
 
 export default function Home() {
   const season = seasonFor();
+  const giftSeason = new Date().getMonth() >= 10, shelf = SHELVES.find(x => x.k === (giftSeason ? 'gifts' : 'bakeware'))!;
   const swaps = Object.values(SW).reduce((a: number, l: any) => a + l.length, 0);
   return (
     <>
@@ -38,6 +41,10 @@ export default function Home() {
         <div className="holsec"><div><span className="eyebrow">In season now</span><h2>{season.emoji} {season.title}</h2><p>{season.d}</p></div><a className="cta1" href={season.href}>{season.cta} →</a></div>
         <div className="tiles libgrid">{season.picks.slice(0, 4).map(p => <HolidayTile key={p.name} p={p} />)}</div>
       </div></section>
+      <div className="band homeshop"><div className="wrap">
+        <ShopShelf id="home-gear" title={giftSeason ? '🎁 Gift ideas for bakers' : 'Gear we love'} d={giftSeason ? 'The tools we would be thrilled to unwrap. Stocking stuffers to the dream mixer.' : shelf.d} items={P.filter(shelf.filter)} place="home" />
+        <a className="shoplink" href="/shop">See the full gift guide →</a>
+      </div></div>
       <AdSlot name="hub-1" />
       <section className="band" id="fixer"><div className="wrap">
         <h2 style={{ fontSize: 'clamp(30px,4vw,44px)' }}>Bake Fixer: what went wrong?</h2>

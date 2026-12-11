@@ -569,3 +569,52 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .punch .badges span{background:#fff}
 .board li.gold span:first-child{color:var(--by);font-weight:800}
 .jc .streak{grid-column:1/-1;font-weight:800;font-size:14px;margin-top:-6px}
+/* Gear cards, shelves and the gift guide */
+.gear{display:flex;flex-direction:column;background:var(--card);border:3px solid var(--line2);border-radius:20px;box-shadow:5px 5px 0 var(--line2);overflow:hidden;scroll-snap-align:start;flex:0 0 260px}
+.gear .gart{position:relative;background:var(--tint);border-bottom:3px solid var(--line2);display:grid;place-items:center;padding:10px}
+.gear .gart svg{width:128px;height:128px}
+.gtier{position:absolute;top:10px;left:10px;background:var(--butter);color:#2a1a10;border:2px solid #2a1a10;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.gbody{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.gear h3{font-size:19px}
+.gpick{margin:0;font-weight:700;font-size:14.5px;line-height:1.3}
+.gpick span{display:inline-block;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.gwhy{margin:0;font-size:14.5px;color:var(--soft);line-height:1.4}
+.gused{margin:0;font-size:13px;color:var(--soft)}.gused a{color:inherit}
+.gbtn{margin-top:auto;display:block;text-align:center;background:var(--butter);color:#2a1a10;border:3px solid #2a1a10;border-radius:14px;padding:10px 12px;font-weight:800;text-decoration:none;box-shadow:3px 3px 0 #2a1a10;transition:transform .1s}
+.gbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #2a1a10}.gbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2a1a10}
+.gearlist{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gearlist .gear{flex:none;flex-direction:row;box-shadow:4px 4px 0 var(--line2)}
+.gear.compact .gart{border-bottom:0;border-right:3px solid var(--line2);padding:6px;flex:0 0 96px}.gear.compact .gart svg{width:84px;height:84px}
+.gear.compact h3{font-size:16px}.gear.compact .gbtn{padding:7px 10px;font-size:14px}
+.hw .hwplain{border-left:4px solid var(--butter);padding:2px 0 2px 14px}
+.shoplink{display:inline-block;margin-top:16px;font-weight:800}
+.shelf{margin:8px 0 40px}
+.shelfhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.shelfhead h2{font-size:clamp(24px,3vw,34px)}.shelfhead p{margin:4px 0 0;color:var(--soft)}
+.shelfnav{display:flex;gap:8px}.shelfnav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line2);background:var(--card);font-size:20px;font-weight:800;box-shadow:3px 3px 0 var(--line2)}
+.shelfrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 14px 2px;scrollbar-width:thin}
+@media (max-width:640px){.shelfnav{display:none}.gear{flex-basis:78%}}
+.shophero{background:linear-gradient(180deg,#fdf3dc,var(--bg))}.shophero h1{font-size:clamp(34px,5vw,58px);margin:8px 0}
+.homeshop{padding-top:12px;padding-bottom:12px}
+/* Lab Pro card and nudge */
+.procardband{padding-top:0}
+.procard{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center;background:#2a1a10;color:#fff6df;border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:8px 8px 0 var(--butter)}
+.procard h2{font-size:clamp(24px,3vw,34px);margin:10px 0 12px;color:#fff6df}
+.procard ul{margin:0;padding-left:20px;display:grid;gap:6px}.procard li b{color:var(--butter)}
+.procta{text-align:center}.procta p{margin:10px 0 0;font-size:14px;opacity:.85}
+.procta .btn.big{display:inline-block;font-size:20px;padding:14px 26px}
+@media (max-width:760px){.procard{grid-template-columns:1fr}}
+.pronudge{position:fixed;right:18px;bottom:18px;z-index:60;max-width:330px;background:var(--card);color:var(--ink);border:3px solid var(--line2);border-radius:20px;padding:16px 18px;box-shadow:6px 6px 0 var(--line2);animation:nudgein .35s ease-out}
+.pronudge b{font-family:var(--font-display);font-size:20px}.pronudge p{margin:6px 0 12px;font-size:15px}
+.pronudge .upsell-x{position:absolute;top:6px;right:10px}
+@keyframes nudgein{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){.pronudge{left:12px;right:12px;bottom:12px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.pronudge{animation:none}}
+.hw.gearlist{grid-template-columns:1fr}
+.hw.gearlist div{border-left:0;padding:0}
+.hw.gearlist .gart{padding:6px}.hw.gearlist .gbody{padding:12px 14px}
+.gear.compact .gbtn{align-self:flex-start;margin-top:6px}
+.gear.compact p,.gear.compact h3{margin:0}
+.shophero .crumbs,.shophero .crumbs a{color:var(--soft)}
+.shophero .holjump a{color:var(--ink);background:var(--card);border-color:var(--line2)}
+.procard .btn,.pronudge .btn{text-decoration:none}
