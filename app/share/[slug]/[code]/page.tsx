@@ -17,7 +17,7 @@ export default async function Shared({ params }: { params: Promise<{ slug: strin
   const { slug, code } = await params; const v = describeVersion(slug, code); if (!v) notFound();
   const href = `/recipes/${slug}?v=${code}`;
   return (
-    <section className="band"><div className="wrap" style={{ maxWidth: 640, textAlign: 'center' }}>
+    <section className="band"><div className="wrap seo" style={{ maxWidth: 640, textAlign: 'center' }}>
       <svg viewBox="0 0 400 400" width="260" height="260" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DRAW[slug](v.c.st, v.s, v.r) }} />
       <h1 style={{ fontSize: 'clamp(30px,5vw,44px)' }}>{v.title}</h1>
       <p className="lede2">{v.amount}{v.amount && v.tags.length ? ' · ' : ''}{v.tags.join(' · ')}</p>

@@ -522,3 +522,26 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .holbanner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#7a2e22;color:#fff6df;border:2.5px solid #2a1a10;border-radius:16px;padding:12px 18px;margin:18px 0 0;text-decoration:none;box-shadow:4px 4px 0 #2a1a10}
 .holbanner b{font-size:18px}.holbanner span{opacity:.9}.holbanner em{margin-left:auto;font-style:normal;font-weight:800;color:var(--butter)}
 .minebtn{background:var(--butter)!important;color:#2a1a10!important;border-color:#2a1a10!important;font-weight:800}
+/* SEO landing pages */
+.seo h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 8px}
+.seohead{display:flex;gap:24px;align-items:center;justify-content:space-between}.seohead svg{flex:none}
+@media(max-width:700px){.seohead{flex-direction:column-reverse;align-items:flex-start}.seohead svg{width:140px;height:140px}}
+.seocards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.seocards>div{background:#fff8ea;color:#2a1a10;border:2.5px solid #2a1a10;border-radius:18px;padding:18px 20px;box-shadow:4px 4px 0 #2a1a10}
+.seocards h2{font-size:22px;margin:0 0 6px}.seocards p{margin:0;line-height:1.55;font-size:17px}
+@media(max-width:700px){.seocards{grid-template-columns:minmax(0,1fr)}}
+.seocta{margin-top:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.seocta p{margin:0;flex:1;min-width:240px}
+.seolist{list-style:none;padding:0;margin:14px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seolist a{display:block;padding:14px 16px;border-radius:14px;border:2px solid currentColor;text-decoration:none;color:inherit}.seolist a:hover{background:#ffffff10}
+.seolist b{display:block;font-size:18px}.seolist span{display:block;opacity:.8;font-size:15px;margin-top:3px}
+@media(max-width:700px){.seolist{grid-template-columns:minmax(0,1fr)}}
+.seochips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.seochips a{padding:8px 14px;border-radius:999px;border:2px solid currentColor;text-decoration:none;color:inherit;font-weight:700}
+.seop{line-height:1.65;font-size:17px;max-width:760px}
+.seometa{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.seometa span{padding:5px 12px;border-radius:999px;background:#ffffff18;font-weight:700;font-size:14px}
+.seowhy{line-height:1.6;padding-left:20px}.seowhy li{margin:6px 0}
+.seorecipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-top:26px}
+.seorecipe ul,.seorecipe ol{line-height:1.6;padding-left:20px}.seorecipe li{margin:6px 0}
+@media(max-width:800px){.seorecipe{grid-template-columns:minmax(0,1fr)}}
+.fixidx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:14px}.fixidx h3{font-size:20px;margin:0 0 4px}.fixidx ul{margin:0;padding-left:18px;line-height:1.6}@media(max-width:800px){.fixidx{grid-template-columns:minmax(0,1fr)}}
+.seo .crumbs,.seo .crumbs a{color:inherit;opacity:.75}
+.seo .cta1{display:inline-block;padding:12px 20px;border-radius:14px;font-weight:800;text-decoration:none;border:2.5px solid #2a1a10}

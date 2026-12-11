@@ -10,7 +10,7 @@ export default function Swaps() {
       {Object.entries(SW).map(([g, list]: any) => (
         <div key={g} id={g} style={{ marginTop: 30 }}>
           <h2 style={{ fontSize: 'clamp(24px,3vw,32px)' }}>Instead of {String(GLABEL[g]).toLowerCase()}</h2>
-          <div className="swc">{list.map((o: any) => <article key={o.id} id={`${g}-${o.id}`}><h3>{o.l}</h3><div className="eff">{o.eff.map((e: string) => <span key={e}>{e}</span>)}</div><p><b>Ratio:</b> {o.ratio}</p><p>{o.sci}</p>{o.how && <p className="how2"><b>Technique:</b> {o.how}</p>}</article>)}</div>
+          <div className="swc">{list.map((o: any) => <article key={o.id} id={`${g}-${o.id}`}><h3><a href={`/swaps/${g}/${o.id}`}>{o.l}</a></h3><div className="eff">{o.eff.map((e: string) => <span key={e}>{e}</span>)}</div><p><b>Ratio:</b> {o.ratio}</p><p>{o.sci}</p>{o.how && <p className="how2"><b>Technique:</b> {o.how}</p>}</article>)}</div>
         </div>
       ))}
     </div></section>

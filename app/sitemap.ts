@@ -1,11 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { SLUGS, CATS } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
+import { R } from '@/lib/bj';
+import { fixPages, fixFor, swapPages, stylePages } from '@/lib/seo';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     ...['', '/recipes', '/holiday-cookies', '/fix', '/science', '/swaps', '/proof-it', '/pro', '/about', '/privacy', '/terms'].map(p => ({ url: SITE.url + p, lastModified: now, priority: p === '' ? 1 : ['/privacy', '/terms'].includes(p) ? 0.3 : 0.7 })),
     ...Object.keys(CATS).map(k => ({ url: `${SITE.url}/recipes/category/${k}`, lastModified: now, priority: 0.8 })),
     ...SLUGS.map(id => ({ url: `${SITE.url}/recipes/${id}`, lastModified: now, priority: 0.9 })),
+    ...stylePages().map(p => ({ url: `${SITE.url}/recipes/${p.id}/style/${p.style}`, lastModified: now, priority: 0.7 })),
+    ...Object.keys(R).filter(id => fixFor(id).length).map(id => ({ url: `${SITE.url}/fix/${id}`, lastModified: now, priority: 0.6 })),
+    ...fixPages().map(p => ({ url: `${SITE.url}/fix/${p.id}/${p.slug}`, lastModified: now, priority: 0.6 })),
+    ...swapPages().map(p => ({ url: `${SITE.url}/swaps/${p.g}/${p.slug}`, lastModified: now, priority: 0.6 })),
   ];
 }

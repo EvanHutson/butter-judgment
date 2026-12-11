@@ -8,6 +8,7 @@ import { H1, buildCtx } from '@/lib/bj';
 import { calc, lines, setUnits, normalize } from '@/lib/bj';
 import { supabasePublic } from '@/lib/supabase/server';
 import { SITE } from '@/lib/site';
+import { fixFor, styleTitle } from '@/lib/seo';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -50,6 +51,10 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <RecipeLab id={slug} initialRating={rt} />
+      <section className="band"><div className="wrap seo">
+        {Object.keys(r.styles).length > 1 && <><h2>Every style of {r.full}</h2><div className="seochips">{Object.keys(r.styles).map(k => <a key={k} href={`/recipes/${slug}/style/${k}`}>{styleTitle(slug, k)}</a>)}</div></>}
+        {fixFor(slug).length > 0 && <><h2 style={{ marginTop: 24 }}>{r.n} problems, solved</h2><div className="seochips">{fixFor(slug).map(p => <a key={p.slug} href={`/fix/${slug}/${p.slug}`}>{p.f.q}</a>)}</div></>}
+      </div></section>
       <AdSlot name={`recipe-${slug}`} />
       <section className="band news"><div className="wrap newsgrid"><div>
         <h2>Bake Better, every Thursday</h2>
