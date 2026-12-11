@@ -513,3 +513,11 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 
 /* Social icons in the footer */
 .social{display:inline-flex;gap:14px;align-items:center}.social a{display:inline-flex;color:#f8eee4;opacity:.85}.social a:hover{opacity:1;color:var(--by)}
+/* Holiday page */
+.holplan{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:hp}
+.holplan li{background:#fff8ea;border:2.5px solid #2a1a10;border-radius:16px;padding:14px 16px;color:#2a1a10;box-shadow:4px 4px 0 #2a1a10}
+.holplan b{display:block;font-family:var(--fd,inherit);font-size:19px;margin-bottom:4px}.holplan span{font-size:15px;line-height:1.45}
+.holtips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.holtips h3{font-size:22px;margin:0 0 6px}.holtips p{margin:0;line-height:1.55}
+@media(max-width:900px){.holplan,.holtips{grid-template-columns:minmax(0,1fr)}}
+.holbanner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#7a2e22;color:#fff6df;border:2.5px solid #2a1a10;border-radius:16px;padding:12px 18px;margin:18px 0 0;text-decoration:none;box-shadow:4px 4px 0 #2a1a10}
+.holbanner b{font-size:18px}.holbanner span{opacity:.9}.holbanner em{margin-left:auto;font-style:normal;font-weight:800;color:var(--butter)}

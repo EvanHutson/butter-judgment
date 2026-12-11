@@ -11,3 +11,9 @@ export function collageArt(ids: string[]) {
   const place = (id: string | undefined, x: number, y: number, w: number) => id ? `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 400 400">${recipeArt(id)}</svg>` : '';
   return place(b, -18, 40, 250) + place(c, 168, 40, 250) + place(a, 70, 110, 290);
 }
+/** A recipe drawing for a particular style and flavour. */
+export function styleArt(id: string, style: string, mix?: string) {
+  const r = R[id], st = r.styles[style] || Object.values(r.styles)[0];
+  const s0 = { style, size: 'regular', mix: mix && r.mix[mix] ? mix : Object.keys(r.mix)[0], ex: {}, sw: {}, count: r.def || 12, pan: r.pans ? (r.panDef || Object.keys(r.pans)[0]) : undefined, pans: 1 };
+  return DRAW[id](st, s0, r);
+}

@@ -54,6 +54,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     const saved = q.get('saved');
     if (saved && /^[0-9a-f-]{36}$/.test(saved)) supabaseBrowser().from('saved_recipes').select('name,setup').eq('id', saved).maybeSingle().then(({ data }: any) => { if (data?.setup) { setS(normalize(id, data.setup)); if (data.setup.units) setPrefs({ units: data.setup.units }); setLoaded(data.name); } });
     if (q.get('style')) st = { ...st, style: q.get('style'), pos: null };
+    if (q.get('mix')) st = { ...st, mix: q.get('mix') };
     const sw = q.get('sw'); if (sw && sw.includes(':')) { const [g, v] = sw.split(':'); st = { ...st, sw: { ...(st.sw || {}), [g]: v } }; }
     setS(normalize(id, st));
   }, [id]);

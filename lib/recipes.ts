@@ -4,7 +4,7 @@ export const SLUGS = Object.keys(R);
 export const NEW = new Set(SLUGS.filter(id => R[id].isNew));
 export const blurb = (id: string) => R[id].lede.split('. ')[0] + '.';
 export const byCat = (cat: string) => SLUGS.filter(id => R[id].cat === cat);
-export const FEATURED = ['chocolate-chip-cookies', 'croissants', 'cinnamon-rolls', 'pizza-dough', 'chocolate-cake', 'brownies', 'cheesecake', 'pancakes'];
+export const FEATURED = ['gingerbread','peanut-butter-blossoms','chocolate-chip-cookies','cinnamon-rolls','croissants','pizza-dough','chocolate-cake','sugar-cookies'];
 export { R, AX };
 
 export const CATINFO: Record<string, { color: string; blurb: string; picks: string[] }> = {

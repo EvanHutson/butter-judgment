@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import RecipeLab from '@/components/RecipeLab';
+import { Newsletter } from '@/components/HubBits';
 import AdSlot from '@/components/AdSlot';
 import { SLUGS, R, blurb } from '@/lib/recipes';
 import { H1, buildCtx } from '@/lib/bj';
@@ -50,6 +51,11 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <RecipeLab id={slug} initialRating={rt} />
       <AdSlot name={`recipe-${slug}`} />
+      <section className="band news"><div className="wrap newsgrid"><div>
+        <h2>Bake Better, every Thursday</h2>
+        <p>One experiment, one swap and one busted myth a week. Join and get better {r.full} next time.</p></div>
+        <Newsletter source={`recipe-${slug}`} />
+      </div></section>
     </>
   );
 }

@@ -16,6 +16,7 @@ export default function Home() {
           <p>Tell us how you like it: chewy or cakey, flaky or fudgy. We scale the recipe, swap what you’re missing and explain every step, so your next batch beats your last.</p>
           <div className="cta"><a className="cta1" href="/recipes/chocolate-chip-cookies">Start with chocolate chip cookies →</a><a className="cta2" href="/recipes">Browse every recipe</a></div>
           <div className="jump"><span>Or jump to</span><a href="/recipes/cinnamon-rolls">Cinnamon rolls</a><a href="/recipes/pizza-dough">Pizza dough</a><a href="/recipes/brownies">Brownies</a><a href="/fix">Fix a bad bake</a></div>
+          <a className="holbanner" href="/holiday-cookies"><b>🎄 Holiday cookie season</b><span>Gingerbread, blossoms, cut-outs and a bake-ahead plan</span><em>See all 10 →</em></a>
           <LevelPicker />
           <div className="trust"><span>{SLUGS.length} recipe labs</span><span>{swaps} swaps explained</span><span>3 skill levels</span><span>Free to use</span></div>
         </div><MascotQuip /></div>
