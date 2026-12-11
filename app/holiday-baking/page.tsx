@@ -7,17 +7,17 @@ import { Newsletter } from '@/components/HubBits';
 
 export const metadata: Metadata = {
   title: 'Holiday baking: cookies, Christmas morning, dinner rolls, desserts and gifts',
-  description: 'Everything you bake for the holidays, tuned to you: cookie trays, make-ahead cinnamon rolls, dinner rolls, cheesecake, pie crust and edible gifts. Scale to your guest list, plan ahead, see what keeps.',
+  description: 'Everything you bake for the holidays, tuned to you: cookie trays, monkey bread, dinner rolls, pecan and pumpkin pie, a yule log and edible gifts. Scale to your guest list, plan ahead, see what keeps.',
   alternates: { canonical: '/holiday-baking' },
   openGraph: { title: 'Holiday baking · Butter Judgment', description: 'Cookies, Christmas morning, the holiday table, desserts and edible gifts. Every recipe adjusts to your texture, batch and bakeware.' },
 };
 
 const PLAN: [string, string][] = [
-  ['2 to 3 weeks ahead', 'Freeze cookie dough, pie crust and unbaked scones. Bake the long keepers: shortbread and gingersnaps.'],
-  ['The weekend before', 'Bake and decorate cut-out cookies. Start croissant dough if you are going for it.'],
-  ['2 days ahead', 'Bake cheesecake and chocolate cake: both taste better after a day in the fridge.'],
-  ['The day before', 'Bake dinner rolls and cornbread, and shape cinnamon rolls to rise overnight in the fridge.'],
-  ['The big day', 'Bake the cinnamon rolls first thing, then warm the rolls in a low oven just before dinner.'],
+  ['2 to 3 weeks ahead', 'Freeze cookie dough, pie crust discs and unbaked scones. Bake the long keepers: shortbread and gingersnaps.'],
+  ['The weekend before', 'Bake and decorate cut-out cookies. Bake cranberry orange mini loaves for gifts and freeze them wrapped.'],
+  ['2 days ahead', 'Bake the cheesecake and the yule log: both are better after a day or two in the fridge.'],
+  ['The day before', 'Bake the pecan and pumpkin pies, dinner rolls and cornbread. Shape monkey bread or cinnamon rolls to rise overnight in the fridge.'],
+  ['The big day', 'Bake the monkey bread or cinnamon rolls first thing, then warm the dinner rolls in a low oven just before dinner.'],
 ];
 
 export default function HolidayBaking() {
@@ -32,7 +32,7 @@ export default function HolidayBaking() {
           <p className="lede">The cookie tray, Christmas morning, the big dinner, the showstopper dessert and the gifts. Every recipe scales to your guest list and adjusts to your oven and pans.</p>
           <nav className="holjump" aria-label="Jump to">{[['cookies', 'Cookies'], ...SECTIONS.map(s => [s.k, s.t])].map(([k, t]) => <a key={k} href={`#${k}`}>{t}</a>)}<a href="#plan">The plan</a></nav>
         </div>
-        <svg className="catart" viewBox="0 0 400 400" aria-hidden="true" dangerouslySetInnerHTML={{ __html: collageArt(['cinnamon-rolls', 'gingerbread', 'cheesecake']) }} />
+        <svg className="catart" viewBox="0 0 400 400" aria-hidden="true" dangerouslySetInnerHTML={{ __html: collageArt(['yule-log', 'gingerbread', 'pecan-pie']) }} />
       </div></section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="band" id="cookies"><div className="wrap">

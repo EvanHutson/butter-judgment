@@ -4,8 +4,14 @@ import Court from '@/components/Court';
 import AdSlot from '@/components/AdSlot';
 import { SLUGS, FEATURED } from '@/lib/recipes';
 import { SW } from '@/lib/bj';
+import HolidayTile from '@/components/HolidayTile';
+import { seasonFor } from '@/lib/seasons';
+
+// The seasonal feature is picked by date, so rebuild the page hourly to roll it over on time.
+export const revalidate = 3600;
 
 export default function Home() {
+  const season = seasonFor();
   const swaps = Object.values(SW).reduce((a: number, l: any) => a + l.length, 0);
   return (
     <>
@@ -16,7 +22,7 @@ export default function Home() {
           <p>Tell us how you like it: chewy or cakey, flaky or fudgy. We scale the recipe, swap what you’re missing and explain every step, so your next batch beats your last.</p>
           <div className="cta"><a className="cta1" href="/recipes/chocolate-chip-cookies">Start with chocolate chip cookies →</a><a className="cta2" href="/recipes">Browse every recipe</a></div>
           <div className="jump"><span>Or jump to</span><a href="/recipes/cinnamon-rolls">Cinnamon rolls</a><a href="/recipes/pizza-dough">Pizza dough</a><a href="/recipes/brownies">Brownies</a><a href="/fix">Fix a bad bake</a></div>
-          <a className="holbanner" href="/holiday-baking"><b>🎄 Holiday baking</b><span>Cookies, Christmas morning, dinner rolls, desserts and gifts, with a bake-ahead plan</span><em>Plan it →</em></a>
+          <a className="holbanner" href="#season" style={{ background: season.color }}><b>{season.emoji} {season.label}</b><span>{season.d}</span><em>See what to bake ↓</em></a>
           <LevelPicker />
           <div className="trust"><span>{SLUGS.length} recipe labs</span><span>{swaps} swaps explained</span><span>3 skill levels</span><span>Free to use</span></div>
         </div><MascotQuip /></div>
@@ -27,6 +33,10 @@ export default function Home() {
           <div><b>Scale the batch</b><span>Any count or pan size. Eggs, sticks of butter and teaspoons all recalculate.</span></div>
           <div><b>Hear the verdict</b><span>Out of butter? Bold. Swap in shortening and see exactly what changes, and why.</span></div>
         </div>
+      </div></section>
+      <section className="band seasonband" id="season" style={{ ['--c' as any]: season.color }}><div className="wrap">
+        <div className="holsec"><div><span className="eyebrow">In season now</span><h2>{season.emoji} {season.title}</h2><p>{season.d}</p></div><a className="cta1" href={season.href}>{season.cta} →</a></div>
+        <div className="tiles libgrid">{season.picks.slice(0, 4).map(p => <HolidayTile key={p.name} p={p} />)}</div>
       </div></section>
       <AdSlot name="hub-1" />
       <section className="band" id="fixer"><div className="wrap">

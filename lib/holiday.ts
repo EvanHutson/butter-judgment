@@ -17,9 +17,9 @@ export const HOLIDAY: HolidayPick[] = [
 
 export const SECTIONS: { k: string; t: string; d: string; picks: HolidayPick[] }[] = [
   { k: 'morning', t: 'Christmas morning', d: 'Make-ahead breakfasts so you can stay in your pyjamas.', picks: [
+    { id: 'monkey-bread', style: 'classic', name: 'Monkey bread', why: 'Sticky cinnamon caramel pull-apart bread. Shape it the night before and bake in the morning.', chips: ['Overnight rise', 'Feeds 12'], tag: 'New' },
     { id: 'cinnamon-rolls', style: 'gooey', mix: 'orange', name: 'Orange cinnamon rolls', why: 'Soft, gooey and bright with orange. Shape them the night before and bake in the morning.', chips: ['Overnight rise'] },
     { id: 'croissants', style: 'classic', mix: 'choc', name: 'Pain au chocolat', why: 'The weekend project that makes the morning feel special.', chips: ['Start 2 days ahead'] },
-    { id: 'scones', style: 'cream', name: 'Easy cream scones', why: 'Six ingredients, no butter to cut in. Freeze unbaked and bake from frozen.', chips: ['Bake from frozen'] },
     { id: 'sandwich-bread', style: 'milk', mix: 'cinswirl', name: 'Cinnamon swirl milk bread', why: 'Pillowy slices that make the best French toast.', chips: ['Bake the day before'] },
   ] },
   { k: 'table', t: 'The holiday table', d: 'Breads and sides for the big dinner.', picks: [
@@ -29,14 +29,14 @@ export const SECTIONS: { k: string; t: string; d: string; picks: HolidayPick[] }
     { id: 'focaccia', style: 'classic', mix: 'rosemary', name: 'Rosemary focaccia', why: 'Big, dimpled and easy to make for a crowd.', chips: ['Feeds a crowd'] },
   ] },
   { k: 'dessert', t: 'Showstopper desserts', d: 'The finish everyone remembers.', picks: [
+    { id: 'yule-log', style: 'classic', name: 'Yule log', why: 'Chocolate sponge rolled around whipped cream, with ganache bark. Looks hard, isn\'t.', chips: ['Make a day ahead'], tag: 'New' },
+    { id: 'pecan-pie', style: 'classic', name: 'Pecan pie', why: 'Glossy, gooey and loaded with toasted pecans. Or go maple, or chocolate bourbon.', chips: ['Make a day ahead'], tag: 'New' },
+    { id: 'pumpkin-pie', style: 'silky', name: 'Silky pumpkin pie', why: 'Creamy custard, deeper spice and a crisp blind-baked crust.', chips: ['Make a day ahead'], tag: 'New' },
     { id: 'cheesecake', style: 'ny', name: 'New York cheesecake', why: 'Dense, tangy and best made a day ahead.', chips: ['Make 1 to 2 days ahead'] },
-    { id: 'cheesecake', style: 'basque', name: 'Burnt Basque cheesecake', why: 'No crust, no water bath, dramatic caramelised top.', chips: ['Easiest showstopper'] },
-    { id: 'chocolate-cake', style: 'fudgy', mix: 'orange', name: 'Chocolate orange cake', why: 'Dense, fudgy and festive. Tastes even better the next day.', chips: ['Make a day ahead'] },
-    { id: 'pie', style: 'allbutter', mix: 'sweet', name: 'Flaky pie crust', why: 'The all-butter base for pecan, pumpkin or apple pie.', chips: ['Freeze dough ahead'] },
   ] },
   { k: 'gifts', t: 'Edible gifts', d: 'Bakes that keep, travel and look great in a tin.', picks: [
     { id: 'shortbread', style: 'classic', name: 'Shortbread', why: 'Gets better with age and survives the post.', chips: ['Keeps 3 weeks', 'Ships well'] },
-    { id: 'banana', style: 'moist', mix: 'pecan', name: 'Pecan banana bread loaves', why: 'Bake in mini loaf pans and wrap with a ribbon.', chips: ['Keeps 4 days', 'Freezes well'] },
+    { id: 'cranberry-orange-bread', style: 'moist', name: 'Cranberry orange mini loaves', why: 'Tart, bright and festive. Bake four minis and wrap each with a ribbon.', chips: ['Keeps 5 days', 'Freezes well'], tag: 'New' },
     { id: 'gingerbread', style: 'snaps', name: 'Gingersnaps', why: 'Crisp, sturdy and perfect stacked in a jar.', chips: ['Keeps 3 weeks', 'Ships well'] },
     { id: 'blondies', style: 'chewy', mix: 'white', name: 'White chocolate macadamia blondies', why: 'Cut into neat squares that stack beautifully.', chips: ['Keeps 5 days', 'Ships well'] },
   ] },
