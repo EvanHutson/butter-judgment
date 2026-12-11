@@ -545,3 +545,6 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .fixidx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:14px}.fixidx h3{font-size:20px;margin:0 0 4px}.fixidx ul{margin:0;padding-left:18px;line-height:1.6}@media(max-width:800px){.fixidx{grid-template-columns:minmax(0,1fr)}}
 .seo .crumbs,.seo .crumbs a{color:inherit;opacity:.75}
 .seo .cta1{display:inline-block;padding:12px 20px;border-radius:14px;font-weight:800;text-decoration:none;border:2.5px solid #2a1a10}
+.holjump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.holjump a{padding:7px 14px;border-radius:999px;background:#ffffff1f;color:#fff;text-decoration:none;font-weight:700;border:2px solid #ffffff55}
+.holsec{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.holsec h2{font-size:clamp(28px,3.6vw,40px);margin:0}.holsec p{margin:4px 0 0;opacity:.85}
+.holplan.five{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.holplan.five{grid-template-columns:minmax(0,1fr)}}

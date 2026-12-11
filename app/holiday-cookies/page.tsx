@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { HOLIDAY, holidayHref } from '@/lib/holiday';
-import { R } from '@/lib/bj';
-import { styleArt, collageArt } from '@/lib/art';
-import { readableBg } from '@/lib/contrast';
+import { collageArt } from '@/lib/art';
+import HolidayTile from '@/components/HolidayTile';
 import { SITE } from '@/lib/site';
 import { Newsletter } from '@/components/HubBits';
 
@@ -26,7 +25,7 @@ export default function Holiday() {
     <>
       <section className="band cathero" style={{ ['--c' as any]: '#7a2e22' }}><div className="wrap cathead">
         <div>
-          <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a> / <span>Holiday cookies</span></div>
+          <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/holiday-baking">Holiday baking</a> / <span>Cookies</span></div>
           <h1>Holiday cookies, tuned to you</h1>
           <p className="lede">Ten cookie-tray classics, from gingerbread people to peanut butter blossoms. Each one scales to any batch, adjusts to your oven and pans, and tells you how long it keeps and whether it survives the post.</p>
           <p className="catcount">{HOLIDAY.length} cookies · plan ahead below</p>
@@ -36,17 +35,7 @@ export default function Holiday() {
       <section className="band"><div className="wrap">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         <div className="tiles libgrid">
-          {HOLIDAY.map(p => {
-            const r = R[p.id];
-            return (
-              <a key={p.name} className="tile" href={holidayHref(p)} style={{ ['--c' as any]: r.hero, ['--cd' as any]: readableBg(r.hero) }}>
-                <div className="art"><svg viewBox="0 0 400 400" aria-hidden="true" dangerouslySetInnerHTML={{ __html: styleArt(p.id, p.style, p.mix) }} /></div>
-                <div className="tx"><h2>{p.name}{p.tag && <span className="tested">{p.tag}</span>}</h2><p>{p.why}</p>
-                  <div className="chips"><span>Keeps {p.keeps}</span>{p.ship && <span>Ships well</span>}</div>
-                  <p className="go" style={{ margin: '12px 0 0' }}>Open the lab →</p></div>
-              </a>
-            );
-          })}
+          {HOLIDAY.map(p => <HolidayTile key={p.name} p={p} />)}
         </div>
       </div></section>
       <section className="band"><div className="wrap">
