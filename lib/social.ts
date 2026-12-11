@@ -2,6 +2,7 @@
 export const SOCIAL: { k: string; label: string; url: string }[] = [
   { k: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/butterjudgment' },
   { k: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/butterjudgment' },
+  { k: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@butter.judgment' },
   { k: 'threads', label: 'Threads', url: 'https://www.threads.com/@butterjudgment' },
 ];
 export const SAME_AS = SOCIAL.map(s => s.url);
