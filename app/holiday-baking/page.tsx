@@ -4,6 +4,7 @@ import { collageArt } from '@/lib/art';
 import HolidayTile from '@/components/HolidayTile';
 import { SITE } from '@/lib/site';
 import { Newsletter } from '@/components/HubBits';
+import PunchCard from '@/components/PunchCard';
 
 export const metadata: Metadata = {
   title: 'Holiday baking: cookies, Christmas morning, dinner rolls, desserts and gifts',
@@ -49,6 +50,9 @@ export default function HolidayBaking() {
         <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Your holiday baking plan</h2>
         <p className="lede2">Bake in this order and everything is fresh when it counts.</p>
         <ol className="holplan five">{PLAN.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
+      </div></section>
+      <section className="band" id="punch"><div className="wrap" style={{ maxWidth: 640 }}>
+        <PunchCard only="holiday" here="/holiday-baking#punch" />
       </div></section>
       <section className="band news"><div className="wrap newsgrid"><div>
         <h2>Bake Better, every Thursday</h2>

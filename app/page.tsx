@@ -55,7 +55,7 @@ export default function Home() {
       </div></section>
       <section className="band court" id="proof-it"><div className="wrap">
         <h2 style={{ fontSize: 'clamp(28px,3.6vw,40px)' }}>Proof It: bake it, then prove it</h2>
-        <p className="lede2">Post a verdict after you bake and earn crumbs. Climb from Taste Tester to Supreme Butter Judge, collect badges, and unlock real perks.</p>
+        <p className="lede2">Post a verdict or log a bake to earn crumbs. Keep a weekly streak, fill the seasonal punch card, and climb from Taste Tester to Butter Legend.</p>
         <Court />
       </div></section>
       <section className="band" id="vote" style={{ background: 'var(--tint)' }}><div className="wrap">

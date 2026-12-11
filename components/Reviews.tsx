@@ -15,6 +15,7 @@ export function JudgeCard({ score }: { score: Score | null }) {
   return (
     <div className="jc"><div className="rk" aria-hidden="true">{r[2]}</div>
       <div><b className="t">{r[1]}</b><div className="bar" aria-hidden="true"><i style={{ width: pct + '%' }} /></div><small>{p} crumbs{nx ? ` · ${nx[0] - p} to ${nx[1]}` : ' · top rank reached'}</small></div>
+      {!!score?.current_streak && score.current_streak > 1 && <div className="streak">🔥 {score.current_streak}-week streak. Bake or judge this week to keep it going.</div>}
       <div className="badges">{BADGES.map(b => { const got = !!score && b[2](score); return <span key={b[0]} className={got ? '' : 'lock'}>{got ? '✓ ' : '🔒 '}{b[1]}</span>; })}</div>
     </div>
   );

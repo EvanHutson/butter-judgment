@@ -6,6 +6,7 @@ import { collageArt } from '@/lib/art';
 import HolidayTile from '@/components/HolidayTile';
 import { SITE } from '@/lib/site';
 import { Newsletter } from '@/components/HubBits';
+import PunchCard from '@/components/PunchCard';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -45,6 +46,9 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
       <section className="band" style={{ background: 'var(--tint)' }}><div className="wrap">
         <h2 style={{ fontSize: 'clamp(26px,3.4vw,36px)' }}>Baking through the year</h2>
         <nav className="seasonnav" aria-label="Other seasons">{others.map(x => <a key={x.k} href={x.href}>{x.emoji} {x.label}</a>)}</nav>
+      </div></section>
+      <section className="band" id="punch"><div className="wrap" style={{ maxWidth: 640 }}>
+        <PunchCard only={s.k} here={`${s.href}#punch`} />
       </div></section>
       <section className="band news"><div className="wrap newsgrid"><div>
         <h2>Bake Better, every Thursday</h2>

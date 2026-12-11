@@ -49,7 +49,7 @@ export default function AccountPanel({ email, profile, sub, score, revs, box, lo
         <div className="card"><h3 style={{ fontSize: 22, marginBottom: 14 }}>My verdicts ({revs.length})</h3>
           {revs.length ? <div className="rlist">{revs.map((x: any) => <div className="ritem" key={x.id}><div className="top"><span className="st">{starStr(x.stars)}</span><a className="who" href={`/recipes/${x.recipe}`}>{R[x.recipe]?.n || x.recipe}</a><span className="when">{new Date(x.updated_at).toLocaleDateString()}</span><button className="btn" style={{ marginLeft: 'auto', padding: '2px 12px', minHeight: 34 }} onClick={() => del(x.id)}>Delete</button></div><div className="cfg">{(x.tags || []).map((t: string) => <span key={t}>{t}</span>)}</div>{x.body && <p>{x.body}</p>}</div>)}</div>
             : <p className="empty">No verdicts yet. Bake something and tell us how it went. <a href="/recipes">Pick a recipe</a>.</p>}
-          <p className="fine" style={{ marginTop: 16 }}>Bake another style or try a swap to earn more crumbs. <a href="/proof-it">How ranks work</a>.</p>
+          <p className="fine" style={{ marginTop: 16 }}>Log a bake, try a new style or use a swap to earn more crumbs. <a href="/proof-it">How ranks work</a>.</p>
         </div>
         </div>
       </div>

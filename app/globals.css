@@ -556,3 +556,16 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .seasonnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .seasonnav a{background:#fff;border:2.5px solid #2a1a10;border-radius:99px;padding:8px 16px;font-weight:800;text-decoration:none;color:#2a1a10;box-shadow:3px 3px 0 #2a1a10}
 .seasonnav a:hover{background:var(--butter)}
+/* Seasonal punch card (Proof It and seasonal pages) */
+.punch{background:#FFF6DF;color:#2a1a10;border:2.5px solid #2a1a10;border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 var(--c,#2a1a10);margin-top:16px}
+.punch a{color:#2a1a10}.punch p{margin:8px 0}.punch .fine{color:#5a4636}
+.punch .ph{display:flex;gap:12px;align-items:center}.punch .ph b{font:700 20px var(--font-display),sans-serif;display:block}.punch .ph small{font-weight:800;color:var(--c,#7a2e22)}
+.punch .pe{font-size:30px;width:52px;height:52px;border-radius:50%;background:#fff;border:2.5px solid #2a1a10;display:grid;place-content:center;flex:none}
+.punch .slots{list-style:none;margin:10px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.punch .slots li{min-height:64px;border:2.5px dashed #2a1a1080;border-radius:14px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:13px;padding:6px;gap:2px}
+.punch .slots li.on{border-style:solid;border-color:#2a1a10;background:var(--by)}.punch .slots li.on span{font-size:20px}
+.punch .slots .emp{font:700 22px var(--font-display),sans-serif;opacity:.35}
+.punch .pdone{font-weight:800}
+.punch .badges span{background:#fff}
+.board li.gold span:first-child{color:var(--by);font-weight:800}
+.jc .streak{grid-column:1/-1;font-weight:800;font-size:14px;margin-top:-6px}
