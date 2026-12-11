@@ -510,3 +510,6 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .batch{margin:-6px 0 20px;background:#FFF6DF;border:2.5px solid #2a1a10;border-radius:16px;padding:10px 12px}
 .batch figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px;margin-bottom:6px}.batch figcaption span{color:#5a4232}
 .batch svg{display:block;width:100%;height:auto;max-height:300px}
+
+/* Social icons in the footer */
+.social{display:inline-flex;gap:14px;align-items:center}.social a{display:inline-flex;color:#f8eee4;opacity:.85}.social a:hover{opacity:1;color:var(--by)}

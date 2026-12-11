@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { LogoMark } from './Logo';
 import { AMAZON_TAG, AFF_NOTE } from '@/lib/aff';
+import SocialIcons from './SocialIcons';
 export default function Footer() {
   return (
     <footer className="band"><div className="wrap">
       <p className="catch">Better bakes start with Butter Judgment.</p>
       <span className="brand" style={{ color: 'var(--by)' }}><LogoMark />Butter Judgment</span>
+      <SocialIcons />
       <Link href="/recipes">All recipes</Link><Link href="/fix">Bake Fixer</Link><Link href="/science">Science 101</Link>
       <Link href="/swaps">Swap guide</Link><Link href="/court">Butter Court</Link><Link href="/pro">Lab Pro</Link>
       <Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><a href="mailto:hello@butterjudgment.com">Contact</a>
