@@ -13,6 +13,7 @@ import KitchenMode from './KitchenMode';
 import { usePro } from '@/lib/usePro';
 import { shopLink, AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
 import ShareBar from './ShareBar';
+import { decodeSetup } from '@/lib/share';
 import Reviews from './Reviews';
 import { readableBg } from '@/lib/contrast';
 
@@ -55,6 +56,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     if (saved && /^[0-9a-f-]{36}$/.test(saved)) supabaseBrowser().from('saved_recipes').select('name,setup').eq('id', saved).maybeSingle().then(({ data }: any) => { if (data?.setup) { setS(normalize(id, data.setup)); if (data.setup.units) setPrefs({ units: data.setup.units }); setLoaded(data.name); } });
     if (q.get('style')) st = { ...st, style: q.get('style'), pos: null };
     if (q.get('mix')) st = { ...st, mix: q.get('mix') };
+    const v = q.get('v'); if (v) { const d = decodeSetup(v); if (d) st = { ...d }; }
     const sw = q.get('sw'); if (sw && sw.includes(':')) { const [g, v] = sw.split(':'); st = { ...st, sw: { ...(st.sw || {}), [g]: v } }; }
     setS(normalize(id, st));
   }, [id]);
@@ -247,7 +249,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <span>{heatL[0].toUpperCase() + heatL.slice(1)} <b>{tempTxt(c.temp)}</b></span><span>Total <b>{fmtMin(c.total)}</b></span>
           {prefs.level === 'confident' && fl > 0 && <span>Baker’s % <b className="ratio">flour 100 · fat {Math.round(fat / fl * 100)} · sugar {Math.round(sug / fl * 100)} · egg {Math.round(egg / fl * 100)}</b></span>}
         </div>
-        <ShareBar id={id} title={`${st.t} ${r.full}`} />
+        <ShareBar id={id} title={`${st.t} ${r.full}`} setup={s} />
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
             <div className="unitsw"><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>

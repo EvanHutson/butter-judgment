@@ -521,3 +521,4 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 @media(max-width:900px){.holplan,.holtips{grid-template-columns:minmax(0,1fr)}}
 .holbanner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#7a2e22;color:#fff6df;border:2.5px solid #2a1a10;border-radius:16px;padding:12px 18px;margin:18px 0 0;text-decoration:none;box-shadow:4px 4px 0 #2a1a10}
 .holbanner b{font-size:18px}.holbanner span{opacity:.9}.holbanner em{margin-left:auto;font-style:normal;font-weight:800;color:var(--butter)}
+.minebtn{background:var(--butter)!important;color:#2a1a10!important;border-color:#2a1a10!important;font-weight:800}

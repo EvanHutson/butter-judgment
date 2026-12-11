@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { recipeArt } from './art';
-import { AX, R } from './bj';
+import { AX, R, DRAW } from './bj';
 import { SITE } from './site';
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -140,5 +140,36 @@ export async function pinCard(id: string, title: string, color: string) {
       </div>
     ),
     { ...PIN_SIZE, fonts: await fonts() },
+  );
+}
+
+/** Share card for someone's own tuned version of a recipe. */
+export async function versionCard(id: string, v: { title: string; amount: string; tags: string[]; c: any; s: any; r: any }) {
+  const color = readableBg(R[id].hero), d = dial(id);
+  const ax = AX[id], at = v.s.pos ? v.s.pos[0] : (ax?.pos?.[v.s.style]?.[0] ?? .5);
+  const pic = uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${DRAW[id](v.c.st, v.s, v.r)}</svg>`);
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: color, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -120, top: -60, width: 760, height: 760, borderRadius: 380, background: '#ffffff22' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 0 50px 60px', width: 680 }}>
+          <Brand size={34} dark />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ fontSize: 34, fontWeight: 600, color: BUTTER }}>{v.title.replace(' ' + R[id].full, '')}</div>
+            <div style={{ fontSize: R[id].n.length > 22 ? 64 : 76, fontWeight: 700, lineHeight: 1.02, marginTop: 6 }}>{R[id].n}</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
+              {[v.amount, ...v.tags].filter(Boolean).slice(0, 4).map(t => <div key={t} style={{ display: 'flex', fontSize: 24, fontWeight: 600, padding: '6px 16px', borderRadius: 24, border: `3px solid ${CREAM}` }}>{t}</div>)}
+            </div>
+            {ax?.a && <div style={{ display: 'flex', marginTop: 26 }}><Slider labels={d.labels} at={Math.min(.97, Math.max(.03, at))} w={520} dark /></div>}
+          </div>
+          <Cta size={30}>Bake my version</Cta>
+        </div>
+        <div style={{ display: 'flex', position: 'absolute', right: 50, top: 70 }}>
+          <div style={{ display: 'flex', width: 460, height: 460, borderRadius: 230, background: CREAM, border: `6px solid ${INK}`, boxShadow: `0 14px 0 ${INK}`, alignItems: 'center', justifyContent: 'center' }}><img src={pic} width={424} height={424} alt="" /></div>
+        </div>
+        <div style={{ display: 'flex', position: 'absolute', right: 44, bottom: 30, fontSize: 24, fontWeight: 700, color: CREAM, opacity: .85 }}>{host}</div>
+      </div>
+    ),
+    { ...OG_SIZE, fonts: await fonts() },
   );
 }
