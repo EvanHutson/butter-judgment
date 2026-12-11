@@ -1,6 +1,7 @@
 // Butter Judgment's social profiles. Add each new one here: it appears in the footer and in the Organization schema.
 export const SOCIAL: { k: string; label: string; url: string }[] = [
   { k: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/butterjudgment' },
+  { k: 'pinterest', label: 'Pinterest', url: 'https://www.pinterest.com/butterjudgment' },
   { k: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/butterjudgment' },
   { k: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@butter.judgment' },
   { k: 'threads', label: 'Threads', url: 'https://www.threads.com/@butterjudgment' },
