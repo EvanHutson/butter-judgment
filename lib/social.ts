@@ -5,5 +5,6 @@ export const SOCIAL: { k: string; label: string; url: string }[] = [
   { k: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@butter.judgment' },
   { k: 'threads', label: 'Threads', url: 'https://www.threads.com/@butterjudgment' },
   { k: 'x', label: 'X', url: 'https://x.com/butterjudgment' },
+  { k: 'reddit', label: 'Reddit', url: 'https://www.reddit.com/user/ButterJudgment' },
 ];
 export const SAME_AS = SOCIAL.map(s => s.url);
