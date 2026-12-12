@@ -47,18 +47,13 @@ export default function Home() {
       </div></section>
       <Showcase />
       <section className="band" id="fixer"><div className="wrap">
-        <h2 style={{ fontSize: 'clamp(30px,4vw,44px)' }}>Bake Fixer: what went wrong?</h2>
-        <p className="lede2">Pick your bake and what happened. You get the likely cause, the fix, and a one-tap change to the recipe for next time.</p>
+        <h2 style={{ fontSize: 'clamp(30px,4vw,44px)' }}>What went wrong? Get a Butter Judgment.</h2>
+        <p className="lede2">Flat cookies, a sunken middle, a greasy bottom: every flop has a reason. Find yours in a tap with Bake Fixer, or tell the Butter Judge what happened in your own words.</p>
+        <div className="fixways">
+          <div><b>🔧 Bake Fixer</b><span>Pick your bake and what happened. You get the likely cause, the fix, and a one-tap change to the recipe for next time. Free, unlimited.</span></div>
+          <div><b>⚖️ Ask the Butter Judge</b><span>Not on the list? Describe it below the fix and get a three-line verdict. Free accounts get 3 questions a day, Lab Pro gets 50.</span></div>
+        </div>
         <HubFixer />
-      </div></section>
-      <section className="band ai"><div className="wrap aigrid"><div>
-        <h2>Ask the Butter Judge</h2>
-        <p>Sunken middle? Greasy bottom? Describe what happened in your own words and the Butter Judge gives you the likely cause, the fix and what to change next time. Free accounts get a few questions a day; Lab Pro gets plenty.</p>
-        <a className="ctalight" href="/fix">Ask a question</a></div>
-        <div className="chat" role="img" aria-label="Example: a baker asks why their banana bread sank and gets a three-line answer">
-          <div className="msg me">My banana bread sank in the middle. I’m a beginner.</div>
-          <div className="msg bot"><b>Butter Judge</b><ul><li>Likely cause: underbaked centre, or too much leavening</li><li>The fix: bake until a skewer comes out with a few moist crumbs, not wet batter</li><li>Next time: level your baking soda and use a light metal pan</li></ul></div>
-          <div className="mock">Example answer</div></div>
       </div></section>
       <div className="band homeshop"><div className="wrap">
         <ShopShelf id="home-gear" title={giftSeason ? '🎁 Gift ideas for bakers' : 'Gear we love'} d={giftSeason ? 'The tools we would be thrilled to unwrap. Stocking stuffers to the dream mixer.' : shelf.d} items={P.filter(shelf.filter)} place="home" />
