@@ -8,7 +8,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, row security) · Str
 
 | Area | Where |
 | --- | --- |
-| Recipe engine (blending, scaling, units, swaps) | `lib/engine.js`, `lib/data.js`, `lib/ctx.js` (168 unit tests in `tests/`) |
+| Recipe engine (blending, scaling, units, swaps) | `lib/engine.js`, `lib/data.js`, `lib/ctx.js` (1,800+ tests in `tests/`, including the recipe accuracy audit) |
 | Flat 2D bake drawings | `lib/draw.js` |
 | Recipe lab page | `components/RecipeLab.tsx`, `app/recipes/[slug]` |
 | Reviews + crumbs + ranks | `components/Reviews.tsx`, `components/Court.tsx`, `judge_scores` view |
@@ -16,7 +16,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, row security) · Str
 | Lab Pro billing | `app/api/stripe/*`, `components/ProPanel.tsx` |
 | Ads | `components/AdSlot.tsx`, `components/Consent.tsx` (off until `NEXT_PUBLIC_ADS_ENABLED=1`) |
 
-Recipes: 26 labs in four categories (a recipe may have one style, in which case only size and batch change) (see `lib/data.js`). **All are written from standard baker’s ratios and need test bakes; recipes with `isNew:1` show "New: test bake pending".** Remove the flag from a recipe once it passes.
+Recipes: 50 labs in four categories (a recipe may have one style, in which case only size and batch change) (see `lib/data.js`). **All are written from standard baker’s ratios and need test bakes; recipes with `isNew:1` show "New: test bake pending".** Remove the flag from a recipe once it passes.
 
 Google recipe stars: each recipe page emits Recipe JSON-LD, and adds `aggregateRating` only from real on-site verdicts (the `recipe_ratings` view). Never seed reviews.
 
@@ -62,3 +62,5 @@ Each feature switches itself off cleanly when its keys are missing, so you can l
 ## Adding a recipe
 
 Add the recipe to `R`, `AX` and `FIX` in `lib/data.js` (copy an existing one: styles are full recipes, `AX` places them on the two slider axes), add a drawing in `lib/draw.js`, a title in `H1` in `lib/ctx.js`, run `npm test`, and add the slug to `NEW` until it's been test-baked.
+
+**Every new recipe must pass the accuracy audit in [docs/RECIPE-AUDIT.md](docs/RECIPE-AUDIT.md)**: a manual review against sources (proportions, method, doneness and internal temperatures, allergens), then an entry in `tests/audit/registry.js`. `npm test` fails until the recipe is registered and passes every option sweep.

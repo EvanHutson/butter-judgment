@@ -1,0 +1,89 @@
+// The recipe audit register. Every recipe in lib/data.js needs an entry here, or tests/recipe-audit.test.js fails.
+// Adding an entry is the sign-off that the manual part of the audit was done (docs/RECIPE-AUDIT.md, steps 1–4):
+// numbers cross-checked against at least one reliable source, doneness cues and temperatures checked, allergens tagged.
+//   kind      which proportion and doneness rules apply (see KINDS in tests/audit/kinds.js)
+//   styleKind a different kind for one style (a no-yeast style of a yeast recipe)
+//   reviewed  date of the last full audit (YYYY-MM-DD)
+//   sources   where the numbers were cross-checked (keys of SOURCES, or a URL)
+//   internal  yeast loaves and rolls whose bake step must give an internal temperature (custards always must)
+//   baked     true once Butter Judgment has test-baked it (keep in step with the "test bake pending" label)
+
+export const SOURCES = {
+  ka_pct: "https://www.kingarthurbaking.com/pro/reference/bakers-percentage",
+  ka_weights: "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+  atk_done: "https://www.americastestkitchen.com/articles/99-how-to-know-when-your-pie-is-done",
+  atk_cheesecake: "https://www.americastestkitchen.com/how-tos/5559-knowing-when-pies-pastries-and-cheesecakes-are-done",
+  tw_temps: "https://blog.thermoworks.com/baked-good-doneness-temps/",
+  usda_temps: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  fda_allergens: "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+};
+
+const D = '2026-12-12';
+const base = ['ka_pct', 'ka_weights', 'fda_allergens'];
+const r = (kind, extra = [], more = {}) => ({ kind, reviewed: D, sources: [...base, ...extra], baked: false, ...more });
+
+export const AUDIT = {
+  'chocolate-chip-cookies': r('cookie', ['tw_temps']),
+  brownies: r('bar', ['tw_temps']),
+  muffins: r('quickbread', ['tw_temps']),
+  biscuits: r('quickbread'),
+  pancakes: r('batter'),
+  banana: r('quickbread', ['tw_temps']),
+  scones: r('quickbread'),
+  pie: r('pastry', ['atk_done']),
+  'sugar-cookies': r('cookie'),
+  'oatmeal-cookies': r('cookie'),
+  snickerdoodles: r('cookie'),
+  'peanut-butter-cookies': r('cookie'),
+  blondies: r('bar'),
+  cupcakes: r('cake', ['tw_temps']),
+  cornbread: r('quickbread'),
+  waffles: r('batter'),
+  'cinnamon-rolls': r('yeast', ['tw_temps'], { internal: true }),
+  'pizza-dough': r('yeast'),
+  croissants: r('yeast'),
+  bagels: r('yeast'),
+  focaccia: r('yeast'),
+  'sandwich-bread': r('yeast', ['tw_temps'], { internal: true }),
+  'dinner-rolls': r('yeast', ['tw_temps'], { internal: true }),
+  'chocolate-cake': r('cake', ['tw_temps']),
+  cheesecake: r('custard', ['atk_cheesecake', 'tw_temps']),
+  shortbread: r('cookie'),
+  gingerbread: r('cookie'),
+  'peanut-butter-blossoms': r('cookie'),
+  'pecan-pie': r('custard', ['atk_done', 'tw_temps', 'usda_temps']),
+  'pumpkin-pie': r('custard', ['atk_done', 'tw_temps', 'usda_temps']),
+  'monkey-bread': r('yeast', ['tw_temps'], { styleKind: { quick: 'quickbread' }, internal: true }),
+  'cranberry-orange-bread': r('quickbread'),
+  'yule-log': r('sponge'),
+  'lemon-bars': r('custard', ['usda_temps']),
+  'carrot-cake': r('cake'),
+  'apple-pie': r('fruit', ['atk_done']),
+  'apple-crisp': r('fruit'),
+  'soft-pretzels': r('yeast'),
+  quiche: r('custard', ['usda_temps', 'tw_temps']),
+  'crinkle-cookies': r('cookie'),
+  biscotti: r('cookie'),
+  'vanilla-cake': r('cake', ['tw_temps']),
+  'pound-cake': r('cake', ['tw_temps']),
+  cobbler: r('fruit'),
+  'coffee-cake': r('cake'),
+  'dutch-baby': r('batter'),
+  granola: r('granola'),
+  naan: r('yeast', [], { styleKind: { quick: 'quickbread' } }),
+  'cream-puffs': r('choux'),
+  brioche: r('yeast', ['tw_temps'], { internal: true }),
+};
+
+// Ingredients with none of the tracked allergens (wheat, milk, eggs, peanuts, tree nuts, sesame, soy, fish).
+// A new ingredient must either carry ING[k].al or be listed here, after checking it really is allergen-free.
+export const ALLERGEN_FREE = ['shortening', 'coconut', 'vbutter', 'oil', 'applesauce', 'white', 'brown', 'dbrown', 'white2', 'molasses',
+  'coconutsugar', 'honey', 'flax', 'water', 'aquafaba', 'plantmilk', 'pyogurt', 'lemon', 'vanilla', 'gf', 'corn', 'soda', 'soda2', 'tartar',
+  'powder', 'salt', 'cocoa', 'dutch', 'choc', 'chunks', 'chips', 'espresso', 'berries', 'coarse', 'cinnamon', 'chives', 'pepper', 'hhoney',
+  'flaky', 'banana', 'icewater', 'lemonzest', 'syrup', 'oats', 'raisins', 'sprinkles', 'csugar', 'chai', 'powdered', 'fvan',
+  'cranberries', 'cornmeal', 'jalapeno', 'kernels', 'yeast', 'olive', 'herbs', 'fbrown', 'fcin', 'orangezest', 'batons', 'bmalt',
+  'rosemary', 'tomatoes', 'olives', 'panoil', 'coffee', 'bchoc', 'fcocoa', 'rice', 'icing', 'psugar', 'ginger', 'cloves', 'nutmeg',
+  'rollwhite', 'csyrup', 'maple', 'bourbon', 'pumpkin', 'fcran', 'ojuice', 'gjuice', 'pepext', 'ljuice', 'carrots', 'pineapple',
+  'shcoconut', 'apples', 'sbrown', 'bsoda', 'psalt', 'bacon', 'spinach', 'broccoli', 'onion', 'rollpow', 'anise', 'gljuice', 'mberries',
+  'csugar2', 'pepitas', 'sunseeds', 'ucoconut', 'garlic', 'cilantro', 'nigella', 'cpow', 'cvan', 'ccocoa', 'crbrown', 'berries2',
+  'lemserve', 'mserve'];
