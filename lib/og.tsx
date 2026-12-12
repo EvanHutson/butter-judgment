@@ -86,8 +86,60 @@ export async function siteCard() {
           <div style={{ display: 'flex', position: 'absolute', right: 0, top: 170 }}><Plate id="cinnamon-rolls" d={230} /></div>
           <div style={{ display: 'flex', position: 'absolute', left: 50, top: 272 }}><Plate id="croissants" d={230} /></div>
           <div style={{ display: 'flex', position: 'absolute', right: 6, bottom: -22, fontSize: 24, fontWeight: 700, color: INK }}>{host}</div>
-          <div style={{ display: 'flex', position: 'absolute', right: 20, top: 20, fontSize: 28, fontWeight: 700, background: CREAM, color: INK, padding: '10px 20px', borderRadius: 40, border: `4px solid ${INK}`, transform: 'rotate(8deg)' }}>26 recipes</div>
+          <div style={{ display: 'flex', position: 'absolute', right: 20, top: 20, fontSize: 28, fontWeight: 700, background: CREAM, color: INK, padding: '10px 20px', borderRadius: 40, border: `4px solid ${INK}`, transform: 'rotate(8deg)' }}>Free to bake</div>
         </div>
+      </div>
+    ),
+    { ...OG_SIZE, fonts: await fonts() },
+  );
+}
+
+/** Share card for a collection page (holiday hubs, the shop): a headline, one line and three plates. */
+export async function collectionCard({ kicker, title, sub, ids, cta, bg = INK }: { kicker: string; title: string; sub: string; ids: [string, string, string]; cta: string; bg?: string }) {
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: bg, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -260, top: -140, width: 860, height: 860, borderRadius: 430, background: BUTTER }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '52px 0 52px 64px', width: 640 }}>
+          <Brand size={34} dark />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 700, background: CREAM, color: INK, padding: '6px 18px', borderRadius: 30, border: `3px solid ${INK}`, marginBottom: 18 }}>{kicker}</div>
+            <div style={{ fontSize: title.length > 18 ? 66 : 78, fontWeight: 700, lineHeight: 1.02, color: BUTTER, width: 540 }}>{title}</div>
+            <div style={{ fontSize: 30, fontWeight: 600, marginTop: 20, lineHeight: 1.25, width: 540 }}>{sub}</div>
+          </div>
+          <Cta size={30}>{cta}</Cta>
+        </div>
+        <div style={{ display: 'flex', position: 'absolute', right: 24, top: 40, width: 450, height: 550 }}>
+          <div style={{ display: 'flex', position: 'absolute', left: 10, top: 10 }}><Plate id={ids[0]} d={270} /></div>
+          <div style={{ display: 'flex', position: 'absolute', right: 0, top: 170 }}><Plate id={ids[1]} d={230} /></div>
+          <div style={{ display: 'flex', position: 'absolute', left: 50, top: 272 }}><Plate id={ids[2]} d={230} /></div>
+          <div style={{ display: 'flex', position: 'absolute', right: 6, bottom: -22, fontSize: 24, fontWeight: 700, color: INK }}>{host}</div>
+        </div>
+      </div>
+    ),
+    { ...OG_SIZE, fonts: await fonts() },
+  );
+}
+
+/** Share card for a Bake Fixer page: the problem as the headline, the recipe on the plate. */
+export async function fixCard(id: string, question: string, color: string) {
+  color = readableBg(color);
+  const q = question.replace(/[.?!]$/, '') + '?';
+  return new ImageResponse(
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: color, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -120, top: -60, width: 760, height: 760, borderRadius: 380, background: '#ffffff22' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 0 50px 60px', width: 680 }}>
+          <Brand size={34} dark />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: BUTTER }}>Bake Fixer: {R[id].full}</div>
+            <div style={{ fontSize: q.length > 34 ? 62 : 74, fontWeight: 700, lineHeight: 1.04, marginTop: 14, color: CREAM, width: 640 }}>{q}</div>
+            <div style={{ fontSize: 32, fontWeight: 600, marginTop: 16, color: CREAM }}>Why it happens, and the fix.</div>
+          </div>
+          <Cta size={30}>Fix my bake</Cta>
+        </div>
+        <div style={{ display: 'flex', position: 'absolute', right: 50, top: 90 }}><Plate id={id} d={430} /></div>
+        <div style={{ display: 'flex', position: 'absolute', right: 44, bottom: 30, fontSize: 24, fontWeight: 700, color: CREAM, opacity: .85 }}>{host}</div>
       </div>
     ),
     { ...OG_SIZE, fonts: await fonts() },

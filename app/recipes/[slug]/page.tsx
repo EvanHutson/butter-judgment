@@ -8,7 +8,7 @@ import { H1, buildCtx } from '@/lib/bj';
 import { calc, lines, setUnits, normalize } from '@/lib/bj';
 import { supabasePublic } from '@/lib/supabase/server';
 import { SITE } from '@/lib/site';
-import { fixFor, styleTitle } from '@/lib/seo';
+import { fixFor, styleTitle, SEO_TITLE } from '@/lib/seo';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ export function generateStaticParams() { return SLUGS.map(slug => ({ slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const r = R[slug]; if (!r) return {};
-  const title = (H1 as any)[slug] || r.n;
+  const title = SEO_TITLE[slug] || (H1 as any)[slug] || r.n;
   return { title, description: `${blurb(slug)} Pick your texture, scale the batch, swap ingredients and see the science.`, alternates: { canonical: `/recipes/${slug}` }, openGraph: { title: `${title} · Butter Judgment`, url: `/recipes/${slug}`, siteName: 'Butter Judgment', type: 'article' } };
 }
 
