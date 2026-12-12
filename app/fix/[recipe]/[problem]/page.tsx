@@ -10,7 +10,9 @@ export const dynamicParams = false;
 export function generateStaticParams() { return fixPages().map(p => ({ recipe: p.id, problem: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ recipe: string; problem: string }> }): Promise<Metadata> {
   const { recipe, problem } = await params; const p = findFix(recipe, problem); if (!p) return {};
-  return pageMeta(fixTitle(p), `${p.f.cause} The fix: ${p.f.fix}`.slice(0, 300), `/fix/${recipe}/${problem}`);
+  const m = pageMeta(fixTitle(p), `${p.f.cause} The fix: ${p.f.fix}`.slice(0, 300), `/fix/${recipe}/${problem}`);
+  const img = `/fix/${recipe}/${problem}/opengraph-image`;
+  return { ...m, openGraph: { ...m.openGraph, images: [{ url: img, width: 1200, height: 630, alt: fixTitle(p) }] }, twitter: { ...m.twitter, images: [img] } };
 }
 export default async function FixPageView({ params }: { params: Promise<{ recipe: string; problem: string }> }) {
   const { recipe, problem } = await params; const p = findFix(recipe, problem); if (!p) notFound();
