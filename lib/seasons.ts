@@ -46,6 +46,7 @@ export const SEASONS: Season[] = [
   { k: 'brunch', from: [4, 25], emoji: '🥞', label: "Mother's Day brunch", color: '#b0603a', href: '/seasonal/brunch', cta: 'Plan the brunch',
     title: "Brunch season and Mother's Day", d: 'Pancakes, waffles and muffins worth getting up for, with a make-ahead option for each.',
     picks: [
+      { id: 'coffee-cake', style: 'crumb', name: 'Crumb coffee cake', why: 'Sour cream cake under a thick cinnamon crumb. Bake it the night before.', chips: ['Make a day ahead'], tag: 'New' },
       { id: 'quiche', style: 'classic', mix: 'lorraine', name: 'Quiche Lorraine', why: 'Bacon, Gruyère and a creamy custard in a crisp crust.', chips: ['Make ahead'], tag: 'New' },
       { id: 'pancakes', style: 'fluffy', mix: 'blue', name: 'Fluffy blueberry pancakes', why: 'Thick, tender diner-style stacks. Mix the dry the night before.', chips: ['20 minutes'] },
       { id: 'waffles', style: 'crisp', name: 'Crisp waffles', why: 'Shatter-crisp outside, airy inside, and they freeze beautifully.', chips: ['Freezes well'] },
@@ -57,6 +58,7 @@ export const SEASONS: Season[] = [
   { k: 'summer', from: [6, 1], emoji: '☀️', label: 'Summer baking', color: '#c2601e', href: '/seasonal/summer', cta: 'Bake for summer',
     title: 'Summer: cookouts and pizza night', d: 'Bakes that travel to a cookout, and pizza dough that makes Friday night.',
     picks: [
+      { id: 'cobbler', style: 'biscuit', mix: 'berry', name: 'Berry cobbler', why: 'Jammy summer berries under golden buttermilk biscuits.', chips: ['Beginner friendly'], tag: 'New' },
       { id: 'soft-pretzels', style: 'classic', mix: 'salt', name: 'Soft pretzels', why: 'Shiny, salty and chewy, with a baking-soda bath for the real pretzel crust.', chips: ['Feeds a crowd'], tag: 'New' },
       { id: 'pizza-dough', style: 'ny', name: 'New York pizza dough', why: 'Thin, foldable and great on a grill or in the oven.', chips: ['Make 1 to 3 days ahead'] },
       { id: 'blondies', style: 'chewy', mix: 'choc', name: 'Chocolate chip blondies', why: 'Cut into squares and packed in a tin, they survive any picnic.', chips: ['Travels well'] },
