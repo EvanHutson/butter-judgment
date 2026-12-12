@@ -18,7 +18,7 @@ export default function Library() {
       <div className="tiles catgrid">{Object.keys(CATS).map(k => <CatTile key={k} cat={k} />)}</div>
       <section className="azlist" aria-labelledby="az"><h2 id="az">Every recipe, A to Z</h2>
         <ul>{az.map(id => <li key={id}><a href={`/recipes/${id}`}>{R[id].n}</a><RatingBadge id={id} />{R[id].isNew && <small> new</small>}</li>)}</ul></section>
-      <p className="lede2" style={{ marginTop: 28 }}>Recipes marked new are written from standard baker’s ratios and are still going through test bakes, so your verdicts help. Want something else? <a href="/proof-it#vote">Vote for the next lab</a>.</p>
+      <p className="lede2" style={{ marginTop: 28 }}>Recipes marked new are written from standard baker’s ratios and are still going through test bakes, so your verdicts help. Want something else? <a href="/proof-it#vote">Vote for the next lab</a>. Craving a restaurant favorite? Try our <a href="/copycat">copycat favorites</a>.</p>
     </div></section>
   );
 }

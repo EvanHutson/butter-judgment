@@ -10,7 +10,9 @@ import { dialFor, drawBatch } from '../lib/size.js';
 import { DRAW } from '../lib/draw.js';
 import { AUDIT, SOURCES, ALLERGEN_FREE } from './audit/registry.js';
 import { KINDS } from './audit/kinds.js';
-import { roles, pct, kindOf, GRID, blendIng, setups, run } from './audit/metrics.js';
+import { roles, pct, kindOf, GRID, blendIng, setups, run, variants } from './audit/metrics.js';
+import { CC, ccFor, ccStyle, ccSetup } from '../lib/copycat.js';
+import { CC_AUDIT } from './audit/registry.js';
 
 afterEach(() => setUnits('us'));
 const IDS = Object.keys(R);
@@ -68,12 +70,12 @@ const checkRange = (id, label, o, rules, bad) => {
 describe('proportions stay inside the rules for each kind of bake', () => {
   for (const id of IDS) it(id, () => {
     const bad = [], A = AUDIT[id], multi = Object.keys(R[id].styles).length > 1;
-    for (const style of Object.keys(R[id].styles)) {
-      const rules = KINDS[kindOf(A, style)], all = !!rules.allParts;
-      checkRange(id, style, roles(id, R[id].styles[style].ing, all), rules, bad);
+    for (const { label: style, s0, ing, base } of variants(id)) {
+      const rules = KINDS[kindOf(A, base)], all = !!rules.allParts;
+      checkRange(id, style, roles(id, ing, all), rules, bad);
       // every swap, applied to the preset: the swapped recipe must still be a sane recipe of its kind
-      for (const sw of swapsFor(id, { style })) {
-        const c = run(id, { style, sw }); if (!Object.keys(sw).every(g => swapFor(g, c))) continue;
+      for (const sw of swapsFor(id, s0)) {
+        const c = run(id, { ...s0, sw }); if (!Object.keys(sw).every(g => swapFor(g, c))) continue;
         const o = roles(id, ingOf(c), all), lo = { ...rules };
         for (const m of ['water', 'fat', 'liquid']) if (lo[m]) lo[m] = [sw.butter ? 0 : lo[m][0] * .5, lo[m][1] * 1.25]; // oil for butter, flax egg…; shortening/coconut oil carry no water
         delete lo.saltAll; // salted butter carries its own salt
@@ -116,12 +118,12 @@ const INTERNAL = /\d+°F \(\d+°C\) (?:in the (?:middle|centre)|inside)|(?:about
 describe('temperatures, times and doneness cues', () => {
   for (const id of IDS) it(id, () => {
     const bad = [], A = AUDIT[id];
-    for (const style of Object.keys(R[id].styles)) {
-      const base = run(id, { style });
-      const kind = kindOf(A, style), needInternal = KINDS[kind].internal || (A.internal && kind === 'yeast');
+    for (const { label, s0, base: bst } of variants(id)) {
+      const style = s0.style, base = run(id, s0);
+      const kind = kindOf(A, bst), needInternal = KINDS[kind].internal || (A.internal && kind === 'yeast');
       for (const gear of gearPicks(id, style)) for (const units of ['us', 'metric']) {
         setUnits(units, gear.scale === 'no');
-        const c = run(id, { style }, gear), st = steps(id, c, units), t = text(st), tag = `${id}/${style}/${units}/${JSON.stringify(gear)}`;
+        const c = run(id, s0, gear), st = steps(id, c, units), t = text(st), tag = `${id}/${label}/${units}/${JSON.stringify(gear)}`;
         for (const T of [].concat(c.temp)) if (!(T >= 250 && T <= 550) && !['pancakes', 'waffles'].includes(id)) bad.push(`${tag}: oven ${T}°F`);
         if (!(c.b0 >= 1 && c.b1 >= c.b0)) bad.push(`${tag}: bake ${c.b0}–${c.b1}`);
         if (c.b1 / base.b1 > 1.4 || c.b1 / base.b1 < .75) bad.push(`${tag}: kitchen choice moved the time from ${base.b1} to ${c.b1} min`);
@@ -147,17 +149,18 @@ describe('temperatures, times and doneness cues', () => {
 describe('sizes scale correctly', () => {
   for (const id of IDS) it(id, () => {
     const r = R[id], bad = [];
-    for (const style of Object.keys(r.styles)) {
+    for (const { s0 } of variants(id)) {
+      const style = s0.style;
       if (r.batch === 'count') {
         const counts = [...new Set([r.min, r.def, Math.round((r.min + r.max) / 2), r.max])];
-        const per = counts.map(n => { const c = run(id, { style, count: n }); if (c.pieces !== n) bad.push(`${id}/${style}: asked ${n}, got ${c.pieces}`); if (!(c.per > 0) || c.units !== Math.ceil(n / c.per)) bad.push(`${id}/${style}: ${n} pieces → ${c.units} sheets of ${c.per}`);
+        const per = counts.map(n => { const c = run(id, { ...s0, count: n }); if (c.pieces !== n) bad.push(`${id}/${style}: asked ${n}, got ${c.pieces}`); if (!(c.per > 0) || c.units !== Math.ceil(n / c.per)) bad.push(`${id}/${style}: ${n} pieces → ${c.units} sheets of ${c.per}`);
           let dough = 0; for (const k in c.ing) if (!ING[k].top) dough += grams(k, c.ing[k]) * c.sc; return dough / n; });
         for (const p of per) if (Math.abs(p - per[0]) > per[0] * .001) bad.push(`${id}/${style}: dough per piece changes with the count (${per.map(x => x.toFixed(1))})`);
         const D = dialFor(id, style);
         if (D) {
           let prev = null;
           for (let v = D.lo; v <= D.hi + 1e-9; v += D.step) {
-            const c = run(id, { style, dv: v, count: r.def });
+            const c = run(id, { ...s0, dv: v, count: r.def });
             if (prev && (c.piece < prev.piece - .5 || c.b0 < prev.b0)) bad.push(`${id}/${style}: dial ${v} gives a smaller piece or shorter bake than ${(v - D.step).toFixed(2)}`);
             if (/NaN|undefined/.test(drawBatch(id, c, 'us'))) bad.push(`${id}/${style}: batch picture breaks at dial ${v}`);
             if (c.b0 < 1) bad.push(`${id}/${style}: dial ${v} bake ${c.b0}`);
@@ -165,9 +168,9 @@ describe('sizes scale correctly', () => {
           }
         }
       } else {
-        const b = run(id, { style });
+        const b = run(id, s0);
         for (const pan of Object.keys(r.pans)) for (let n = 1; n <= 4; n++) {
-          const c = run(id, { style, pan, pans: n }), P = r.pans[pan];
+          const c = run(id, { ...s0, pan, pans: n }), P = r.pans[pan];
           if (Math.abs(c.sc - P.a * n / (r.baseA || 64)) > 1e-9) bad.push(`${id}/${style}: ${pan}×${n} scale ${c.sc}`);
           if (c.b0 < b.b0 * .4 || c.b0 > b.b0 * 1.6) bad.push(`${id}/${style}: ${pan} bake ${c.b0}–${c.b1} vs ${b.b0}–${b.b1}`);
           if (c.pieces !== P.sq * n) bad.push(`${id}/${style}: ${pan}×${n} pieces ${c.pieces}`);
@@ -243,5 +246,45 @@ describe('method text has no gaps', () => {
       }
     }
     expect([...bad].slice(0, 5)).toEqual([]);
+  });
+});
+
+/* ---------- 8. Copycat favorites: register, naming and presets ---------- */
+describe('copycat favorites', () => {
+  const keys = Object.keys(CC);
+  it('every copycat is in the register, sits on a real style, and cites at least two recipes it was checked against', () => {
+    expect(keys.filter(k => !CC_AUDIT[k]), 'Add these to CC_AUDIT in tests/audit/registry.js after the manual audit').toEqual([]);
+    expect(Object.keys(CC_AUDIT).filter(k => !CC[k])).toEqual([]);
+    for (const k of keys) {
+      const C = CC[k];
+      expect(R[C.id]?.styles[C.base], `${k}: base style`).toBeTruthy();
+      expect(R[C.id].mix[C.mix], `${k}: mix`).toBeTruthy();
+      for (const e of Object.keys(C.ex || {})) expect(R[C.id].extras?.[e], `${k}: extra ${e}`).toBeTruthy();
+      expect(C.sources.filter(s => /^https:\/\//.test(s)).length, `${k}: sources`).toBeGreaterThan(1);
+      expect(CC_AUDIT[k].reviewed, `${k}: reviewed`).toMatch(/^20\d\d-\d\d-\d\d$/);
+      expect(C.why.length, `${k}: why`).toBeGreaterThan(2);
+    }
+  });
+  it('names are our own: the chain appears only in the "Inspired by" line and the search title, never in the dish name', () => {
+    const slugs = new Set();
+    for (const k of keys) {
+      const C = CC[k], chain = C.by.replace(/^The /, '').replace(/'s$/, '');
+      expect(C.name.toLowerCase().includes(chain.toLowerCase()), `${k}: dish name "${C.name}" uses the brand`).toBe(false);
+      expect(C.slug, `${k}: slug`).toMatch(/^[a-z0-9-]+$/);
+      expect(C.slug.includes(chain.toLowerCase().replace(/'/g, '').replace(/[^a-z]+/g, '-')), `${k}: slug uses the brand`).toBe(false);
+      expect(slugs.has(C.slug), `${k}: duplicate slug`).toBe(false); slugs.add(C.slug);
+      expect(C.seo.startsWith('Copycat ') && C.seo.includes(chain.split(' ')[0]), `${k}: seo title`).toBe(true);
+      expect(/cheddar bay|cinnabon roll|clubhouse/i.test(C.name + ' ' + C.blurb), `${k}: product trademark in copy`).toBe(false);
+    }
+  });
+  it('each copycat opens as itself, uses the whole batch by default, and leaves when the sliders move', () => {
+    for (const k of keys) {
+      const C = CC[k], s = normalize(C.id, ccSetup(k)), c = calc(C.id, s);
+      expect(c.st.cc, `${k}: opens as the copycat`).toBe(k);
+      expect(c.st.t).toBe(C.name);
+      if (R[C.id].batch === 'count' && !C.count) expect(Math.abs(c.sc - 1), `${k}: default count uses about the whole batch (scale ${c.sc.toFixed(2)})`).toBeLessThan(.08);
+      const moved = normalize(C.id, { ...ccSetup(k), pos: [.5, .5] });
+      expect(moved.cc, `${k}: a slider move leaves the copycat`).toBeUndefined();
+    }
   });
 });

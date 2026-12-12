@@ -21,6 +21,7 @@ import Reviews from './Reviews';
 import RatingBadge from './RatingBadge';
 import { useRating } from '@/lib/useRatings';
 import { readableBg } from '@/lib/contrast';
+import { CC, ccSetup } from '@/lib/copycat';
 
 type S = any;
 const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
@@ -60,7 +61,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     const q = new URLSearchParams(window.location.search);
     const saved = q.get('saved');
     if (saved && /^[0-9a-f-]{36}$/.test(saved)) supabaseBrowser().from('saved_recipes').select('name,setup').eq('id', saved).maybeSingle().then(({ data }: any) => { if (data?.setup) { setS(normalize(id, data.setup)); if (data.setup.units) setPrefs({ units: data.setup.units }); setLoaded(data.name); } });
-    if (q.get('style')) st = { ...st, style: q.get('style'), pos: null };
+    if (q.get('style')) st = { ...st, style: q.get('style'), pos: null, cc: undefined };
+    const cq = q.get('cc'); if (cq && (CC as any)[cq]?.id === id) st = { ...st, ...ccSetup(cq), pos: null };
     if (q.get('mix')) st = { ...st, mix: q.get('mix') };
     const v = q.get('v'); if (v) { const d = decodeSetup(v); if (d) st = { ...d }; }
     const sw = q.get('sw'); if (sw && sw.includes(':')) { const [g, v] = sw.split(':'); st = { ...st, sw: { ...(st.sw || {}), [g]: v } }; }
@@ -86,7 +88,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const [tweaks, setTweaks] = useState(0);
   const change = (patch: Partial<S>, anim = false) => {
     setTweaks(n => n + 1);
-    setS((prev: S) => normalize(id, { ...prev, ...patch }));
+    // Picking a style or moving a slider leaves a copycat favorite; size, count and swaps keep it.
+    setS((prev: S) => normalize(id, { ...prev, ...patch, ...('style' in patch || 'pos' in patch ? { cc: undefined } : {}) }));
     if (anim) { setPop(true); setTimeout(() => setPop(false), 160); }
   };  /* Free accounts use one swap at a time; Lab Pro stacks as many as they like. */
   const trySw = (g: string, val: string) => {
@@ -114,7 +117,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   /* ----- Crumb Control ----- */
   const single = Object.keys(r.styles).length === 1;
   const A = AX[id], P: number[] = s.pos || A.pos[c.s.style];
-  const same = (q: number[]) => Math.hypot(q[0] - P[0], q[1] - P[1]) < .03;
+  const same = (q: number[]) => !st.cc && Math.hypot(q[0] - P[0], q[1] - P[1]) < .03;
   let pre = A.presets.map((x: any) => ({ l: x[0], k: x[1], p: x[1] ? A.pos[x[1]] : x[2], d: x[1] ? r.styles[x[1]].d : x[3], easy: x[1] && r.styles[x[1]].easy }));
   if (prefs.level === 'beginner') pre = [...pre].sort((a: any, b: any) => (b.easy ? 1 : 0) - (a.easy ? 1 : 0));
   const hit = pre.find((x: any) => same(x.p));
@@ -177,7 +180,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               <p className="blendnote" aria-live="polite">
                 {hit && <><b>You’re on a preset:</b><span className="hit">{hit.l}</span><br /></>}
                 <b>Your bake:</b> {AXW(A.a, P[0]).toLowerCase()} and {AXW(A.b, P[1]).toLowerCase()}. Dots and labels on the sliders mark the presets.<br />
-                {c.blend ? `Custom blend: amounts, oven and timing are interpolated between our tested styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
+                {st.cc ? <>Copycat favorite: <b>{st.t}</b>, inspired by {st.by}. Drag the sliders to blend your own, or <a href={`/copycat/${(CC as any)[st.cc].slug}`}>read what makes it taste like theirs</a>.</> : c.blend ? `Custom blend: amounts, oven and timing are interpolated between our tested styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
               </p>
             </div>
             )}

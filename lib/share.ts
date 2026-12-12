@@ -1,5 +1,5 @@
 // "Share my version": a recipe setup packed into a short, URL-safe code. No database needed.
-const KEYS = ['style', 'pos', 'size', 'dv', 'count', 'pan', 'pans', 'mix', 'ex', 'sw', 'ls'];
+const KEYS = ['cc', 'style', 'pos', 'size', 'dv', 'count', 'pan', 'pans', 'mix', 'ex', 'sw', 'ls'];
 const b64 = (t: string) => (typeof btoa === 'function' ? btoa(t) : Buffer.from(t, 'binary').toString('base64'));
 const unb64 = (t: string) => (typeof atob === 'function' ? atob(t) : Buffer.from(t, 'base64').toString('binary'));
 export function encodeSetup(s: any): string {

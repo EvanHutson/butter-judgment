@@ -1,6 +1,7 @@
 // Shared helpers for the recipe audit: proportions by job, option sweeps and text checks.
 import { R, ING } from '../../lib/data.js';
 import { calc, normalize, grams, ROLE, eff, partOf } from '../../lib/engine.js';
+import { CC, ccFor, ccStyle } from '../../lib/copycat.js';
 
 // Grain = everything that does flour's job, plus oats, cornmeal and rice flour (oatmeal cookies, cornbread, shortbread).
 const GRAIN = { oats: 1, cornmeal: 1, rice: 1 };
@@ -32,11 +33,17 @@ export const kindOf = (A, style) => A.styleKind?.[style] || A.kind;
 export const GRID = []; for (let a = 0; a <= 10; a++) for (let b = 0; b <= 10; b++) GRID.push([a / 10, b / 10]);
 export const blendIng = (id, pos) => eff(id, { pos, style: Object.keys(R[id].styles)[0] });
 
-/* Every setup a baker can reach: style × mix-in × extras on/off, with optional overrides. */
+/* Every tested style of a recipe, plus every copycat favorite built on it (lib/copycat.js). Each copycat is swept
+   like a style: s0 is the setup that selects it, ing its own amounts, base the style whose rules it follows. */
+export const variants = id => [
+  ...Object.keys(R[id].styles).map(style => ({ label: style, s0: { style }, ing: R[id].styles[style].ing, base: style })),
+  ...ccFor(id).map(k => ({ label: 'copycat ' + k, s0: { style: CC[k].base, cc: k }, ing: ccStyle(k).ing, base: CC[k].base, cc: k })),
+];
+/* Every setup a baker can reach: style (or copycat) × mix-in × extras on/off, with optional overrides. */
 export function setups(id, extra = {}) {
   const r = R[id], out = [], ex = Object.keys(r.extras || {});
-  for (const style of Object.keys(r.styles)) for (const mix of Object.keys(r.mix)) for (const on of ex.length ? [false, true] : [false])
-    out.push({ style, mix, ex: on ? Object.fromEntries(ex.map(k => [k, 1])) : {}, ...extra });
+  for (const v of variants(id)) for (const mix of Object.keys(r.mix)) for (const on of ex.length ? [false, true] : [false])
+    out.push({ ...v.s0, mix, ex: on ? Object.fromEntries(ex.map(k => [k, 1])) : {}, ...extra });
   return out;
 }
 export const run = (id, s, gear = {}) => calc(id, normalize(id, s), gear);

@@ -51,6 +51,12 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
   equals the tags of the final ingredients for every setup, swap and diet.
 - **Method text**: no blanks, double spaces, `undefined` or `NaN` in any setup, kitchen
   choice or unit mode.
+- **Copycat favorites** (`lib/copycat.js`): each copycat is a preset on a recipe lab, with
+  its own amounts, temps and steps. It must be in `CC_AUDIT` in the registry with two
+  sources, and it runs through every check above (proportions, temps, sizes, units,
+  allergens, method text, every kitchen choice). Naming: the chain's name never goes in
+  the dish name or slug (only in the "Inspired by" line and the SEO title), and product
+  trademarks (e.g. "Cheddar Bay", "Cinnabon roll") are not used at all.
 
 ## 3. Changing a range
 

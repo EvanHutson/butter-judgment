@@ -740,3 +740,7 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 @media(max-width:360px){.navacct{display:none}.nav nav.open .acctin{display:block}}
 .hhero .hgrid h1{text-wrap:balance}
 .howband .how div{border-top-color:var(--line2)}.howband .how b{color:var(--ink)}.howband .how span{color:var(--soft)}
+/* Copycat favorites */
+.cckick{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;opacity:.8}
+.seometa span.ccnew{background:#FFD23F;color:#2a1a10}
+.ccnote{margin-top:22px;opacity:.85}

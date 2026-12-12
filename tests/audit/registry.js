@@ -55,6 +55,7 @@ export const AUDIT = {
   'pumpkin-pie': r('custard', ['atk_done', 'tw_temps', 'usda_temps']),
   'monkey-bread': r('yeast', ['tw_temps'], { styleKind: { quick: 'quickbread' }, internal: true }),
   'cranberry-orange-bread': r('quickbread'),
+  'pumpkin-bread': r('quickbread', ['tw_temps', 'https://www.kingarthurbaking.com/recipes/easy-pumpkin-bread-recipe']),
   'yule-log': r('sponge'),
   'lemon-bars': r('custard', ['usda_temps']),
   'carrot-cake': r('cake'),
@@ -77,7 +78,7 @@ export const AUDIT = {
 
 // Ingredients with none of the tracked allergens (wheat, milk, eggs, peanuts, tree nuts, sesame, soy, fish).
 // A new ingredient must either carry ING[k].al or be listed here, after checking it really is allergen-free.
-export const ALLERGEN_FREE = ['shortening', 'coconut', 'vbutter', 'oil', 'applesauce', 'white', 'brown', 'dbrown', 'white2', 'molasses',
+export const ALLERGEN_FREE = ['tpep', 'garlicp', 'tgarlic', 'parsley', 'gsalt', 'hbpsugar', 'hbhoney', 'hbcin', 'pjuice', 'wsoda', 'panoil', 'stsugar', 'tsprink', 'vpaste', 'vgsugar', 'vgpaste', 'ccwhite', 'ccstarch', 'tberries', 'cupsugar', 'shortening', 'coconut', 'vbutter', 'oil', 'applesauce', 'white', 'brown', 'dbrown', 'white2', 'molasses',
   'coconutsugar', 'honey', 'flax', 'water', 'aquafaba', 'plantmilk', 'pyogurt', 'lemon', 'vanilla', 'gf', 'corn', 'soda', 'soda2', 'tartar',
   'powder', 'salt', 'cocoa', 'dutch', 'choc', 'chunks', 'chips', 'espresso', 'berries', 'coarse', 'cinnamon', 'chives', 'pepper', 'hhoney',
   'flaky', 'banana', 'icewater', 'lemonzest', 'syrup', 'oats', 'raisins', 'sprinkles', 'csugar', 'chai', 'powdered', 'fvan',
@@ -87,3 +88,11 @@ export const ALLERGEN_FREE = ['shortening', 'coconut', 'vbutter', 'oil', 'apples
   'shcoconut', 'apples', 'sbrown', 'bsoda', 'psalt', 'bacon', 'spinach', 'broccoli', 'onion', 'rollpow', 'anise', 'gljuice', 'mberries',
   'csugar2', 'pepitas', 'sunseeds', 'ucoconut', 'garlic', 'cilantro', 'nigella', 'cpow', 'cvan', 'ccocoa', 'crbrown', 'berries2',
   'lemserve', 'mserve'];
+
+/* Copycat favorites (lib/copycat.js). Each copycat cites its own sources in lib/copycat.js; an entry here is the
+   sign-off that its numbers, method, temperatures and allergens were cross-checked like a new recipe. */
+export const CC_AUDIT = Object.fromEntries(['levain-walnut', 'crumbl-chocolate-chip', 'tates-thin-crispy', 'subway-white-macadamia', 'crumbl-pink-sugar',
+  'lofthouse-frosted', 'red-lobster-biscuits', 'popeyes-biscuits', 'texas-roadhouse-rolls', 'olive-garden-breadsticks', 'kings-hawaiian-rolls',
+  'auntie-annes-pretzels', 'cinnabon-rolls', 'pizza-hut-pan', 'starbucks-lemon-loaf', 'starbucks-banana-nut', 'starbucks-pumpkin-bread',
+  'starbucks-pumpkin-muffins', 'costco-blueberry-muffins', 'magnolia-cupcakes', 'starbucks-coffee-cake', 'starbucks-vanilla-scones',
+  'cheesecake-factory-original', 'costco-pumpkin-pie', 'costco-blueberry-cheesecake-croissants'].map(k => [k, { reviewed: D, baked: false }]));

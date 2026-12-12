@@ -9,6 +9,7 @@ import { calc, lines, setUnits, normalize } from '@/lib/bj';
 import { supabasePublic } from '@/lib/supabase/server';
 import { SITE } from '@/lib/site';
 import { fixFor, styleTitle, SEO_TITLE } from '@/lib/seo';
+import { CC, ccFor } from '@/lib/copycat';
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -53,6 +54,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
       <RecipeLab id={slug} initialRating={rt} />
       <section className="band"><div className="wrap seo">
         {Object.keys(r.styles).length > 1 && <><h2>Every style of {r.full}</h2><div className="seochips">{Object.keys(r.styles).map(k => <a key={k} href={`/recipes/${slug}/style/${k}`}>{styleTitle(slug, k)}</a>)}</div></>}
+        {ccFor(slug).length > 0 && <><h2 style={{ marginTop: 24 }}>Copycat favorites</h2><div className="seochips">{ccFor(slug).map((k: string) => <a key={k} href={`/copycat/${(CC as any)[k].slug}`}>{(CC as any)[k].name} <small>(inspired by {(CC as any)[k].by})</small></a>)}<a href="/copycat">All copycat favorites</a></div></>}
         {fixFor(slug).length > 0 && <><h2 style={{ marginTop: 24 }}>{r.n} problems, solved</h2><div className="seochips">{fixFor(slug).map(p => <a key={p.slug} href={`/fix/${slug}/${p.slug}`}>{p.f.q}</a>)}</div></>}
       </div></section>
       <AdSlot name={`recipe-${slug}`} />
