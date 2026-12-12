@@ -1,7 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
-import { removeMedia } from '@/lib/upload';
+import { removeMedia, signUrls } from '@/lib/upload';
+import ReviewMedia, { type Media } from './ReviewMedia';
 import { JudgeCard, starStr } from './Reviews';
 import { R } from '@/lib/bj';
 import RecipeBox from './RecipeBox';
@@ -9,6 +10,13 @@ import RecipeBox from './RecipeBox';
 export default function AccountPanel({ email, profile, sub, score, revs, box, logs, stripe, justPaid, syncNote }: any) {
   const [name, setName] = useState(profile?.first_name || ''), [level, setLevel] = useState(profile?.level || 'comfortable'), [msg, setMsg] = useState(''), [bmsg, setBmsg] = useState('');
   const pro = sub && ['active', 'trialing'].includes(sub.status);
+  const [uid, setUid] = useState<string | null>(null), [media, setMedia] = useState<Media[]>([]), [urls, setUrls] = useState<Record<string, string>>({});
+  const loadMedia = useCallback(async () => {
+    const sb = supabaseBrowser(); const { data: u } = await sb.auth.getUser(); if (!u.user) return; setUid(u.user.id);
+    const { data } = await sb.from('review_media').select('id,review_id,kind,path,status,created_at').eq('user_id', u.user.id).order('created_at');
+    const list = (data || []) as Media[]; setMedia(list); setUrls(await signUrls(list.map(m => m.path)));
+  }, []);
+  useEffect(() => { loadMedia(); }, [loadMedia]);
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     const sb = supabaseBrowser(); const { data } = await sb.auth.getUser(); if (!data.user) return;
@@ -20,8 +28,7 @@ export default function AccountPanel({ email, profile, sub, score, revs, box, lo
   const out = async () => { await supabaseBrowser().auth.signOut(); window.location.href = '/'; };
   const del = async (id: string) => {
     // Remove any photo or video first so its file is deleted from storage, not just orphaned.
-    const { data: m } = await supabaseBrowser().from('review_media').select('id').eq('review_id', id).maybeSingle();
-    if (m) await removeMedia(m.id).catch(() => {});
+    for (const m of media.filter(x => x.review_id === id)) await removeMedia(m.id).catch(() => {});
     await supabaseBrowser().from('reviews').delete().eq('id', id); window.location.reload();
   };
   return (
@@ -53,7 +60,8 @@ export default function AccountPanel({ email, profile, sub, score, revs, box, lo
         <div style={{ display: 'grid', gap: 24, minWidth: 0 }}>
         <RecipeBox box={box} logs={logs} pro={!!pro} />
         <div className="card"><h3 style={{ fontSize: 22, marginBottom: 14 }}>My verdicts ({revs.length})</h3>
-          {revs.length ? <div className="rlist">{revs.map((x: any) => <div className="ritem" key={x.id}><div className="top"><span className="st">{starStr(x.stars)}</span><a className="who" href={`/recipes/${x.recipe}`}>{R[x.recipe]?.n || x.recipe}</a><span className="when">{new Date(x.updated_at).toLocaleDateString()}</span><button className="btn" style={{ marginLeft: 'auto', padding: '2px 12px', minHeight: 34 }} onClick={() => del(x.id)}>Delete</button></div><div className="cfg">{(x.tags || []).map((t: string) => <span key={t}>{t}</span>)}</div>{x.body && <p>{x.body}</p>}</div>)}</div>
+          {revs.length ? <div className="rlist">{revs.map((x: any) => <div className="ritem" key={x.id}><div className="top"><span className="st">{starStr(x.stars)}</span><a className="who" href={`/recipes/${x.recipe}`}>{R[x.recipe]?.n || x.recipe}</a><span className="when">{new Date(x.updated_at).toLocaleDateString()}</span><button className="btn" style={{ marginLeft: 'auto', padding: '2px 12px', minHeight: 34 }} onClick={() => del(x.id)}>Delete</button></div><div className="cfg">{(x.tags || []).map((t: string) => <span key={t}>{t}</span>)}</div>{x.body && <p>{x.body}</p>}
+            {uid && <ReviewMedia reviewId={x.id} mine userId={uid} items={media.filter(m => m.review_id === x.id)} urls={urls} onChange={loadMedia} />}</div>)}</div>
             : <p className="empty">No verdicts yet. Bake something and tell us how it went. <a href="/recipes">Pick a recipe</a>.</p>}
           <p className="fine" style={{ marginTop: 16 }}>Log a bake, try a new style or use a swap to earn more crumbs. <a href="/proof-it">How ranks work</a>.</p>
         </div>

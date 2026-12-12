@@ -29,6 +29,8 @@ export async function POST(req: Request) {
     const { data: rev } = await admin.from('reviews').select('id,user_id,recipe').eq('id', reviewId).maybeSingle();
     if (!rev || rev.user_id !== user.id) return bad('You can only add a photo or video to your own verdict.', 403);
 
+    const { count: have } = await admin.from('review_media').select('id', { count: 'exact', head: true }).eq('review_id', rev.id);
+    if ((have || 0) >= MEDIA.perReview) return bad(`A verdict can have up to ${MEDIA.perReview} photos or videos. Remove one to add another.`);
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count } = await admin.from('review_media').select('id', { count: 'exact', head: true }).eq('user_id', user.id).gte('created_at', since);
     if ((count || 0) >= MEDIA.dailyUploads) return bad(`That’s ${MEDIA.dailyUploads} uploads today. Try again tomorrow.`, 429);
@@ -56,13 +58,10 @@ export async function POST(req: Request) {
     const { error: upErr } = await store.upload(dest, out, { contentType: type, upsert: false, cacheControl: '31536000' });
     if (upErr) return bad('Couldn’t save it just now. Try again.', 500);
 
-    // One item per verdict: a new upload replaces the old one.
-    const { data: old } = await admin.from('review_media').select('id,path').eq('review_id', rev.id).maybeSingle();
-    if (old) { await admin.from('review_media').delete().eq('id', old.id); await store.remove([old.path]); }
     const { data: row, error: insErr } = await admin.from('review_media').insert({
       review_id: rev.id, user_id: user.id, recipe: rev.recipe, kind: ext === 'mp4' ? 'video' : 'photo', path: dest, width, height, seconds,
     }).select('id,kind,path,status').single();
-    if (insErr) { await store.remove([dest]); return bad('Couldn’t save it just now. Try again.', 500); }
+    if (insErr) { await store.remove([dest]); return bad(/at most/.test(insErr.message) ? `A verdict can have up to ${MEDIA.perReview} photos or videos.` : 'Couldn’t save it just now. Try again.', 500); }
     return Response.json({ ok: true, media: row });
   } finally { await drop(); }
 }

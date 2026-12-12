@@ -115,3 +115,18 @@ create policy "review-media: read approved, own or admin" on storage.objects for
 -- 5. Evan's account was added to site_admins separately (by user id). Add more moderators the same way.
 
 revoke all on function public.media_report_bump() from public, anon, authenticated; -- trigger only
+
+-- 6. Same day, later: up to 4 photos or videos per verdict (Evan asked for more than one).
+alter table public.review_media drop constraint if exists review_media_review_id_key;
+create index if not exists review_media_review_idx on public.review_media (review_id, created_at);
+create or replace function public.review_media_cap()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(hashtext(new.review_id::text));
+  if (select count(*) from public.review_media where review_id = new.review_id) >= 4 then
+    raise exception 'a verdict can have at most 4 photos or videos';
+  end if;
+  return new;
+end $$;
+create trigger review_media_cap before insert on public.review_media for each row execute function public.review_media_cap();
+revoke all on function public.review_media_cap() from public, anon, authenticated;

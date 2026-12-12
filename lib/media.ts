@@ -7,7 +7,8 @@ export const MEDIA = {
   maxVideoBytes: 25 * 1024 * 1024,
   maxVideoSeconds: 30,
   photoEdge: 1600, // longest side after re-encoding
-  dailyUploads: 10, // per account
+  perReview: 4,
+  dailyUploads: 20, // per account
   acceptPhoto: 'image/jpeg,image/png,image/webp,image/heic,image/heif',
   acceptVideo: 'video/mp4,video/quicktime',
 };
