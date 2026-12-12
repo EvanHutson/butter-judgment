@@ -14,6 +14,8 @@ export const SEASONS: Season[] = [
   { k: 'fresh-start', from: [1, 2], emoji: '🍞', label: 'New year bread projects', color: '#5b4a2e', href: '/seasonal/fresh-start', cta: 'Pick a project',
     title: 'New year, new bread projects', d: 'Slow weekends are made for dough. Pick one project a week and get better every bake.',
     picks: [
+      { id: 'brioche', style: 'classic', name: 'Classic brioche', why: 'Rich, golden and feathery. Knead in the butter, chill overnight, bake.', chips: ['Weekend project'], tag: 'New' },
+      { id: 'naan', style: 'classic', mix: 'garlic', name: 'Garlic naan', why: 'Puffed and blistered on a hot steel in 4 minutes.', chips: ['Weeknight'], tag: 'New' },
       { id: 'bagels', style: 'classic', mix: 'everything', name: 'Everything bagels', why: 'Boiled, then baked: chewy, shiny and better than the shop.', chips: ['Weekend project'] },
       { id: 'sandwich-bread', style: 'wheat', name: 'Honey wheat sandwich loaf', why: 'Soft enough for the kids, wholesome enough for you.', chips: ['Freezes well'] },
       { id: 'focaccia', style: 'airy', mix: 'rosemary', name: 'Airy rosemary focaccia', why: 'Barely any kneading, huge bubbles, crisp olive-oil bottom.', chips: ['Beginner friendly'] },
@@ -46,6 +48,7 @@ export const SEASONS: Season[] = [
   { k: 'brunch', from: [4, 25], emoji: '🥞', label: "Mother's Day brunch", color: '#b0603a', href: '/seasonal/brunch', cta: 'Plan the brunch',
     title: "Brunch season and Mother's Day", d: 'Pancakes, waffles and muffins worth getting up for, with a make-ahead option for each.',
     picks: [
+      { id: 'dutch-baby', style: 'classic', mix: 'lemon', name: 'Dutch baby', why: 'One big puffy oven pancake with crisp, golden sides. Ten minutes of mixing.', chips: ['Beginner friendly'], tag: 'New' },
       { id: 'coffee-cake', style: 'crumb', name: 'Crumb coffee cake', why: 'Sour cream cake under a thick cinnamon crumb. Bake it the night before.', chips: ['Make a day ahead'], tag: 'New' },
       { id: 'quiche', style: 'classic', mix: 'lorraine', name: 'Quiche Lorraine', why: 'Bacon, Gruyère and a creamy custard in a crisp crust.', chips: ['Make ahead'], tag: 'New' },
       { id: 'pancakes', style: 'fluffy', mix: 'blue', name: 'Fluffy blueberry pancakes', why: 'Thick, tender diner-style stacks. Mix the dry the night before.', chips: ['20 minutes'] },
