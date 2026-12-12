@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1>Overruled: page not found.</h1>
         <p>That page doesn’t exist, or it moved. Pick a kitchen below, try <a href="/recipes">the recipe library</a>, or head back to <a href="/">the homepage</a>. Something went wrong with a bake instead? <a href="/fix">The Bake Fixer</a> can help.</p>
       </div>
-      <div className="tiles">{Object.keys(CATS).map(k => <CatTile key={k} cat={k} />)}</div>
+      <div className="tiles catgrid">{Object.keys(CATS).map(k => <CatTile key={k} cat={k} />)}</div>
     </div></section>
   );
 }

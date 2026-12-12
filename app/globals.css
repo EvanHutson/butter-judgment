@@ -414,7 +414,7 @@ a{color:inherit}
 .bakepick select{min-height:46px;font:inherit;font-weight:700;padding:0 14px;border:2.5px solid #2a1a10;border-radius:12px;background:#fff;color:#2a1a10;margin:0 0 14px 8px}
 
 .q.onestyle .onenote{margin:0;line-height:1.55}
-.catgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:980px){.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.catgrid{grid-template-columns:minmax(0,1fr)}}
 .azlist{margin-top:44px}.azlist h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .azlist ul{list-style:none;padding:0;margin:0;columns:4 200px;column-gap:24px}.azlist li{break-inside:avoid;padding:4px 0}.azlist a{font-weight:700}.azlist small{font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 .cathero{background:var(--c);color:#fff}.cathero .crumbs a,.cathero .crumbs{color:#fff}.cathero .lede{color:#fff;opacity:.92}
