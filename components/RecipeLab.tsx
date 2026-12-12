@@ -217,7 +217,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             <details className="fold" open={act.length > 0 || !!s.ls || !!gate || undefined}><summary><span>Swaps and diet versions<span className="fsum">{act.length ? act.map(([gk, o]: any) => `${GLABEL[gk]} → ${o.l}`).join(' · ') : 'Out of something? Swap it here.'}{s.ls ? ' · 25% less sugar' : ''}</span></span><span className="fchg">{act.length ? 'Edit' : 'Open'}</span></summary>
               {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => trySw(gk, swapFor(gk, c) ? '' : PANTRY[gk][1](st))}>{PANTRY[gk][0]}</button>)}</div>}
               <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
-                const opts = SW[gk].filter((o: any) => !o.ok || o.ok(st)), so = swapFor(gk, c);
+                const opts = SW[gk].filter((o: any) => (!o.ok || o.ok(st)) && !(r.nosw || []).includes(o.id)), so = swapFor(gk, c);
                 return <div key={gk} className={so ? 'on' : ''}><label htmlFor={'sw-' + gk}>{GLABEL[gk]}</label>
                   <select id={'sw-' + gk} value={so?.id || ''} onChange={e => trySw(gk, e.target.value)}><option value="">As written</option>{opts.map((o: any) => <option key={o.id} value={o.id}>{o.l}</option>)}</select>
                   {so && <div className="effs">{so.eff.map((e: string) => <span key={e}>{e}</span>)}</div>}</div>;

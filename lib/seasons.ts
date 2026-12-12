@@ -34,6 +34,8 @@ export const SEASONS: Season[] = [
   { k: 'spring', from: [2, 22], emoji: '🌷', label: 'Spring & Easter baking', color: '#3f7a4a', href: '/seasonal/spring', cta: 'Bake for spring',
     title: 'Spring and Easter baking', d: 'Bright lemon bakes, soft rolls and a brunch spread for the long weekend.',
     picks: [
+      { id: 'lemon-bars', style: 'classic', name: 'Lemon bars', why: 'Bright, sweet-tart curd on a crisp shortbread base.', chips: ['Make a day ahead'], tag: 'New' },
+      { id: 'carrot-cake', style: 'classic', mix: 'nuts', name: 'Carrot cake', why: 'Moist, spiced and topped with cream cheese frosting. The Easter classic.', chips: ['Make a day ahead'], tag: 'New' },
       { id: 'scones', style: 'british', mix: 'lemon', name: 'Lemon scones', why: 'Tall, tender and bright with zest. Ready in 30 minutes.', chips: ['30 minutes'] },
       { id: 'cupcakes', style: 'fluffy', mix: 'lemon', name: 'Lemon cupcakes', why: 'Light and fluffy, with a pastel frosting for Easter.', chips: ['Kid friendly'] },
       { id: 'cinnamon-rolls', style: 'gooey', mix: 'orange', name: 'Orange cinnamon rolls', why: 'Shape them Saturday night, bake them Easter morning.', chips: ['Overnight rise'] },
@@ -44,6 +46,7 @@ export const SEASONS: Season[] = [
   { k: 'brunch', from: [4, 25], emoji: '🥞', label: "Mother's Day brunch", color: '#b0603a', href: '/seasonal/brunch', cta: 'Plan the brunch',
     title: "Brunch season and Mother's Day", d: 'Pancakes, waffles and muffins worth getting up for, with a make-ahead option for each.',
     picks: [
+      { id: 'quiche', style: 'classic', mix: 'lorraine', name: 'Quiche Lorraine', why: 'Bacon, Gruyère and a creamy custard in a crisp crust.', chips: ['Make ahead'], tag: 'New' },
       { id: 'pancakes', style: 'fluffy', mix: 'blue', name: 'Fluffy blueberry pancakes', why: 'Thick, tender diner-style stacks. Mix the dry the night before.', chips: ['20 minutes'] },
       { id: 'waffles', style: 'crisp', name: 'Crisp waffles', why: 'Shatter-crisp outside, airy inside, and they freeze beautifully.', chips: ['Freezes well'] },
       { id: 'muffins', style: 'bakery', mix: 'blue', name: 'Bakery blueberry muffins', why: 'Tall, domed tops with a sugary crunch.', chips: ['Bakery tops'] },
@@ -54,6 +57,7 @@ export const SEASONS: Season[] = [
   { k: 'summer', from: [6, 1], emoji: '☀️', label: 'Summer baking', color: '#c2601e', href: '/seasonal/summer', cta: 'Bake for summer',
     title: 'Summer: cookouts and pizza night', d: 'Bakes that travel to a cookout, and pizza dough that makes Friday night.',
     picks: [
+      { id: 'soft-pretzels', style: 'classic', mix: 'salt', name: 'Soft pretzels', why: 'Shiny, salty and chewy, with a baking-soda bath for the real pretzel crust.', chips: ['Feeds a crowd'], tag: 'New' },
       { id: 'pizza-dough', style: 'ny', name: 'New York pizza dough', why: 'Thin, foldable and great on a grill or in the oven.', chips: ['Make 1 to 3 days ahead'] },
       { id: 'blondies', style: 'chewy', mix: 'choc', name: 'Chocolate chip blondies', why: 'Cut into squares and packed in a tin, they survive any picnic.', chips: ['Travels well'] },
       { id: 'cornbread', style: 'sweet', name: 'Sweet cornbread', why: 'Tender and cakey, the perfect side for barbecue.', chips: ['30 minutes'] },
@@ -74,6 +78,8 @@ export const SEASONS: Season[] = [
   { k: 'fall', from: [9, 15], emoji: '🍂', label: 'Fall baking', color: '#9a4a1c', href: '/seasonal/fall', cta: 'Bake for fall',
     title: 'Fall baking', d: 'Pumpkin, spice and warm kitchens. The cosy season starts here.',
     picks: [
+      { id: 'apple-crisp', style: 'classic', name: 'Apple crisp', why: 'Spiced apples under a crunchy oat topping. Pie without the stress.', chips: ['Beginner friendly'], tag: 'New' },
+      { id: 'apple-pie', style: 'classic', name: 'Apple pie', why: 'Flaky double crust and juicy apples. Bake until it bubbles.', chips: ['Make a day ahead'], tag: 'New' },
       { id: 'pumpkin-pie', style: 'classic', mix: 'chai', name: 'Chai pumpkin pie', why: 'The classic, with a little extra warmth from chai spice.', chips: ['Make a day ahead'], tag: 'New' },
       { id: 'snickerdoodles', style: 'soft', mix: 'chai', name: 'Chai snickerdoodles', why: 'Puffy, tangy and rolled in chai-spiced sugar.', chips: ['Keeps 1 week'] },
       { id: 'cinnamon-rolls', style: 'gooey', mix: 'pecan', name: 'Pecan cinnamon rolls', why: 'Gooey, nutty and perfect for a chilly Saturday.', chips: ['Overnight rise'] },
