@@ -1,5 +1,6 @@
 import { R, DRAW } from './bj';
 import { CC, ccStyle } from './copycat';
+import { drawAny } from './ccdraw';
 /** The default drawing for a recipe, as inner SVG markup for a 400×400 viewBox. */
 export function recipeArt(id: string) {
   const r = R[id], k0 = Object.keys(r.styles)[0], st = r.styles[k0];
@@ -22,5 +23,5 @@ export function styleArt(id: string, style: string, mix?: string) {
 export function ccArt(key: string) {
   const C = (CC as any)[key], r = R[C.id];
   const s0 = { style: C.base, cc: key, size: C.size || 'regular', mix: C.mix, ex: { ...(C.ex || {}) }, sw: {}, count: r.def || 12, pan: r.pans ? (C.pan || r.panDef || Object.keys(r.pans)[0]) : undefined, pans: 1 };
-  return DRAW[C.id](ccStyle(key), s0, r);
+  return drawAny(C.id, ccStyle(key), s0, r);
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
 import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
-import { DRAW, gearGroups, gearSteps, dialFor, sizeSet, nearestKey, drawBatch } from '@/lib/bj';
+import { gearGroups, gearSteps, dialFor, sizeSet, nearestKey, drawBatch } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
 import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -22,6 +22,7 @@ import RatingBadge from './RatingBadge';
 import { useRating } from '@/lib/useRatings';
 import { readableBg } from '@/lib/contrast';
 import { CC, ccSetup } from '@/lib/copycat';
+import { drawAny, CCCAP } from '@/lib/ccdraw';
 
 type S = any;
 const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
@@ -143,7 +144,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const bake = c.b0 + '–' + c.b1 + ' min', unitWord = r.batch === 'pan' ? 'pan' : r.perBase;
   const heatL = r.heat || (r.perBase === 'griddle batch' ? 'griddle' : 'oven'), chillL = r.chillL || (id === 'pancakes' || id === 'muffins' || id === 'waffles' ? 'rest' : 'chill');
   const stats: [string, string][] = [[tempShort(c.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
-  const svg = DRAW[id](st, c.s, r);
+  const svg = drawAny(id, st, c.s, r);
   const dial: any = r.sizes ? dialFor(id, c.s.style) : null;
   const dialPct = (v: number) => dial ? Math.round((v - dial.lo) / (dial.hi - dial.lo) * 1000) / 10 : 0;
   const dialEnd = (v: number) => dial.u === 'in' ? (prefs.units === 'metric' ? Math.round(v * 2.54) + ' cm' : v + ' in') : dial.u === 'tbsp' ? v + ' tbsp' : v === dial.lo ? 'Smaller' : 'Bigger';
@@ -241,7 +242,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <div className="stage">
             <div className="vt"><h2>{st.t}</h2><p>{st.sub}</p></div>
             <div className="fig"><svg id="art" className={pop ? 'pop' : ''} viewBox="0 0 400 400" role="img" aria-label={`Illustration of ${st.t.toLowerCase()} ${r.full}`} dangerouslySetInnerHTML={{ __html: svg }} /></div>
-            <p className="cap">{r.cap}</p>
+            <p className="cap">{(st.cc && (CCCAP as any)[st.cc]) || r.cap}</p>
             <div className="stats">{stats.map(([b, t]) => <div key={t}><b>{b}</b><span>{t}</span></div>)}</div>
             {prefs.sciHidden ? <button className="sciopen" onClick={() => setPrefs({ sciHidden: false })}>Show the science here</button> : (
               <div className="verdict"><h3>The science, in brief<button onClick={() => setPrefs({ sciHidden: true })}>Hide</button></h3>

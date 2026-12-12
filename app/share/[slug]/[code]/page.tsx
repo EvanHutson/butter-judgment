@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DRAW } from '@/lib/bj';
+import { drawAny } from '@/lib/ccdraw';
 import { describeVersion } from './describe';
 import Go from './go';
 
@@ -18,7 +18,7 @@ export default async function Shared({ params }: { params: Promise<{ slug: strin
   const href = `/recipes/${slug}?v=${code}`;
   return (
     <section className="band"><div className="wrap seo" style={{ maxWidth: 640, textAlign: 'center' }}>
-      <svg viewBox="0 0 400 400" width="260" height="260" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DRAW[slug](v.c.st, v.s, v.r) }} />
+      <svg viewBox="0 0 400 400" width="260" height="260" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawAny(slug, v.c.st, v.s, v.r) }} />
       <h1 style={{ fontSize: 'clamp(30px,5vw,44px)' }}>{v.title}</h1>
       <p className="lede2">{v.amount}{v.amount && v.tags.length ? ' · ' : ''}{v.tags.join(' · ')}</p>
       <p><a className="cta1" href={href}>Open this version →</a></p>

@@ -3,7 +3,8 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { recipeArt } from './art';
-import { AX, R, DRAW } from './bj';
+import { AX, R } from './bj';
+import { drawAny } from './ccdraw';
 import { SITE } from './site';
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -199,7 +200,7 @@ export async function pinCard(id: string, title: string, color: string) {
 export async function versionCard(id: string, v: { title: string; amount: string; tags: string[]; c: any; s: any; r: any }) {
   const color = readableBg(R[id].hero), d = dial(id);
   const ax = AX[id], at = v.s.pos ? v.s.pos[0] : (ax?.pos?.[v.s.style]?.[0] ?? .5);
-  const pic = uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${DRAW[id](v.c.st, v.s, v.r)}</svg>`);
+  const pic = uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${drawAny(id, v.c.st, v.s, v.r)}</svg>`);
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: color, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
