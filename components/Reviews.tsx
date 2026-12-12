@@ -109,7 +109,7 @@ export default function Reviews({ id, c }: { id: string; c: any }) {
           <div className="rlist" style={{ marginTop: 14 }}>{(revs || []).slice(0, 10).map(x => (
             <div className="ritem" key={x.id}><div className="top"><span className="st">{starStr(x.stars)}</span><span className="who">{x.display_name || 'A baker'}</span>{x.user_id in ranks && <span className="rank">{RANKS[rankOf(ranks[x.user_id])][1]}</span>}<span className="when">{new Date(x.created_at).toLocaleDateString()}</span></div>
               <div className="cfg">{(x.tags || []).map(t => <span key={t}>{t}</span>)}</div>{x.body && <p>{x.body}</p>}
-              <ReviewMedia reviewId={x.id} mine={!!user && user.id === x.user_id} userId={user?.id} items={mediaList(x.review_media)} urls={urls} onChange={load} />
+              <ReviewMedia caption={`${x.display_name || 'A baker'} · ${starStr(x.stars)}`} reviewId={x.id} mine={!!user && user.id === x.user_id} userId={user?.id} items={mediaList(x.review_media)} urls={urls} onChange={load} />
             </div>))}</div>
         </div>
       </div>

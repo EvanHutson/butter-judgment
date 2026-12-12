@@ -655,3 +655,21 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .rbadge b{color:#2a1a10}
 .rbadge small{font-weight:600;font-size:12px}
 li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
+/* Review photo thumbnails and lightbox */
+.mthumb{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
+.mthumb img,.mthumb video{pointer-events:none}
+.mthumb .play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:#2a1a10cc;color:#FFD23F;display:grid;place-items:center;font-style:normal;font-size:18px;padding-left:3px}
+.lbox{position:fixed;inset:0;z-index:1000;background:#140c08fa;display:grid;grid-template-rows:1fr auto;color:#FFF6DF;touch-action:pan-y}
+.lstage{display:grid;place-items:center;padding:56px 56px 8px;min-height:0}
+.lstage img,.lstage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#000}
+.lbx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid #FFF6DF;background:#2a1a10;color:#FFF6DF;font-size:18px;cursor:pointer;z-index:2}
+.lnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:2px solid #2a1a10;background:#FFD23F;color:#2a1a10;font-size:28px;line-height:1;cursor:pointer;z-index:2}
+.lnav.prev{left:10px}.lnav.next{right:10px}
+.lfoot{padding:6px 12px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center}
+.lfoot p{margin:0;font-size:14px;opacity:.85}
+.lthumbs{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px}
+.lthumbs button{position:relative;flex:0 0 auto;width:60px;height:60px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#2a1a10;color:#FFD23F;cursor:pointer;opacity:.6}
+.lthumbs button.on{border-color:#FFD23F;opacity:1}
+.lthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lthumbs i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;text-shadow:0 0 4px #000}
+@media(max-width:600px){.lstage{padding:56px 6px 6px}.lnav{top:auto;bottom:96px;transform:none}}
