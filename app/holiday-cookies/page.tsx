@@ -49,8 +49,8 @@ export default function Holiday() {
         </div>
       </div></section>
       <section className="band news"><div className="wrap newsgrid"><div>
-        <h2>Bake Better, every Thursday</h2>
-        <p>Holiday timing tips, one swap and one busted myth a week, straight to your inbox.</p></div>
+        <h2>Get the Butter Rules, free</h2>
+        <p>A free one-page cheat sheet on what cold, soft, melted and browned butter do to your bake. Then holiday timing tips, one swap and one busted myth every Thursday.</p></div>
         <Newsletter source="holiday" />
       </div></section>
     </>

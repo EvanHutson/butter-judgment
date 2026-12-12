@@ -26,8 +26,8 @@ export default function Shop() {
         {shelves.map(s => <ShopShelf key={s.k} id={s.k} title={s.title} d={s.d} items={s.items} place={`shop_${s.k}`} />)}
       </div></div>
       <section className="band news"><div className="wrap newsgrid"><div>
-        <h2>Bake Better, every Thursday</h2>
-        <p>One recipe, one swap and one gear tip a week, straight to your inbox.</p></div>
+        <h2>Get the Butter Rules, free</h2>
+        <p>A free one-page cheat sheet on what cold, soft, melted and browned butter do to your bake. Then one recipe, one swap and one gear tip every Thursday.</p></div>
         <Newsletter source="shop" />
       </div></section>
     </>

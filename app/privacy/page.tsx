@@ -11,7 +11,7 @@ export default function Privacy() {
         <li><b>Account:</b> your email address (to sign you in), an optional first name and your baking level.</li>
         <li><b>Verdicts:</b> stars, words, first name and recipe setup you post. These are public.</li>
         <li><b>Photos and videos:</b> if you add one to a verdict, we strip location and camera details from it (photos are re-saved; video metadata is blanked) before storing it. It becomes public only after we check it, and may be shown on our homepage. Removing it, or the verdict, deletes the file.</li>
-        <li><b>Newsletter and waitlist:</b> the email and answers you give us.</li>
+        <li><b>Newsletter and waitlist:</b> the email and answers you give us, plus the page you signed up from and your baking level.</li>
         <li><b>Ask the Butter Judge:</b> your question is sent to our AI provider (Anthropic) to write the answer. We count how many questions you ask per day; we don’t store the questions.</li>
         <li><b>Payments:</b> handled by Stripe. We never see or store your card number.</li>
         <li><b>On your device:</b> your recipe settings and preferences are saved in your browser’s local storage.</li>
@@ -25,6 +25,7 @@ export default function Privacy() {
         <li><b>Supabase</b> stores accounts, saved recipes, verdicts and sign-in data.</li>
         <li><b>Stripe</b> handles Lab Pro payments.</li>
         <li><b>Anthropic</b> writes Ask the Butter Judge answers.</li>
+        <li><b>beehiiv</b> sends our newsletter and welcome emails, and handles unsubscribes.</li>
         <li><b>Google</b> for “Continue with Google” sign-in, and for Analytics and AdSense when they’re switched on.</li>
       </ul>
       <p>Each of them only gets what it needs to do its job. Some of them process data in the United States.</p>

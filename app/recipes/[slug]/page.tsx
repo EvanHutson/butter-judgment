@@ -57,8 +57,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
       </div></section>
       <AdSlot name={`recipe-${slug}`} />
       <section className="band news"><div className="wrap newsgrid"><div>
-        <h2>Bake Better, every Thursday</h2>
-        <p>One experiment, one swap and one busted myth a week. Join and get better {r.full} next time.</p></div>
+        <h2>Get the Butter Rules, free</h2>
+        <p>A free one-page cheat sheet on what cold, soft, melted and browned butter do to your bake. Then one experiment, one swap and one busted myth every Thursday, for better {r.full} next time.</p></div>
         <Newsletter source={`recipe-${slug}`} />
       </div></section>
     </>

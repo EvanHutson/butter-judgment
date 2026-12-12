@@ -66,8 +66,8 @@ export default function Home() {
         <a className="ctalight" href="/proof-it">See ranks and this week’s challenge →</a>
       </div></section>
       <section className="band news" id="news"><div className="wrap newsgrid"><div>
-        <h2>Bake Better, every Thursday</h2>
-        <p>One experiment, one swap and one busted myth a week from the Butter Judgment kitchen.</p></div>
+        <h2>Get the Butter Rules, free</h2>
+        <p>A free one-page cheat sheet on what cold, soft, melted and browned butter do to your bake. Then one experiment, one swap and one busted myth every Thursday.</p></div>
         <Newsletter />
       </div></section>
     </>

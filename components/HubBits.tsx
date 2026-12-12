@@ -76,11 +76,15 @@ export function Newsletter({ source = 'hub' }: { source?: string }) {
     e.preventDefault();
     if (!EMAIL.test(em.trim())) { setMsg('That email doesn’t look right.'); return; }
     const { error } = await supabaseBrowser().from('newsletter_subscribers').insert({ email: em.trim().toLowerCase(), level: prefs.level, source });
-    if (error && error.code !== '23505') setMsg('Couldn’t sign you up just now. Try again in a moment.');
-    else { setMsg('You’re in. Watch for Thursday.'); setEm(''); }
+    if (error && error.code !== '23505') { setMsg('Couldn’t sign you up just now. Try again in a moment.'); return; }
+    setMsg('You’re in.'); setEm('');
+    /* hand the address to the email service; the copy in Supabase above stays the source of truth */
+    const sent = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em.trim().toLowerCase(), level: prefs.level, source }), keepalive: true })
+      .then(r => r.ok ? r.json() : null).then(j => !!j?.sent).catch(() => false);
+    setMsg(sent ? 'You’re in. Check your inbox for the Butter Rules.' : 'You’re in. Watch for Thursday.');
   };
   return (
-    <div><form className="form" onSubmit={go} noValidate><label className="sr" htmlFor={'news-' + source}>Email address</label><input type="email" id={'news-' + source} value={em} onChange={e => setEm(e.target.value)} placeholder="you@example.com" autoComplete="email" /><button type="submit">Join free</button></form>
+    <div><form className="form" onSubmit={go} noValidate><label className="sr" htmlFor={'news-' + source}>Email address</label><input type="email" id={'news-' + source} value={em} onChange={e => setEm(e.target.value)} placeholder="you@example.com" autoComplete="email" /><button type="submit">Send my cheat sheet</button></form>
       <p className="fmsg" aria-live="polite">{msg}</p><p className="fine">One email a week. Unsubscribe any time. We never sell your address.</p></div>
   );
 }

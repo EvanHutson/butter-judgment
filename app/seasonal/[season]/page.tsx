@@ -51,8 +51,8 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
         <PunchCard only={s.k} here={`${s.href}#punch`} />
       </div></section>
       <section className="band news"><div className="wrap newsgrid"><div>
-        <h2>Bake Better, every Thursday</h2>
-        <p>Seasonal bakes, one swap and one busted myth a week, straight to your inbox.</p></div>
+        <h2>Get the Butter Rules, free</h2>
+        <p>A free one-page cheat sheet on what cold, soft, melted and browned butter do to your bake. Then seasonal bakes, one swap and one busted myth every Thursday.</p></div>
         <Newsletter source={`season-${s.k}`} />
       </div></section>
     </>

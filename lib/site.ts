@@ -9,4 +9,5 @@ export const features = {
   stripe: () => !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_MONTHLY && process.env.STRIPE_PRICE_YEARLY),
   ask: () => !!process.env.ANTHROPIC_API_KEY,
   ads: () => process.env.NEXT_PUBLIC_ADS_ENABLED === '1',
+  beehiiv: () => !!(process.env.BEEHIIV_API_KEY && process.env.BEEHIIV_PUBLICATION_ID),
 };
