@@ -5,7 +5,7 @@ import { useUser } from '@/lib/useUser';
 import { signUrls, removeMedia } from '@/lib/upload';
 import { R } from '@/lib/bj';
 
-type Row = { id: string; user_id: string; recipe: string; kind: 'photo' | 'video'; path: string; status: string; reports: number; created_at: string; reviews: any };
+type Row = { id: string; user_id: string; recipe: string; kind: 'photo' | 'video'; path: string; poster_path: string | null; status: string; reports: number; created_at: string; reviews: any };
 const TABS = [['pending', 'Waiting'], ['approved', 'Approved'], ['hidden', 'Hidden']] as const;
 
 export default function MediaQueue() {
@@ -16,11 +16,11 @@ export default function MediaQueue() {
   useEffect(() => { if (user) supabaseBrowser().rpc('is_admin').then(({ data }: any) => setAdmin(!!data)); else if (ready) setAdmin(false); }, [user, ready]);
   const load = useCallback(async () => {
     const sb = supabaseBrowser();
-    const { data } = await sb.from('review_media').select('id,user_id,recipe,kind,path,status,reports,created_at,reviews(stars,body,display_name)').order('created_at', { ascending: false }).limit(300);
+    const { data } = await sb.from('review_media').select('id,user_id,recipe,kind,path,poster_path,status,reports,created_at,reviews(stars,body,display_name)').order('created_at', { ascending: false }).limit(300);
     const all = (data || []) as Row[];
     setCounts(Object.fromEntries(TABS.map(([k]) => [k, all.filter(r => r.status === k).length])));
     const list = all.filter(r => r.status === tab); setRows(list);
-    setUrls(await signUrls(list.map(r => r.path), 1800));
+    setUrls(await signUrls(list.flatMap(r => r.poster_path ? [r.path, r.poster_path] : [r.path]), 1800));
   }, [tab]);
   useEffect(() => { if (admin) load(); }, [admin, load]);
 
@@ -42,7 +42,7 @@ export default function MediaQueue() {
         const rv = Array.isArray(r.reviews) ? r.reviews[0] : r.reviews;
         return (
           <div className="ritem rmedia" key={r.id}>
-            {urls[r.path] ? (r.kind === 'video' ? <video src={urls[r.path]} controls playsInline preload="metadata" /> : <img src={urls[r.path]} alt="Uploaded bake" />) : <p className="empty">Loading…</p>}
+            {urls[r.path] ? (r.kind === 'video' ? <video src={urls[r.path] + '#t=0.5'} poster={r.poster_path ? urls[r.poster_path] : undefined} controls playsInline preload="metadata" /> : <img src={urls[r.path]} alt="Uploaded bake" />) : <p className="empty">Loading…</p>}
             <b>{R[r.recipe]?.n || r.recipe} · {'★'.repeat(rv?.stars || 0)}</b>
             <small>{rv?.display_name || 'A baker'} · {new Date(r.created_at).toLocaleString()}{r.reports ? ` · ⚠️ ${r.reports} report${r.reports > 1 ? 's' : ''}` : ''}</small>
             {rv?.body && <small>“{rv.body.slice(0, 200)}”</small>}

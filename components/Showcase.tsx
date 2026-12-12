@@ -8,19 +8,19 @@ export async function getShowcase() {
   try {
     const sb = supabasePublic();
     const { data } = await sb.from('review_media')
-      .select('id,user_id,recipe,kind,path,created_at,reviews(stars,body,display_name)')
+      .select('id,user_id,recipe,kind,path,poster_path,created_at,reviews(stars,body,display_name)')
       .eq('status', 'approved').order('created_at', { ascending: false }).limit(400);
     const items: ShowItem[] = (data || []).map((m: any) => {
       const r = Array.isArray(m.reviews) ? m.reviews[0] : m.reviews;
-      return { id: m.id, user_id: m.user_id, recipe: m.recipe, kind: m.kind, path: m.path, created_at: m.created_at, stars: r?.stars || 0, body: r?.body || '', display_name: r?.display_name || null };
+      return { id: m.id, user_id: m.user_id, recipe: m.recipe, kind: m.kind, path: m.path, poster_path: m.poster_path, created_at: m.created_at, stars: r?.stars || 0, body: r?.body || '', display_name: r?.display_name || null };
     }).filter(x => R[x.recipe]);
     const pick = pickShowcase(items, showcaseRules(process.env));
     if (!pick) return null;
     // Week-long links: the page is rebuilt hourly, and on every approve or hide.
-    const { data: signed } = await sb.storage.from(MEDIA.bucket).createSignedUrls(pick.map(x => x.path), 7 * 86400);
+    const { data: signed } = await sb.storage.from(MEDIA.bucket).createSignedUrls(pick.flatMap(x => x.poster_path ? [x.path, x.poster_path] : [x.path]), 7 * 86400);
     const url = Object.fromEntries((signed || []).filter((s: any) => s.signedUrl).map((s: any) => [s.path, s.signedUrl]));
     return pick.filter(x => url[x.path]).map(x => ({
-      id: x.id, kind: x.kind, url: url[x.path] as string, stars: x.stars, body: x.body.slice(0, 160),
+      id: x.id, kind: x.kind, url: url[x.path] as string, poster: x.poster_path ? url[x.poster_path] as string : undefined, stars: x.stars, body: x.body.slice(0, 160),
       who: (x.display_name || 'A baker').slice(0, 30), recipe: x.recipe, name: R[x.recipe].n as string,
     }));
   } catch { return null; }

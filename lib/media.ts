@@ -24,7 +24,7 @@ export function showcaseRules(env: Record<string, string | undefined> = {}) {
   };
 }
 
-export type ShowItem = { id: string; user_id: string; recipe: string; kind: 'photo' | 'video'; path: string; created_at: string; stars: number; body: string; display_name: string | null };
+export type ShowItem = { id: string; user_id: string; recipe: string; kind: 'photo' | 'video'; path: string; poster_path?: string | null; created_at: string; stars: number; body: string; display_name: string | null };
 
 /**
  * Picks what the homepage carousel shows, or null to keep it hidden.

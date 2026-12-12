@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/meta';
 import CatTile from '@/components/CatTile';
 import { SLUGS, R, CATS } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
+import RatingBadge from '@/components/RatingBadge';
 
 export const metadata: Metadata = pageMeta('Recipes', `The Butter Judgment recipe library: ${SLUGS.length} interactive recipes across cookies, cakes, breakfast and bread, each with texture sliders, batch scaling, swaps and the science.`, '/recipes');
 
@@ -16,7 +17,7 @@ export default function Library() {
       <p className="lede2">{SLUGS.length} recipes in four kitchens. Pick a category, then a recipe, then tell it exactly how you like it.</p>
       <div className="tiles catgrid">{Object.keys(CATS).map(k => <CatTile key={k} cat={k} />)}</div>
       <section className="azlist" aria-labelledby="az"><h2 id="az">Every recipe, A to Z</h2>
-        <ul>{az.map(id => <li key={id}><a href={`/recipes/${id}`}>{R[id].n}</a>{R[id].isNew && <small> new</small>}</li>)}</ul></section>
+        <ul>{az.map(id => <li key={id}><a href={`/recipes/${id}`}>{R[id].n}</a><RatingBadge id={id} />{R[id].isNew && <small> new</small>}</li>)}</ul></section>
       <p className="lede2" style={{ marginTop: 28 }}>Recipes marked new are written from standard baker’s ratios and are still going through test bakes, so your verdicts help. Want something else? <a href="/#vote">Vote for the next lab</a>.</p>
     </div></section>
   );

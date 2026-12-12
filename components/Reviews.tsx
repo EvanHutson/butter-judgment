@@ -37,11 +37,11 @@ export default function Reviews({ id, c }: { id: string; c: any }) {
     const sb = supabaseBrowser();
     const today = new Date().toISOString().slice(0, 10);
     const [{ data: rv }, { data: ch }] = await Promise.all([
-      sb.from('reviews').select('*,review_media(id,kind,path,status,created_at)').eq('recipe', id).order('updated_at', { ascending: false }).limit(30),
+      sb.from('reviews').select('*,review_media(id,kind,path,poster_path,status,created_at)').eq('recipe', id).order('updated_at', { ascending: false }).limit(30),
       sb.from('challenges').select('recipe,needs_swap').lte('starts_on', today).gte('ends_on', today).limit(1),
     ]);
     const list = (rv || []) as Rev[]; setRevs(list); setChal(ch?.[0] || null);
-    signUrls(list.flatMap(x => mediaList(x.review_media)).map(m => m.path)).then(setUrls);
+    signUrls(list.flatMap(x => mediaList(x.review_media)).flatMap(m => m.poster_path ? [m.path, m.poster_path] : [m.path])).then(setUrls);
     const ids = [...new Set(list.map(x => x.user_id))];
     if (ids.length) { const { data: sc } = await sb.from('judge_scores').select('user_id,crumbs').in('user_id', ids); setRanks(Object.fromEntries((sc || []).map((s: any) => [s.user_id, s.crumbs]))); }
   }, [id]);

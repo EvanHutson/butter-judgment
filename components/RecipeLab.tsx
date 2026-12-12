@@ -18,6 +18,8 @@ import { ProCard, ProNudge } from './ProCta';
 import ShareBar from './ShareBar';
 import { decodeSetup } from '@/lib/share';
 import Reviews from './Reviews';
+import RatingBadge from './RatingBadge';
+import { useRating } from '@/lib/useRatings';
 import { readableBg } from '@/lib/contrast';
 
 type S = any;
@@ -40,6 +42,7 @@ function presetLabels(pre: any[], i: number, same: (p: number[]) => boolean, wid
 }
 
 export default function RecipeLab({ id, initialRating }: { id: string; initialRating?: { avg_stars: number; review_count: number } | null }) {
+  const rating = useRating(id, initialRating || null);
   const r = R[id];
   const [prefs, setPrefs] = usePrefs();
   const [s, setS] = useState<S>(() => normalize(id, {}));
@@ -160,9 +163,9 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     <div style={{ ['--hero' as any]: readableBg(r.hero) }}>
       <section className="rhero band" id="rtop"><div className="wrap">
         <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a>{r.cat && CATS[r.cat] ? <> / <a href={`/recipes/category/${r.cat}`}>{CATS[r.cat]}</a></> : null} / <span>{r.n}</span></div>
-        <h1>{id in H1 ? (H1 as any)[id] : r.n}{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
+        <h1>{id in H1 ? (H1 as any)[id] : r.n}<RatingBadge id={id} />{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
         <p className="lede">{r.lede}</p>
-        <a className="stars" href="#reviews">{initialRating && initialRating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(initialRating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(initialRating.avg_stars))}</b> {Number(initialRating.avg_stars).toFixed(1)} from {initialRating.review_count} baker verdict{initialRating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
+        <a className="stars" href="#reviews">{rating && rating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(rating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(rating.avg_stars))}</b> {Number(rating.avg_stars).toFixed(1)} from {rating.review_count} baker verdict{rating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
         <a className="rjump" href="#recipe">Jump to recipe ↓</a>
         <div className="lab">
           <div className="panel">

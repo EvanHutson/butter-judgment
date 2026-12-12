@@ -13,8 +13,8 @@ export default function AccountPanel({ email, profile, sub, score, revs, box, lo
   const [uid, setUid] = useState<string | null>(null), [media, setMedia] = useState<Media[]>([]), [urls, setUrls] = useState<Record<string, string>>({});
   const loadMedia = useCallback(async () => {
     const sb = supabaseBrowser(); const { data: u } = await sb.auth.getUser(); if (!u.user) return; setUid(u.user.id);
-    const { data } = await sb.from('review_media').select('id,review_id,kind,path,status,created_at').eq('user_id', u.user.id).order('created_at');
-    const list = (data || []) as Media[]; setMedia(list); setUrls(await signUrls(list.map(m => m.path)));
+    const { data } = await sb.from('review_media').select('id,review_id,kind,path,poster_path,status,created_at').eq('user_id', u.user.id).order('created_at');
+    const list = (data || []) as Media[]; setMedia(list); setUrls(await signUrls(list.flatMap(m => m.poster_path ? [m.path, m.poster_path] : [m.path])));
   }, []);
   useEffect(() => { loadMedia(); }, [loadMedia]);
   const save = async (e: React.FormEvent) => {

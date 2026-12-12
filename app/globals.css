@@ -651,3 +651,7 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .mgrid figcaption{font-size:12px;color:var(--soft)}
 .addmedia{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid var(--line2);border-radius:999px;background:var(--butter);color:#2a1a10;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
 .mhint{margin:10px 0 0;font-size:15px}
+.rbadge{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--font-body),sans-serif;font-size:14px;font-weight:800;border-radius:999px;padding:2px 9px;background:#FFD23F;color:#2a1a10;margin-left:8px;vertical-align:4px;white-space:nowrap}
+.rbadge b{color:#2a1a10}
+.rbadge small{font-weight:600;font-size:12px}
+li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}

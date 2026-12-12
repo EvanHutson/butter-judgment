@@ -130,3 +130,13 @@ begin
 end $$;
 create trigger review_media_cap before insert on public.review_media for each row execute function public.review_media_cap();
 revoke all on function public.review_media_cap() from public, anon, authenticated;
+
+-- 7. Video preview frames: the browser grabs a frame, the server re-saves it like a photo.
+alter table public.review_media add column if not exists poster_path text unique;
+alter policy "review-media: read approved, own or admin" on storage.objects
+  using (bucket_id = 'review-media' and (
+    exists (select 1 from public.review_media m where (m.path = name or m.poster_path = name) and m.status = 'approved')
+    or ((storage.foldername(name))[1] = 'm' and (storage.foldername(name))[2] = (select auth.uid())::text)
+    or (select public.is_admin())
+  ));
+-- review_media_owner_check() also refuses changes to poster_path on update (re-created with that check).

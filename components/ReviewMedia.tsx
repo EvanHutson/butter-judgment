@@ -4,7 +4,7 @@ import { supabaseBrowser } from '@/lib/supabase/client';
 import { MEDIA } from '@/lib/media';
 import { attachMedia, removeMedia } from '@/lib/upload';
 
-export type Media = { id: string; review_id?: string; kind: 'photo' | 'video'; path: string; status: 'pending' | 'approved' | 'hidden'; created_at?: string };
+export type Media = { id: string; review_id?: string; kind: 'photo' | 'video'; path: string; poster_path?: string | null; status: 'pending' | 'approved' | 'hidden'; created_at?: string };
 export const ACCEPT = MEDIA.acceptPhoto + ',' + MEDIA.acceptVideo;
 export const mediaList = (v: Media | Media[] | null | undefined): Media[] =>
   (Array.isArray(v) ? v : v ? [v] : []).slice().sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
@@ -45,7 +45,7 @@ export default function ReviewMedia({ reviewId, mine, userId, items, urls, onCha
       {!!visible.length && <div className="mgrid">{visible.map(m => (
         <figure key={m.id}>
           {m.kind === 'video'
-            ? <video src={urls[m.path]} controls playsInline preload="metadata" />
+            ? <video src={urls[m.path] + '#t=0.5'} poster={m.poster_path ? urls[m.poster_path] : undefined} controls playsInline preload="metadata" />
             : <a href={urls[m.path]} target="_blank" rel="noopener"><img src={urls[m.path]} alt="The baker’s photo of their bake" loading="lazy" /></a>}
           {mine && m.status === 'pending' && <figcaption>Waiting for a quick check</figcaption>}
           {mine && m.status === 'hidden' && <figcaption>Hidden after a check</figcaption>}

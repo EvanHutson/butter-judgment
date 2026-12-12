@@ -18,12 +18,12 @@ export async function POST(req: Request) {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return bad('Sign in first.', 401);
   let body: any; try { body = await req.json(); } catch { return bad('bad request'); }
-  const reviewId = String(body.review_id || ''), path = String(body.path || '');
-  if (!incomingOk(path, user.id)) return bad('bad upload');
+  const reviewId = String(body.review_id || ''), path = String(body.path || ''), posterIn = body.poster_path ? String(body.poster_path) : null;
+  if (!incomingOk(path, user.id) || (posterIn && !incomingOk(posterIn, user.id))) return bad('bad upload');
 
   let admin; try { admin = supabaseAdmin(); } catch { return bad('Uploads aren’t switched on yet.', 503); }
   const store = admin.storage.from(MEDIA.bucket);
-  const drop = () => store.remove([path]).catch(() => {});
+  const drop = () => store.remove(posterIn ? [path, posterIn] : [path]).catch(() => {});
   try {
     // Only the author of the review can attach to it.
     const { data: rev } = await admin.from('reviews').select('id,user_id,recipe').eq('id', reviewId).maybeSingle();
@@ -54,14 +54,27 @@ export async function POST(req: Request) {
       return bad('HEIC photos can’t be read here. Choose “Most compatible” in your camera settings, or pick a JPEG.');
     } else return bad('Pick a JPEG, PNG or WebP photo, or an MP4/MOV video.');
 
-    const dest = `m/${user.id}/${crypto.randomUUID()}.${ext}`;
+    const base = `m/${user.id}/${crypto.randomUUID()}`, dest = `${base}.${ext}`;
     const { error: upErr } = await store.upload(dest, out, { contentType: type, upsert: false, cacheControl: '31536000' });
     if (upErr) return bad('Couldn’t save it just now. Try again.', 500);
 
+    // A video's preview frame, grabbed in the browser, is cleaned exactly like a photo. Optional.
+    let poster: string | null = null;
+    if (ext === 'mp4' && posterIn) {
+      try {
+        const { data: pb } = await store.download(posterIn);
+        const pr = pb ? new Uint8Array(await pb.arrayBuffer()) : null;
+        if (pr && pr.length <= MEDIA.maxPhotoBytes && ['jpeg', 'png', 'webp'].includes(sniff(pr) || '')) {
+          const c = await cleanPhoto(pr);
+          if (!(await store.upload(`${base}-poster.webp`, c.data, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' })).error) poster = `${base}-poster.webp`;
+        }
+      } catch { /* no preview frame; the player shows its own */ }
+    }
+
     const { data: row, error: insErr } = await admin.from('review_media').insert({
-      review_id: rev.id, user_id: user.id, recipe: rev.recipe, kind: ext === 'mp4' ? 'video' : 'photo', path: dest, width, height, seconds,
-    }).select('id,kind,path,status').single();
-    if (insErr) { await store.remove([dest]); return bad(/at most/.test(insErr.message) ? `A verdict can have up to ${MEDIA.perReview} photos or videos.` : 'Couldn’t save it just now. Try again.', 500); }
+      review_id: rev.id, user_id: user.id, recipe: rev.recipe, kind: ext === 'mp4' ? 'video' : 'photo', path: dest, poster_path: poster, width, height, seconds,
+    }).select('id,kind,path,poster_path,status').single();
+    if (insErr) { await store.remove(poster ? [dest, poster] : [dest]); return bad(/at most/.test(insErr.message) ? `A verdict can have up to ${MEDIA.perReview} photos or videos.` : 'Couldn’t save it just now. Try again.', 500); }
     return Response.json({ ok: true, media: row });
   } finally { await drop(); }
 }
@@ -73,12 +86,12 @@ export async function DELETE(req: Request) {
   if (!user) return bad('Sign in first.', 401);
   const id = new URL(req.url).searchParams.get('id') || '';
   let admin; try { admin = supabaseAdmin(); } catch { return bad('unavailable', 503); }
-  const { data: m } = await admin.from('review_media').select('id,user_id,path,status').eq('id', id).maybeSingle();
+  const { data: m } = await admin.from('review_media').select('id,user_id,path,poster_path,status').eq('id', id).maybeSingle();
   if (!m) return bad('not found', 404);
   const { data: isAdmin } = await sb.rpc('is_admin');
   if (m.user_id !== user.id && !isAdmin) return bad('You can only remove your own.', 403);
   await admin.from('review_media').delete().eq('id', m.id);
-  await admin.storage.from(MEDIA.bucket).remove([m.path]);
+  await admin.storage.from(MEDIA.bucket).remove(m.poster_path ? [m.path, m.poster_path] : [m.path]);
   if (m.status === 'approved') revalidatePath('/');
   return Response.json({ ok: true });
 }
