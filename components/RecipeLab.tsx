@@ -2,7 +2,7 @@
 /* The interactive recipe page: Crumb Control sliders, presets, batch, swaps, live drawing, method and science. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { R, AX, SW, GLABEL, PANTRY, OVEN, CATS } from '@/lib/bj';
-import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
+import { calc, lines, normalize, setUnits, swapFor, groupPresent, tempTxt, tempShort, metricTemps, fmtMin, AXW, swapCount, DIETS, dietSw, dietOn } from '@/lib/bj';
 import { gearGroups, gearSteps, dialFor, sizeSet, nearestKey, drawBatch } from '@/lib/bj';
 import { buildCtx, activeSwaps, allergens, pantryFor, H1 } from '@/lib/bj';
 import { usePrefs, loadRecipeState, saveRecipeState } from '@/lib/prefs';
@@ -82,7 +82,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const L = useMemo(() => { setUnits(prefs.units, noScale); return lines(c); }, [c, prefs.units, noScale]);
   const ctx = buildCtx(id, c, prefs.units);
   const act = activeSwaps(c);
-  const steps: string[][] = gearSteps(st.steps(ctx), c.gear);
+  const MT = (t: any) => prefs.units === 'metric' ? metricTemps(t) : t;
+  const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y: string, i: number) => i < 3 ? MT(y) : y));
   const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
   const gearVal = (g: any) => (prefs.gear || {})[g.k] && g.opts.some((o: any) => o.k === prefs.gear[g.k]) ? prefs.gear[g.k] : (g.opts.find((o: any) => o.rec) || g.opts[0]).k;
 
@@ -174,7 +175,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <div className="lab">
           <div className="panel">
             <div className="q"><h3 id="lvlLab">Your level</h3><div className="lvlseg" role="radiogroup" aria-labelledby="lvlLab">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
-            {single ? <div className="q onestyle"><h3>One right way</h3><p className="onenote"><b>{st.t}.</b> {st.d}. {r.n} have one classic method, so instead of a texture dial you choose the size and how many. Every amount, time and step below rescales to match.</p></div> : (
+            {single ? <div className="q onestyle"><h3>One right way</h3><p className="onenote"><b>{st.t}.</b> {MT(st.d)}. {r.n} have one classic method, so instead of a texture dial you choose the size and how many. Every amount, time and step below rescales to match.</p></div> : (
               <div className="q"><h3>Crumb Control: how do you like them?</h3>
               <div className="presets" aria-label="Presets">{pre.map((x: any) => <button key={x.l} aria-pressed={same(x.p)} onClick={() => goPos(x.p)}>{x.l}{x.easy && <i className="badge">{prefs.level === 'beginner' ? 'Start here' : 'Easy'}</i>}<small>{x.d}</small></button>)}</div>
               {slider('A', 0, A.a)}{slider('B', 1, A.b)}
@@ -265,7 +266,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <div className="rgrid">
           <div className="card"><h3>Ingredients <span className="acts"><button className="btn main" onClick={copy}>Copy list</button></span></h3>
             <div className="unitsw"><Seg label="Units" value={prefs.units} onPick={k => setPrefs({ units: k as any })} opts={[['us', 'US cups'], ['metric', 'Metric grams']]} /></div>
-            {noScale && prefs.units === 'metric' && <p className="fine kitunits">No kitchen scale picked, so amounts are in cups and spoons. Temperatures stay in °C.</p>}
+            
             <div className="protools">
               <button className="btn" onClick={() => { setSaveOpen(o => !o); setSaveMsg(''); }}>★ Save this version</button>
               <button className="btn" onClick={() => pro ? setKitchen(true) : setGate('kitchen')}>Kitchen mode{!pro && <i className="lock">Pro</i>}</button>
@@ -291,7 +292,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           </div>
           <div className="card"><h3>Method</h3>
             {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
-            {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
+            {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {MT(n[1])}</li>)}</ul></div>}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
             <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
@@ -326,11 +327,11 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {r.timeline ? <ol className="oven tl">{r.timeline.map(([at, f, h, p]: [number, number | null, string, string], j: number) => {
               const mid = (c.b0 + c.b1) / 2, lab = at === 0 ? 'Minute 0' : at < 1 ? `Minute ${Math.max(1, Math.round(at * mid))}` : at === 1 ? `${c.b0}–${c.b1} min` : 'After';
               const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';
-              return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{h}</h3><p>{p}</p></div></li>; })}</ol>
-              : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{r.oven[o.k]}</p></div></li>)}</ol>}</div>
+              return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{MT(h)}</h3><p>{MT(p)}</p></div></li>; })}</ol>
+              : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{MT(r.oven[o.k])}</p></div></li>)}</ol>}</div>
           <div><h2>Recommended gear</h2><p className="lede2">What we use for this one. Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts.</p><div className="hw gearlist">{r.hw.map((x: string[]) => { const g = gearFor(x[0]); return g ? <GearCard key={x[0]} p={g} place="recipe_gear" note={x[0]} why={x[1]} compact recipe={id} /> : <div key={x[0]} className="hwplain"><b>{x[0]}</b><p>{x[1]}</p></div>; })}</div>
             <a className="shoplink" href="/shop">🎁 See all our favourite gear and gift ideas →</a>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
-            <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{r.myth[1]}</span><p>{r.myth[2]}</p></div></div>
+            <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{MT(r.myth[1])}</span><p>{MT(r.myth[2])}</p></div></div>
         </div>
       </div></section>
 
@@ -340,7 +341,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <h2>The {Object.keys(r.styles).length} styles side by side</h2>
         <p className="lede2">Same pantry, different handling. Your current style is highlighted. Tap a row to switch.</p>
         <div className="scroll"><table className="stack"><thead><tr><th>Style</th>{r.cmpRows.map((x: string) => <th key={x}>{x}</th>)}</tr></thead>
-          <tbody>{Object.entries(r.styles).map(([k, v]: any) => <tr key={k} className={k === c.s.style ? 'hl' : ''} style={{ cursor: 'pointer' }} onClick={() => { change({ style: k, pos: null }, true); document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' }); }}><th scope="row">{v.t}</th>{v.cmp.map((x: string, i: number) => <td key={i} data-l={r.cmpRows[i]}>{x}</td>)}</tr>)}</tbody></table></div>
+          <tbody>{Object.entries(r.styles).map(([k, v]: any) => <tr key={k} className={k === c.s.style ? 'hl' : ''} style={{ cursor: 'pointer' }} onClick={() => { change({ style: k, pos: null }, true); document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' }); }}><th scope="row">{v.t}</th>{v.cmp.map((x: string, i: number) => <td key={i} data-l={r.cmpRows[i]}>{MT(x)}</td>)}</tr>)}</tbody></table></div>
       </div></section>}
     </div>
   );

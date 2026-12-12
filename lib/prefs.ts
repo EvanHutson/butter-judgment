@@ -3,7 +3,15 @@ import { useEffect, useState, useCallback } from 'react';
 export type Prefs = { units: 'us' | 'metric'; level: 'beginner' | 'comfortable' | 'confident'; sciHidden: boolean; showWhy: boolean; gear: Record<string, string> };
 const DEF: Prefs = { units: 'us', level: 'comfortable', sciHidden: false, showWhy: false, gear: {} };
 const KEY = 'bj-prefs';
-function read(): Prefs { try { return { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return DEF; } }
+/* Units and the kitchen scale must agree: grams need a scale, and "No scale" means cups.
+   Whichever was picked last wins; an older saved mix of both resolves to Metric (grams). */
+export function reconcile(p: Prefs, patch: Partial<Prefs> = {}): Prefs {
+  const gear = { ...(p.gear || {}) };
+  if (patch.gear?.scale === 'no' && !('units' in patch)) return { ...p, gear, units: 'us' };
+  if (p.units === 'metric' && gear.scale === 'no') delete gear.scale;
+  return { ...p, gear };
+}
+function read(): Prefs { try { return reconcile({ ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }); } catch { return DEF; } }
 export function usePrefs(): [Prefs, (p: Partial<Prefs>) => void] {
   const [p, setP] = useState<Prefs>(DEF);
   useEffect(() => {
@@ -13,7 +21,7 @@ export function usePrefs(): [Prefs, (p: Partial<Prefs>) => void] {
     return () => { window.removeEventListener('bj-prefs', on); window.removeEventListener('storage', on); };
   }, []);
   const update = useCallback((patch: Partial<Prefs>) => {
-    const next = { ...read(), ...patch };
+    const next = reconcile({ ...read(), ...patch }, patch);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     setP(next); window.dispatchEvent(new Event('bj-prefs'));
   }, []);
