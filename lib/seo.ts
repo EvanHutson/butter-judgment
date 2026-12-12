@@ -38,3 +38,14 @@ export function swapRecipes(g: string, o: any): { id: string; style: string }[] 
 export type StylePage = { id: string; style: string };
 export function stylePages(): StylePage[] { const out: StylePage[] = []; for (const id of Object.keys(R)) { const ks = Object.keys(R[id].styles); if (ks.length < 2) continue; for (const style of ks) out.push({ id, style }); } return out; }
 export const styleTitle = (id: string, style: string) => { const t = R[id].styles[style].t; return `${t} ${R[id].full}`.replace(/^./, m => m.toUpperCase()); };
+
+/** Search titles for recipe pages: the words people type ("recipe") up front. The on-page H1 keeps its own voice. */
+export const SEO_TITLE: Record<string, string> = {
+  'chocolate-chip-cookies': 'Chocolate chip cookie recipe, chewy to crispy',
+  gingerbread: 'Gingerbread cookie recipe, soft or cut-out',
+  'peanut-butter-blossoms': 'Peanut butter blossoms recipe (kiss cookies)',
+  'sugar-cookies': 'Sugar cookie recipe, soft or cut-out',
+  'yule-log': 'Yule log recipe (bûche de Noël)',
+  'monkey-bread': 'Monkey bread recipe, from scratch or quick',
+  'pecan-pie': 'Pecan pie recipe, classic, maple or bourbon',
+};

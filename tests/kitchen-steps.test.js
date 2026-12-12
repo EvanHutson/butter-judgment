@@ -78,7 +78,7 @@ describe('Your kitchen rewrites the method', () => {
 
   it('fan oven: the preheat says fan, and the temperatures drop everywhere', () => {
     for (const [id, style] of all) if (has(id, style, 'oven')) expect(txt(run(id, style, { oven: 'fan' }).steps), `${id}/${style}`).toMatch(/fan setting/);
-    expect(txt(run('muffins', 'bakery', { oven: 'fan' }).steps)).toMatch(/Bake 5 minutes at 400°F, then lower to 350°F/);
+    expect(txt(run('muffins', 'bakery', { oven: 'fan' }).steps)).toMatch(/Bake 5 minutes at 400°F \(205°C\), then lower to 350°F/);
   });
 
   it('electric griddle: nothing tells you to tilt it; nonstick never mentions a griddle', () => {

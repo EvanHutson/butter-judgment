@@ -92,6 +92,7 @@ const HW: Record<string, string> = {
   'A serrated knife': 'bread', 'A 9×13 in pan': 'pan913', 'A pastry brush': 'brush', 'Two identical cake pans': 'rounds', 'An offset spatula': 'offset',
   'A springform pan': 'springform', 'A metal pan with straight sides': 'square', 'A sharp knife': 'chef', 'A sharp knife and patience': 'chef', 'A hot knife': 'chef',
   'A Bundt pan': 'bundt', 'A microplane': 'zester', 'A jelly roll pan': 'jellyroll', 'A clean tea towel': 'towels', 'A fork or skewer': 'probe', 'A toothpick or skewer': 'probe',
+  'A paring knife': 'paring', 'A glass or ceramic baking dish': 'pan913',
 };
 export const gearFor = (title: string): Product | undefined => byId[HW[title]];
 
