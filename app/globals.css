@@ -655,3 +655,65 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .rbadge b{color:#2a1a10}
 .rbadge small{font-weight:600;font-size:12px}
 li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
+
+/* Simpler homepage (Dec 2026): one-button hero, mascot under the title on phones */
+.hhero{padding-bottom:clamp(32px,4vw,56px)}
+.hhero .hgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"t m" "c m";column-gap:32px;row-gap:0}
+.hhero .hgrid h1{grid-area:t;align-self:end;margin:0}
+.hhero .hgrid .mwrap{grid-area:m}
+.hhero .hcopy{grid-area:c;align-self:start}
+.hhero .nw{white-space:nowrap}
+.hhero .hcopy p{font-size:clamp(17px,1.5vw,20px);max-width:620px}
+.hhero .cta{margin-top:24px}
+.hbrowse{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#2a1a10;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+  .hhero .hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "c"}
+  .hhero .hgrid h1{font-size:clamp(30px,9.4vw,40px);line-height:1.12}
+  .hhero .hl{display:block}
+  .hhero .mwrap{flex-direction:column;gap:0;margin:16px 0 4px}
+  .hhero .mascotbtn{max-width:170px}
+  .hhero .bubble{font-size:15px;padding:10px 14px;margin-bottom:14px;min-height:0}
+  .hhero .bubble::after{display:block}
+  .hhero .cta a{width:100%;justify-content:center;text-align:center}
+  .hbrowse{display:flex;justify-content:center}
+}
+/* What to bake: seasonal picks first, then favourites; a swipe row on phones */
+.bakeband{background:var(--tint);border-top:2.5px solid #2a1a10}
+.bakeband h2{font-size:clamp(28px,3.6vw,40px);margin:0}
+.seasonpill{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 14px;border-radius:999px;background:var(--c);color:#fff6df;border:2px solid #2a1a10;font-weight:800;font-size:14px;text-decoration:none}
+.bakerow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:980px){.bakerow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .bakerow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:16px calc(-1 * max(5vw,16px)) 0;padding:0 max(5vw,16px) 8px;scroll-padding:0 max(5vw,16px)}
+  .bakerow .tile{flex:0 0 68%;scroll-snap-align:start}
+  .bakerow .tile h2{font-size:18px;line-height:1.15}.bakerow .tile p:not(.go),.bakerow .tile .chips{display:none}
+  .bakerow .tile .tx{padding:10px 12px 12px}.bakerow .tile .go{font-size:14px;margin-top:6px !important}
+}
+.howband{padding-top:8px;padding-bottom:8px}.howband .how{margin-top:0}
+.proofteaser .lede2{max-width:720px}
+/* Nav: three links, More, Lab Pro; a menu button on phones and small tablets */
+.nav .more{position:relative;display:inline-flex}
+.nav .morebtn{background:none;border:0;color:#2a1a10;padding:10px 11px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.nav .morebtn:hover{background:#2a1a1014}.nav .morebtn.on{background:#2a1a10;color:var(--by)}
+.nav .morelist{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:10;min-width:200px;flex-direction:column;background:#fff;border:2.5px solid #2a1a10;border-radius:14px;padding:6px;box-shadow:4px 4px 0 #2a1a10}
+.nav .more.show .morelist{display:flex}
+.nav .morelist a{border-radius:10px}
+.menubtn{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:2.5px solid #2a1a10;border-radius:12px;background:#FFF6DF;color:#2a1a10;font-size:20px;font-weight:800;cursor:pointer}
+@media(min-width:901px){.nav nav{margin-left:auto}}
+@media(max-width:900px){
+  .nav .wrap{flex-wrap:nowrap;gap:10px}
+  .brand{margin-right:auto}
+  .menubtn{display:inline-flex}
+  .nav nav{display:none}
+  .nav nav.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--by);border-bottom:2.5px solid #2a1a10;padding:8px max(5vw,16px) 14px;margin:0;gap:2px}
+  .nav nav.open a{padding:12px 10px;font-size:17px;white-space:normal}
+  .nav nav.open .more{display:contents}
+  .nav nav.open .morebtn{display:none}
+  .nav nav.open .morelist{display:contents}
+  .nav nav.open a.pro{align-self:flex-start;margin-top:6px;padding:10px 18px}
+}
+@media(max-width:600px){.nav{position:relative}}
+.nav .acctin{display:none}
+.brand,.navacct{white-space:nowrap}
+@media(max-width:430px){.nav .brand{font-size:19px;gap:8px}.nav .brand svg{width:34px;height:auto}.navacct{padding:0 12px}}
+@media(max-width:360px){.navacct{display:none}.nav nav.open .acctin{display:block}}
