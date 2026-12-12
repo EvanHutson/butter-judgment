@@ -618,3 +618,30 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .shophero .crumbs,.shophero .crumbs a{color:var(--soft)}
 .shophero .holjump a{color:var(--ink);background:var(--card);border-color:var(--line2)}
 .procard .btn,.pronudge .btn{text-decoration:none}
+/* Photo and video verdicts */
+.mfile{display:grid;gap:4px;font-weight:700;font-size:15px}
+.mfile small{font-weight:400;color:var(--soft)}
+.mfile input{font-size:14px;padding:6px 0;border:0;background:none}
+.mfile em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}
+.linkish{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
+.linkish:disabled{opacity:.5;cursor:wait}
+.rmedia{display:grid;gap:6px;margin-top:8px}
+.rmedia img,.rmedia video{display:block;max-width:100%;max-height:340px;border-radius:12px;border:2px solid var(--line2);background:#000}
+.rmedia img{background:none}
+.rmedia .macts{display:flex;gap:16px;flex-wrap:wrap}
+.rmedia .mstat{color:var(--soft);font-size:13px}
+.rmedia .rep{font-weight:400;color:var(--soft);justify-self:start}
+/* Homepage showcase */
+.showband{background:var(--tint)}
+.showcase{position:relative;margin-top:16px}
+.showtrack{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 14px;scrollbar-width:thin}
+.showcard{scroll-snap-align:start;border:2.5px solid var(--line2);border-radius:18px;background:var(--card);box-shadow:5px 5px 0 var(--line2);overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:var(--ink)}
+.showcard .ph{aspect-ratio:4/3;background:#2a1a10;overflow:hidden}
+.showcard .ph img,.showcard .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.showcard .tx{padding:12px 14px;display:grid;gap:4px;align-content:start}
+.showcard .st{color:#c98800;letter-spacing:1px}
+.showcard q{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.showcard small{color:var(--soft)}
+.shownav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.shownav button{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line2);background:var(--card);font-size:18px;cursor:pointer;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.showtrack{scroll-behavior:auto}}

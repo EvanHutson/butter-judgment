@@ -5,11 +5,15 @@ export default function Terms() {
   return (
     <section className="band"><div className="wrap prose">
       <h1>Terms</h1>
-      <p className="fine">Last updated 8 December 2026. By using butterjudgment.com you agree to these terms.</p>
+      <p className="fine">Last updated 12 December 2026. By using butterjudgment.com you agree to these terms.</p>
       <h2>The recipes</h2>
       <p>Butter Judgment provides recipes, baking science and tools for home bakers. Use common sense in the kitchen: hot ovens burn, raw flour and eggs can carry bacteria, and allergen lists are a guide, so always check your labels.</p>
       <h2>Your posts</h2>
       <p>You keep ownership of the verdicts you post and let us display them on the site and in search results. Be honest and kind. We remove spam, abuse and fake reviews, and may remove an account that posts them.</p>
+      <h2 id="photos">Photos and videos</h2>
+      <p>You can add one photo or short video (up to 30 seconds) to each verdict. Only post something you took yourself, of your own bake, and don’t include other people without their OK. No ads, links, logos you don’t own, or anything offensive, unsafe or illegal.</p>
+      <p>You keep ownership. By posting, you let us show it with your verdict and first name on butterjudgment.com, including in the homepage carousel of community bakes. We don’t use it in ads or off the site without asking you first. We remove location and camera details before storing it.</p>
+      <p>Every upload is checked before it’s public, and we can decline or remove any photo or video. If you see one that shouldn’t be there, tap “Report this photo”. You can replace or remove yours at any time from the verdict.</p>
       <h2>Lab Pro</h2>
       <p>Lab Pro is billed monthly or yearly through Stripe and renews automatically until you cancel. New members get a 7-day free trial: cancel before it ends and you won’t be charged. You can cancel online at any time from your account page and keep access until the end of the period you’ve paid for. We don’t give refunds for part-used periods, except where the law requires it. If the price changes, we’ll tell you before your next renewal.</p>
       <h2>Your account</h2>

@@ -5,11 +5,12 @@ export default function Privacy() {
   return (
     <section className="band"><div className="wrap prose">
       <h1>Privacy</h1>
-      <p className="fine">Last updated 8 December 2026. This page explains what Butter Judgment collects when you use butterjudgment.com, why, and the choices you have.</p>
+      <p className="fine">Last updated 12 December 2026. This page explains what Butter Judgment collects when you use butterjudgment.com, why, and the choices you have.</p>
       <h2>What we collect</h2>
       <ul>
         <li><b>Account:</b> your email address (to sign you in), an optional first name and your baking level.</li>
         <li><b>Verdicts:</b> stars, words, first name and recipe setup you post. These are public.</li>
+        <li><b>Photos and videos:</b> if you add one to a verdict, we strip location and camera details from it (photos are re-saved; video metadata is blanked) before storing it. It becomes public only after we check it, and may be shown on our homepage. Removing it, or the verdict, deletes the file.</li>
         <li><b>Newsletter and waitlist:</b> the email and answers you give us.</li>
         <li><b>Ask the Butter Judge:</b> your question is sent to our AI provider (Anthropic) to write the answer. We count how many questions you ask per day; we don’t store the questions.</li>
         <li><b>Payments:</b> handled by Stripe. We never see or store your card number.</li>

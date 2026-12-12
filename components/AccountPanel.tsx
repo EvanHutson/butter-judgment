@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
+import { removeMedia } from '@/lib/upload';
 import { JudgeCard, starStr } from './Reviews';
 import { R } from '@/lib/bj';
 import RecipeBox from './RecipeBox';
@@ -17,7 +18,12 @@ export default function AccountPanel({ email, profile, sub, score, revs, box, lo
   };
   const portal = async () => { const r = await fetch('/api/stripe/portal', { method: 'POST' }); const j = await r.json().catch(() => ({})); if (j.url) window.location.href = j.url; else setBmsg(j.error || 'Billing is unavailable right now.'); };
   const out = async () => { await supabaseBrowser().auth.signOut(); window.location.href = '/'; };
-  const del = async (id: string) => { await supabaseBrowser().from('reviews').delete().eq('id', id); window.location.reload(); };
+  const del = async (id: string) => {
+    // Remove any photo or video first so its file is deleted from storage, not just orphaned.
+    const { data: m } = await supabaseBrowser().from('review_media').select('id').eq('review_id', id).maybeSingle();
+    if (m) await removeMedia(m.id).catch(() => {});
+    await supabaseBrowser().from('reviews').delete().eq('id', id); window.location.reload();
+  };
   return (
     <>
       <div className="ahead">
