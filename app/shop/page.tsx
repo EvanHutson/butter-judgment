@@ -6,7 +6,7 @@ import ShopShelf from '@/components/ShopShelf';
 import { SITE } from '@/lib/site';
 import { Newsletter } from '@/components/HubBits';
 
-const shopMeta = pageMeta('Gift ideas for bakers and our favourite baking tools',
+const shopMeta = pageMeta('Gift ideas for bakers and our favorite baking tools',
   'Holiday gift ideas for bakers, stocking stuffers and the bakeware our recipes are written for: scales, sheet pans, Bundt pans, cutters, thermometers, mixers, knives and oven mitts.', '/shop');
 export const metadata: Metadata = { ...shopMeta, openGraph: { ...shopMeta.openGraph, images: [{ url: '/shop/opengraph-image', width: 1200, height: 630, alt: 'Gift ideas for bakers from Butter Judgment' }] }, twitter: { ...shopMeta.twitter, images: ['/shop/opengraph-image'] } };
 

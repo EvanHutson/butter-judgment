@@ -1,5 +1,5 @@
-/* Darkens a brand colour toward dark brown just enough that cream and butter-yellow text on it
-   reach WCAG AA (4.5:1). Rich colours (chocolate, blueberry) come back unchanged. */
+/* Darkens a brand color toward dark brown just enough that cream and butter-yellow text on it
+   reach WCAG AA (4.5:1). Rich colors (chocolate, blueberry) come back unchanged. */
 const DARK = [0x2a, 0x1a, 0x10];
 const FG = ['#dccab8', '#FFD23F']; // #dccab8: dimmest hero text incl. style subtitles; lighter text passes once it does
 const rgb = (h: string) => [0, 2, 4].map(i => parseInt(h.replace('#', '').slice(i, i + 2), 16));

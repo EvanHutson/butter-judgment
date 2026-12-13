@@ -13,11 +13,11 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
 2. **Method.** Read every step in every style. Order, temperatures, times, pan prep and
    mixing method must match how the bake really works.
 3. **Doneness.** Every bake step gives a cue a beginner can see (golden, toothpick clean,
-   centre wobbles like jelly, hollow when tapped). Custards, cheesecakes, pies with egg
+   center wobbles like jelly, hollow when tapped). Custards, cheesecakes, pies with egg
    fillings, quiche, enriched breads and cinnamon rolls also give an internal temperature
-   in °F and °C ("about 175°F (80°C) in the middle"). Quiche and savoury egg dishes reach
-   160°F (71°C), the USDA egg temperature. A soft-centred custard pulled lower (Basque
-   cheesecake) must say so and recommend pasteurised eggs for vulnerable eaters.
+   in °F and °C ("about 175°F (80°C) in the middle"). Quiche and savory egg dishes reach
+   160°F (71°C), the USDA egg temperature. A soft-centered custard pulled lower (Basque
+   cheesecake) must say so and recommend pasteurized eggs for vulnerable eaters.
    Every °F in a step is followed by °C.
 4. **Allergens.** Tag each new ingredient in `ING[k].al` (wheat, milk, eggs, peanuts,
    tree nuts, sesame, soy, fish), or add it to `ALLERGEN_FREE` in the registry after
@@ -41,7 +41,7 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
 - **Crust**: blends never change crust amounts beyond what the styles themselves use.
 - **Temperatures and times**: oven 250–550°F, kitchen choices move times by at most
   ×0.75–1.4, every °F has a matching °C, a doneness cue in each bake step, internal
-  temperatures where required (custard ≥150°F unless the pasteurised-egg note is there,
+  temperatures where required (custard ≥150°F unless the pasteurized-egg note is there,
   quiche ≥160°F).
 - **Sizes**: counts scale linearly, the size dial only grows, pans scale by area, pan
   bake times stay sensible, the batch picture never breaks.

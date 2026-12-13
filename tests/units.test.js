@@ -35,7 +35,7 @@ describe('Metric grams', () => {
   it('converts readings exactly and oven changes as differences', () => {
     expect(metricTemps('Heat the oven to 350°F (175°C).')).toBe('Heat the oven to 175°C (350°F).');
     expect(metricTemps('Bake 425°F → 375°F (220 → 190°C)')).toBe('Bake 220 → 190°C (425°F → 375°F)');
-    expect(metricTemps('until 165°F in the centre')).toBe('until 74°C (165°F) in the centre');
+    expect(metricTemps('until 165°F in the center')).toBe('until 74°C (165°F) in the center');
     expect(metricTemps('about 200–205°F inside')).toBe('about 93–96°C (200–205°F) inside');
     expect(metricTemps('lower the oven by 25°F.')).toBe('lower the oven by 15°C (25°F).');
     expect(metricTemps('Turn the oven down by 75°F (about 40°C)')).toBe('Turn the oven down by about 40°C (75°F)');

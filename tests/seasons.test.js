@@ -5,7 +5,7 @@ import { R } from '../lib/data.js';
 
 const valid = p => R[p.id] && R[p.id].styles[p.style] && (!p.mix || R[p.id].mix[p.mix]);
 describe('seasonal features', () => {
-  it('every pick points at a real recipe, style and flavour', () => {
+  it('every pick points at a real recipe, style and flavor', () => {
     for (const s of SEASONS) for (const p of s.picks) expect(valid(p), `${s.k}: ${p.id}/${p.style}/${p.mix}`).toBeTruthy();
     for (const p of [...HOLIDAY, ...SECTIONS.flatMap(x => x.picks)]) expect(valid(p), p.name).toBeTruthy();
   });

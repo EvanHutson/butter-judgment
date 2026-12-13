@@ -30,7 +30,7 @@ export const SEASONS: Season[] = [
       { id: 'chocolate-cake', style: 'fudgy', name: 'Fudgy chocolate cake', why: 'Rich and dark. Bake it in two 6 in rounds for a little layer cake.', chips: ['Small pan option'] },
       { id: 'sugar-cookies', style: 'cutout', mix: 'sprinkles', name: 'Heart sugar cookies', why: 'Crisp edges that hold the shape, made for icing.', chips: ['Keeps 2 weeks'] },
       { id: 'cheesecake', style: 'creamy', mix: 'choc', name: 'Chocolate swirl cheesecake', why: 'Silky and rich. Make it a day ahead and the night is easy.', chips: ['Make a day ahead'] },
-      { id: 'cupcakes', style: 'moist', mix: 'choc', name: 'Chocolate cupcakes', why: 'Moist and deeply chocolatey. Make 6 for a cosy night in.', chips: ['Scale to 6'] },
+      { id: 'cupcakes', style: 'moist', mix: 'choc', name: 'Chocolate cupcakes', why: 'Moist and deeply chocolatey. Make 6 for a cozy night in.', chips: ['Scale to 6'] },
       { id: 'croissants', style: 'classic', mix: 'choc', name: 'Pain au chocolat in bed', why: 'Breakfast in bed, but make it a weekend project.', chips: ['Start 2 days ahead'] },
     ] },
   { k: 'spring', from: [2, 22], emoji: '🌷', label: 'Spring & Easter baking', color: '#3f7a4a', href: '/seasonal/spring', cta: 'Bake for spring',
@@ -81,7 +81,7 @@ export const SEASONS: Season[] = [
       { id: 'sandwich-bread', style: 'white', name: 'Soft sandwich bread', why: 'The lunchbox loaf, with no mystery ingredients.', chips: ['Freezes well'] },
     ] },
   { k: 'fall', from: [9, 15], emoji: '🍂', label: 'Fall baking', color: '#9a4a1c', href: '/seasonal/fall', cta: 'Bake for fall',
-    title: 'Fall baking', d: 'Pumpkin, spice and warm kitchens. The cosy season starts here.',
+    title: 'Fall baking', d: 'Pumpkin, spice and warm kitchens. The cozy season starts here.',
     picks: [
       { id: 'apple-crisp', style: 'classic', name: 'Apple crisp', why: 'Spiced apples under a crunchy oat topping. Pie without the stress.', chips: ['Beginner friendly'], tag: 'New' },
       { id: 'apple-pie', style: 'classic', name: 'Apple pie', why: 'Flaky double crust and juicy apples. Bake until it bubbles.', chips: ['Make a day ahead'], tag: 'New' },

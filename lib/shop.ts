@@ -1,4 +1,4 @@
-// The gear catalog: our favourite kitchen tools, each with a named pick and an Amazon search link.
+// The gear catalog: our favorite kitchen tools, each with a named pick and an Amazon search link.
 // Links are searches for the named product (no prices: Amazon only allows live prices through its API).
 import { AMAZON_TAG } from './aff';
 
@@ -35,13 +35,13 @@ export const P: Product[] = [
   { id: 'oventhermo', name: 'Oven thermometer', pick: 'Rubbermaid stainless oven thermometer', q: 'Rubbermaid stainless steel oven thermometer', icon: 'oventhermo', cats: ['tools', 'stuffers'], tier: 'stuffer', why: 'Most ovens run 15–25°F off. This tells you by how much.', recipes: ['chocolate-chip-cookies', 'cheesecake'] },
   { id: 'probe', name: 'Instant-read thermometer', pick: 'ThermoWorks ThermoPop 2', q: 'ThermoWorks ThermoPop 2 instant read thermometer', icon: 'probe', cats: ['tools', 'gifts'], tier: 'gift', why: 'Know exactly when bread, pie custard or caramel is done.', recipes: ['pumpkin-pie', 'pecan-pie', 'sandwich-bread', 'monkey-bread'] },
   // Bakeware
-  { id: 'sheet', name: 'Aluminium half sheet pan', pick: 'Nordic Ware Naturals half sheet', q: 'Nordic Ware Naturals aluminum half sheet pan', icon: 'sheet', cats: ['bakeware'], why: 'Light-coloured, heavy and flat. The pan every cookie recipe here is written for.', recipes: ['chocolate-chip-cookies', 'gingerbread', 'shortbread'] },
+  { id: 'sheet', name: 'Aluminum half sheet pan', pick: 'Nordic Ware Naturals half sheet', q: 'Nordic Ware Naturals aluminum half sheet pan', icon: 'sheet', cats: ['bakeware'], why: 'Light-colored, heavy and flat. The pan every cookie recipe here is written for.', recipes: ['chocolate-chip-cookies', 'gingerbread', 'shortbread'] },
   { id: 'mat', name: 'Silicone baking mat', pick: 'Silpat half-sheet baking mat', q: 'Silpat half sheet silicone baking mat', icon: 'mat', cats: ['bakeware', 'stuffers'], tier: 'stuffer', why: 'Non-stick, reusable and gives cookies even bottoms.', recipes: ['gingerbread', 'peanut-butter-blossoms'] },
   { id: 'parchment', name: 'Pre-cut parchment sheets', pick: 'Half-sheet parchment sheets', q: 'pre cut parchment paper sheets half sheet', icon: 'parchment', cats: ['bakeware'], why: 'Flat sheets that don\'t curl. Line, bake, toss.', recipes: ['brownies', 'blondies', 'yule-log'] },
   { id: 'rack', name: 'Wire cooling rack', pick: 'Checkered Chef cooling rack', q: 'Checkered Chef cooling rack', icon: 'rack', cats: ['bakeware'], why: 'Air underneath stops soggy bottoms. Fits inside a half sheet.', recipes: ['sandwich-bread', 'muffins'] },
   { id: 'pieplate', name: 'Glass pie plate', pick: 'Pyrex 9-inch glass pie plate', q: 'Pyrex 9 inch glass pie plate', icon: 'pieplate', cats: ['bakeware', 'holiday'], why: 'See the bottom crust brown, so you know when it\'s done.', recipes: ['pecan-pie', 'pumpkin-pie', 'pie'] },
   { id: 'pieweights', name: 'Ceramic pie weights', pick: 'Mrs. Anderson\'s ceramic pie weights', q: 'Mrs Anderson ceramic pie weights', icon: 'weights', cats: ['bakeware', 'stuffers'], tier: 'stuffer', why: 'Blind-bake a crust that stays flat. Dried beans work too.', recipes: ['pumpkin-pie', 'pie'] },
-  { id: 'bundt', name: 'Bundt pan', pick: 'Nordic Ware Anniversary Bundt pan', q: 'Nordic Ware Anniversary Bundt pan', icon: 'bundt', cats: ['bakeware', 'holiday', 'gifts'], tier: 'gift', why: 'The classic cast-aluminium Bundt. Heavy, even and releases cleanly.', recipes: ['monkey-bread'] },
+  { id: 'bundt', name: 'Bundt pan', pick: 'Nordic Ware Anniversary Bundt pan', q: 'Nordic Ware Anniversary Bundt pan', icon: 'bundt', cats: ['bakeware', 'holiday', 'gifts'], tier: 'gift', why: 'The classic cast-aluminum Bundt. Heavy, even and releases cleanly.', recipes: ['monkey-bread'] },
   { id: 'loaf', name: 'Metal loaf pan', pick: 'USA Pan 1 lb loaf pan', q: 'USA Pan loaf pan 1 lb', icon: 'loaf', cats: ['bakeware'], why: 'Bakes quick breads evenly, with a crust that releases.', recipes: ['banana', 'pumpkin-bread', 'cranberry-orange-bread', 'sandwich-bread'] },
   { id: 'miniloaf', name: 'Mini loaf pan', pick: 'USA Pan 4-well mini loaf pan', q: 'USA Pan mini loaf pan 4 well', icon: 'miniloaf', cats: ['bakeware', 'holiday'], why: 'Four gift-sized loaves from one batch.', recipes: ['cranberry-orange-bread', 'banana', 'pumpkin-bread'] },
   { id: 'pan913', name: '9×13 metal pan', pick: 'USA Pan 9×13 cake pan', q: 'USA Pan 9x13 cake pan', icon: 'pan913', cats: ['bakeware'], why: 'Straight sides, crisp corners. Rolls, bars and sheet cakes.', recipes: ['cinnamon-rolls', 'blondies', 'focaccia'] },
@@ -53,7 +53,7 @@ export const P: Product[] = [
   { id: 'skillet', name: 'Cast-iron skillet', pick: 'Lodge 10.25-inch cast-iron skillet', q: 'Lodge 10.25 inch cast iron skillet', icon: 'skillet', cats: ['bakeware', 'gifts'], tier: 'gift', why: 'Crisp-edged cornbread, cookies and pan pizza. Lasts forever.', recipes: ['cornbread', 'pizza-dough'] },
   { id: 'dutch', name: 'Enamelled Dutch oven', pick: 'Lodge 6-quart enamelled Dutch oven', q: 'Lodge 6 quart enameled cast iron dutch oven', icon: 'dutch', cats: ['bakeware', 'gifts'], tier: 'gift', why: 'For bagel boiling, bread and every winter stew.', recipes: ['bagels'] },
   { id: 'steel', name: 'Pizza steel', pick: 'Baking Steel original', q: 'Baking Steel original pizza steel', icon: 'steel', cats: ['bakeware', 'gifts'], tier: 'gift', why: 'Stores and conducts more heat than a stone, for a crisp, blistered crust.', recipes: ['pizza-dough'] },
-  { id: 'peel', name: 'Pizza peel', pick: 'Aluminium pizza peel', q: 'aluminum pizza peel 14 inch', icon: 'peel', cats: ['tools'], why: 'Slide pizza onto a hot steel in one confident move.', recipes: ['pizza-dough'] },
+  { id: 'peel', name: 'Pizza peel', pick: 'Aluminum pizza peel', q: 'aluminum pizza peel 14 inch', icon: 'peel', cats: ['tools'], why: 'Slide pizza onto a hot steel in one confident move.', recipes: ['pizza-dough'] },
   { id: 'pizzawheel', name: 'Pizza wheel', pick: 'OXO Good Grips pizza wheel', q: 'OXO Good Grips pizza wheel', icon: 'pizzawheel', cats: ['tools'], why: 'Clean slices without dragging the cheese.', recipes: ['pizza-dough'] },
   // Knives and comfort
   { id: 'chef', name: 'Chef\'s knife', pick: 'Victorinox Fibrox Pro 8-inch chef\'s knife', q: 'Victorinox Fibrox Pro 8 inch chef knife', icon: 'knife', cats: ['knives', 'gifts'], tier: 'gift', why: 'The best-value knife there is. Sharp, light and comfortable.', recipes: ['brownies', 'cinnamon-rolls'] },
@@ -72,7 +72,7 @@ export const P: Product[] = [
   { id: 'griddle', name: 'Electric griddle', pick: 'Presto electric griddle', q: 'Presto electric griddle', icon: 'griddle', cats: ['appliances'], why: 'Pancakes for a crowd, all at once, at one even heat.', recipes: ['pancakes'] },
   // Gifting
   { id: 'tins', name: 'Holiday cookie tins', pick: 'Holiday cookie tins with lids', q: 'holiday cookie tins with lids', icon: 'tin', cats: ['holiday', 'stuffers'], tier: 'stuffer', why: 'Keep cookies fresh and make any batch look like a gift.', recipes: ['shortbread', 'gingerbread'] },
-  { id: 'boxes', name: 'Window bakery boxes', pick: 'Bakery boxes with windows', q: 'bakery boxes with window', icon: 'box', cats: ['holiday', 'stuffers'], tier: 'stuffer', why: 'For mini loaves, cookie swaps and neighbour drop-offs.', recipes: ['cranberry-orange-bread', 'peanut-butter-blossoms'] },
+  { id: 'boxes', name: 'Window bakery boxes', pick: 'Bakery boxes with windows', q: 'bakery boxes with window', icon: 'box', cats: ['holiday', 'stuffers'], tier: 'stuffer', why: 'For mini loaves, cookie swaps and neighbor drop-offs.', recipes: ['cranberry-orange-bread', 'peanut-butter-blossoms'] },
 ];
 
 export const byId = Object.fromEntries(P.map(p => [p.id, p])) as Record<string, Product>;

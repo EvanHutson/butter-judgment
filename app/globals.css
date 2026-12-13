@@ -3,7 +3,7 @@
 /* VOICE: witty, warm, a little cheeky: every step comes with the reason behind it ("the verdict").
    IDEA: flat 2D cartoon kitchen. A judging butter-stick mascot; each recipe is a bench with dials.
    PICTURE: flat, ink-outlined illustrations of each bake that change with texture, size, mix-ins and swaps.
-   COLOUR and TYPE: butter yellow + ink outlines + hard sticker shadows on white; each bake keeps a deep hero colour; Fredoka + Nunito Sans.
+   COLOR and TYPE: butter yellow + ink outlines + hard sticker shadows on white; each bake keeps a deep hero color; Fredoka + Nunito Sans.
    LAYOUT: sticky nav, hub of four lab tiles + Science 101 + swap guide; recipe = configurator, card, swap station, science, compare. */
 :root{color-scheme:light dark;--line2:light-dark(#2a1a10,#f5ebe1);--by:#FFD23F;--bg:light-dark(#ffffff,#160f0b);--ink:light-dark(#2a1a10,#f5ebe1);--soft:light-dark(#6d5646,#c9b6a6);--card:light-dark(#ffffff,#21170f);--line:light-dark(#eadfd4,#3a2a1f);--hero:#3b2317;--butter:#FFD23F;--bInk:#3b2317;--tint:light-dark(#fdf3dc,#2b2012)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -475,7 +475,7 @@ i.lock{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.05em;tex
 @media print{.sharebar{display:none!important}}
 
 /* ---- Pre-launch audit fixes (Dec 2026) ---- */
-/* Card text sits on a darkened shade of the card colour so cream and yellow text pass 4.5:1 */
+/* Card text sits on a darkened shade of the card color so cream and yellow text pass 4.5:1 */
 .tile .tx{background:var(--cd,var(--c));flex:1}
 /* Level buttons never push the page wider than a 320px phone */
 .lvlseg{max-width:100%}
@@ -551,7 +551,7 @@ i.lock{font-size:12px}.badge{font-size:12px}.oven .t small{font-size:12px}
 .holsec{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.holsec h2{font-size:clamp(28px,3.6vw,40px);margin:0}.holsec p{margin:4px 0 0;opacity:.85}
 .holplan.five{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.holplan.five{grid-template-columns:minmax(0,1fr)}}
 /* Seasonal feature (homepage) and /seasonal pages */
-/* Fixed cream background, so the text colour is fixed too (dark mode would otherwise turn it near-white). */
+/* Fixed cream background, so the text color is fixed too (dark mode would otherwise turn it near-white). */
 .seasonband{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,#fff8ea),#fff8ea);color:#2a1a10}
 .seasonband .eyebrow{display:inline-block;background:var(--c);color:#fff6df;border:2px solid #2a1a10;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
 .seasonband h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0}
@@ -698,7 +698,7 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
   .hhero .cta a{width:100%;justify-content:center;text-align:center}
   .hbrowse{display:flex;justify-content:center}
 }
-/* What to bake: seasonal picks first, then favourites; a swipe row on phones */
+/* What to bake: seasonal picks first, then favorites; a swipe row on phones */
 .bakeband{background:var(--tint);border-top:2.5px solid #2a1a10}
 .bakeband h2{font-size:clamp(28px,3.6vw,40px);margin:0}
 .seasonpill{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 14px;border-radius:999px;background:var(--c);color:#fff6df;border:2px solid #2a1a10;font-weight:800;font-size:14px;text-decoration:none}

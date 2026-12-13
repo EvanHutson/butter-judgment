@@ -114,7 +114,7 @@ describe('proportions stay inside the rules for each kind of bake', () => {
 
 /* ---------- 3. Temperatures, times and doneness ---------- */
 const DONE = /gold|brown|toothpick|skewer|spring|set\b|wobble|jiggle|°F|crisp|bubbl|puff|firm|dry|cooked through|crack|tender|mahogany|clean/i;
-const INTERNAL = /\d+°F \(\d+°C\) (?:in the (?:middle|centre)|inside)|(?:about|reads) \d+°F \(\d+°C\)/;
+const INTERNAL = /\d+°F \(\d+°C\) (?:in the (?:middle|center)|inside)|(?:about|reads) \d+°F \(\d+°C\)/;
 describe('temperatures, times and doneness cues', () => {
   for (const id of IDS) it(id, () => {
     const bad = [], A = AUDIT[id];
@@ -135,10 +135,10 @@ describe('temperatures, times and doneness cues', () => {
         }
         if (!DONE.test(st.filter(x => /bake|cook|fry|flip|pour|top and bake|butter the pan|hot, then lower/i.test(x[0]) || /bake \d|min, until|minutes?, until/i.test(x[1])).map(x => x[1]).join(' '))) bad.push(`${tag}: no doneness cue in the bake step`);
         if (needInternal && !INTERNAL.test(t)) bad.push(`${tag}: bake step needs an internal temperature in °F and °C`);
-        const tz = t.match(/(\d+)°F \(\d+°C\) in the (?:middle|centre)/);
-        // a deliberately soft custard (Basque) may pull lower only if the step warns to use pasteurised eggs
-        if (kind === 'custard' && tz && +tz[1] < 150 && !/pasteuri[sz]ed eggs/.test(st.map(x => x[1] + ' ' + (x[2] || '')).join(' '))) bad.push(`${tag}: custard pulled below 150°F without a pasteurised-egg note`);
-        if (/quiche/.test(id) && tz && +tz[1] < 160) bad.push(`${tag}: savoury egg custard must reach 160°F (USDA)`);
+        const tz = t.match(/(\d+)°F \(\d+°C\) in the (?:middle|center)/);
+        // a deliberately soft custard (Basque) may pull lower only if the step warns to use pasteurized eggs
+        if (kind === 'custard' && tz && +tz[1] < 150 && !/pasteuri[sz]ed eggs/.test(st.map(x => x[1] + ' ' + (x[2] || '')).join(' '))) bad.push(`${tag}: custard pulled below 150°F without a pasteurized-egg note`);
+        if (/quiche/.test(id) && tz && +tz[1] < 160) bad.push(`${tag}: savory egg custard must reach 160°F (USDA)`);
       }
     }
     expect([...new Set(bad)].slice(0, 8)).toEqual([]);
