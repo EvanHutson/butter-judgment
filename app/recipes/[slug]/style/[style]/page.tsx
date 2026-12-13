@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { R, buildCtx, calc, lines, setUnits, normalize, tempTxt } from '@/lib/bj';
+import { R, buildCtx, calc, lines, setUnits, normalize, tempTxt, fmtMin } from '@/lib/bj';
 import { stylePages, styleTitle } from '@/lib/seo';
 import { styleArt } from '@/lib/art';
 import { pageMeta } from '@/lib/meta';
@@ -34,7 +34,7 @@ export default async function StylePage({ params }: { params: Promise<{ slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a> / <a href={`/recipes/${slug}`}>{r.n}</a> / <span>{st.t}</span></div>
       <div className="seohead"><div><h1>{title}</h1><p className="lede2">{st.sub}. {st.d}.</p>
-        <p className="seometa"><span>{c.pieces} {r.unit}</span><span>{tempTxt(c.temp)}</span><span>Bake {c.b0}–{c.b1} min</span><span>{Math.round(c.total)} min total</span></p>
+        <p className="seometa"><span>{c.pieces} {r.unit}</span><span>{tempTxt(c.temp)}</span><span>Bake {c.b0}–{c.b1} min</span><span>{fmtMin(Math.round(c.total))} total</span></p>
         <a className="cta1" href={lab}>Tune this recipe in the lab →</a></div>
         <svg viewBox="0 0 400 400" width="220" height="220" aria-hidden="true" dangerouslySetInnerHTML={{ __html: styleArt(slug, style) }} /></div>
       <h2 style={{ marginTop: 26 }}>What makes them {st.t.toLowerCase()}</h2>

@@ -22,6 +22,8 @@ export default function KitchenMode({ title, steps, ingredients, onClose }: { ti
     window.addEventListener('keydown', key);
     return () => { document.removeEventListener('visibilitychange', vis); window.removeEventListener('keydown', key); document.body.style.overflow = ''; try { lock.current?.release(); } catch { } };
   }, [onClose, steps.length]);
+  // A new step always starts with no timer running, whether you tapped Next/Back or used the arrow keys.
+  useEffect(() => { setLeft(null); setRun(false); }, [i]);
   useEffect(() => {
     if (!run || left === null) return;
     if (left <= 0) { setRun(false); try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); o.start(); g.gain.setValueAtTime(.3, a.currentTime); o.stop(a.currentTime + 1.2); } catch { } return; }

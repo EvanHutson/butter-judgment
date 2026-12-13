@@ -16,9 +16,13 @@ export default function ProPanel({ live }: { live: boolean }) {
   const checkout = async () => {
     if (!user) { window.location.href = '/login?next=/pro'; return; }
     setBusy(true); setMsg('');
-    const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan: bill }) });
-    const j = await res.json().catch(() => ({}));
-    if (j.url) window.location.href = j.url; else { setMsg(j.error || 'Checkout is unavailable right now.'); setBusy(false); }
+    try {
+      const res = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan: bill }) });
+      const j = await res.json().catch(() => ({}));
+      if (j.url) { window.location.href = j.url; return; }
+      setMsg(j.error || 'Checkout is unavailable right now.');
+    } catch { setMsg('Checkout is unavailable right now. Check your connection and try again.'); }
+    setBusy(false);
   };
   const join = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +44,7 @@ export default function ProPanel({ live }: { live: boolean }) {
         <h2>{done ? 'You’re on the list' : 'Join the waitlist'}</h2>
         <label>Email<input type="email" value={em} onChange={e => setEm(e.target.value)} placeholder="you@example.com" autoComplete="email" /></label>
         <label>I bake like a<select value={lvl || prefs.level} onChange={e => setLvl(e.target.value)}><option value="beginner">Beginner</option><option value="comfortable">Comfortable baker</option><option value="confident">Confident baker</option></select></label>
-        <label>Favourite thing to bake<select value={bake} onChange={e => setBake(e.target.value)}>{['Cookies', 'Brownies', 'Muffins', 'Biscuits', 'Pancakes', 'Banana bread', 'Scones', 'Pie', 'Bread', 'Cakes', 'Something else'].map(x => <option key={x}>{x}</option>)}</select></label>
+        <label>Favorite thing to bake<select value={bake} onChange={e => setBake(e.target.value)}>{['Cookies', 'Brownies', 'Muffins', 'Biscuits', 'Pancakes', 'Banana bread', 'Scones', 'Pie', 'Bread', 'Cakes', 'Something else'].map(x => <option key={x}>{x}</option>)}</select></label>
         <fieldset><legend>What would you use most?</legend><div className="checks">{WANTS.map(([k, l]) => <label key={k}><input type="checkbox" checked={wants.includes(k)} onChange={e => setWants(w => e.target.checked ? [...w, k] : w.filter(x => x !== k))} />{l}</label>)}</div></fieldset>
         <label className="one"><input type="checkbox" checked={ai} onChange={e => setAi(e.target.checked)} />Also tell me when Butter Judgment works inside AI assistants like Claude</label>
         <button type="submit">Join the waitlist</button>

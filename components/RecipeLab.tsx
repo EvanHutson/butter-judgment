@@ -82,6 +82,9 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const L = useMemo(() => { setUnits(prefs.units, noScale); return lines(c); }, [c, prefs.units, noScale]);
   const ctx = buildCtx(id, c, prefs.units);
   const act = activeSwaps(c);
+  /* The swaps panel opens itself when a swap, diet or Pro note is showing, but never snaps shut on its own (clearing your last swap used to close it). */
+  const [swOpen, setSwOpen] = useState(false), swWant = act.length > 0 || !!s.ls || !!gate;
+  useEffect(() => { if (swWant) setSwOpen(true); }, [swWant]);
   const MT = (t: any) => prefs.units === 'metric' ? metricTemps(t) : t;
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y: string, i: number) => i < 3 ? MT(y) : y));
   const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
@@ -219,7 +222,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               {gearG.map((g: any) => <div key={g.k} className="kitrow"><span className="kitl">{g.l}</span><Seg label={g.l} value={gearVal(g)} onPick={k => pickGear(g.k, k)} opts={g.opts.map((o: any) => [o.k, <>{o.l}{o.rec && <small>Recommended</small>}</>])} /></div>)}
               {c.gear.changed && <p className="kitsum">Adjusted for your kitchen: <b>{tempShort(c.temp)}</b>, {bake}. <a href="#recipe">See the changes in the method ↓</a></p>}
             </details>
-            <details className="fold" open={act.length > 0 || !!s.ls || !!gate || undefined}><summary><span>Swaps and diet versions<span className="fsum">{act.length ? act.map(([gk, o]: any) => `${GLABEL[gk]} → ${o.l}`).join(' · ') : 'Out of something? Swap it here.'}{s.ls ? ' · 25% less sugar' : ''}</span></span><span className="fchg">{act.length ? 'Edit' : 'Open'}</span></summary>
+            <details className="fold" open={swOpen} onToggle={e => setSwOpen(e.currentTarget.open)}><summary><span>Swaps and diet versions<span className="fsum">{act.length ? act.map(([gk, o]: any) => `${GLABEL[gk]} → ${o.l}`).join(' · ') : 'Out of something? Swap it here.'}{s.ls ? ' · 25% less sugar' : ''}</span></span><span className="fchg">{act.length ? 'Edit' : 'Open'}</span></summary>
               {pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).length > 0 && <div className="pantry"><b>Pantry mode:</b>{pantryFor(c).filter((gk: string) => !(r.lock || []).includes(gk)).map((gk: string) => <button key={gk} aria-pressed={!!swapFor(gk, c)} onClick={() => trySw(gk, swapFor(gk, c) ? '' : PANTRY[gk][1](st))}>{PANTRY[gk][0]}</button>)}</div>}
               <div className="swl">{Object.keys(SW).filter(gk => groupPresent(gk, c) && !(r.lock || []).includes(gk)).map(gk => {
                 const opts = SW[gk].filter((o: any) => (!o.ok || o.ok(st)) && !(r.nosw || []).includes(o.id)), so = swapFor(gk, c);
@@ -330,7 +333,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               return <li key={j}><span className="t">{lab}{inside && <small>{inside}</small>}</span><div><h3>{MT(h)}</h3><p>{MT(p)}</p></div></li>; })}</ol>
               : <ol className="oven">{OVEN.map((o: any) => <li key={o.k}><span className="t">{o.t}<small>{o.c}</small></span><div><h3>{o.h}</h3><p>{MT(r.oven[o.k])}</p></div></li>)}</ol>}</div>
           <div><h2>Recommended gear</h2><p className="lede2">What we use for this one. Don’t have it? Set <a href="#rtop">Your kitchen</a> at the top and the recipe adjusts.</p><div className="hw gearlist">{r.hw.map((x: string[]) => { const g = gearFor(x[0]); return g ? <GearCard key={x[0]} p={g} place="recipe_gear" note={x[0]} why={x[1]} compact recipe={id} /> : <div key={x[0]} className="hwplain"><b>{x[0]}</b><p>{x[1]}</p></div>; })}</div>
-            <a className="shoplink" href="/shop">🎁 See all our favourite gear and gift ideas →</a>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
+            <a className="shoplink" href="/shop">🎁 See all our favorite gear and gift ideas →</a>{AMAZON_TAG && <p className="fine affnote2">{AFF_NOTE}</p>}
             <h2 style={{ marginTop: 32 }}>The verdict</h2><div className="myth"><q>{r.myth[0]}</q><span className="v">{MT(r.myth[1])}</span><p>{MT(r.myth[2])}</p></div></div>
         </div>
       </div></section>

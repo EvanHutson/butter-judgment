@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { R, buildCtx, calc, lines, setUnits, normalize, tempTxt, allergens } from '@/lib/bj';
+import { R, buildCtx, calc, lines, setUnits, normalize, tempTxt, allergens, fmtMin } from '@/lib/bj';
 import { CC, CC_BY_SLUG, CC_GROUPS, CC_NOTE, ccSetup } from '@/lib/copycat';
 import { ccArt } from '@/lib/art';
 import { pageMeta } from '@/lib/meta';
@@ -40,7 +40,7 @@ export default async function CopycatPage({ params }: { params: Promise<{ slug: 
       <div className="seohead"><div>
         <p className="cckick">Copycat recipe · Inspired by {C.by}</p>
         <h1>{C.name}</h1><p className="lede2">{C.blurb}</p>
-        <p className="seometa"><span>{c.pieces} {r.unit}</span><span>{tempTxt(c.temp)}</span><span>Bake {c.b0}–{c.b1} min</span><span>{Math.round(c.total)} min total</span><span className="ccnew">New: test bake pending</span></p>
+        <p className="seometa"><span>{c.pieces} {r.unit}</span><span>{tempTxt(c.temp)}</span><span>Bake {c.b0}–{c.b1} min</span><span>{fmtMin(Math.round(c.total))} total</span><span className="ccnew">New: test bake pending</span></p>
         <a className="cta1" href={lab}>Open it in the lab →</a></div>
         <svg viewBox="0 0 400 400" width="220" height="220" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ccArt(key) }} /></div>
       <h2 style={{ marginTop: 26 }}>What makes it taste like theirs</h2>
