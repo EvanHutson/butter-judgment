@@ -138,3 +138,29 @@ Object.assign(AUDIT, {
   'sticky-buns': r2('yeast', ['tw_temps'], { internal: true }),
 });
 ALLERGEN_FREE.push('poppy', 'swsugar', 'swcin', 'swbrown', 'bkchoc', 'bkpsugar', 'bkcocoa', 'bksyrup', 'sthoney', 'stbrown');
+Object.assign(AUDIT, {
+  'thumbprint-cookies': r2('cookie'),
+  'coconut-macaroons': r2('assembled'),
+  'snowball-cookies': r2('cookie'),
+  'raspberry-crumb-bars': r2('cookie'),
+  'spritz-cookies': r2('cookie'),
+  'monster-cookies': r2('assembled'),
+  'lava-cakes': r2('assembled', ['usda_temps']),
+  madeleines: r2('cake'),
+  'strawberry-shortcake': r2('quickbread'),
+});
+ALLERGEN_FREE.push('jam', 'rjam', 'dchoc', 'rcocoa', 'strawb', 'ssugar');
+Object.assign(AUDIT, {
+  popovers: r2('batter', ['tw_temps']),
+  'bran-muffins': r2('quickbread', ['tw_temps']),
+  'lemon-poppy-seed-muffins': r2('quickbread', ['tw_temps']),
+  'double-chocolate-muffins': r2('quickbread', ['tw_temps']),
+  'baked-donuts': r2('quickbread'),
+  'sheet-pan-pancakes': r2('batter'),
+  'french-toast-casserole': r2('custard', ['usda_temps']),
+  'breakfast-strata': r2('savory', ['usda_temps']),
+  'cheese-danish': r2('assembled'),
+  'egg-bites': r2('savory', ['usda_temps']),
+  'breakfast-cookies': r2('assembled'),
+});
+ALLERGEN_FREE.push('pseed', 'sausage', 'dmustard', 'dsugar', 'dcin');
