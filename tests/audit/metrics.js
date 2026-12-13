@@ -5,7 +5,7 @@ import { CC, ccFor, ccStyle } from '../../lib/copycat.js';
 
 // Grain = everything that does flour's job, plus oats, cornmeal and rice flour (oatmeal cookies, cornbread, shortbread).
 const GRAIN = { oats: 1, cornmeal: 1, rice: 1 };
-const FRUIT = ['apples', 'mberries', 'berries', 'fcran'];
+const FRUIT = ['apples', 'mberries', 'berries', 'fcran', 'cherries', 'peaches'];
 
 /* Grams by job for one ingredient map (preset or blend), main part only, toppings left out. */
 export function roles(id, ing, allParts = false) {

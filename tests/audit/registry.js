@@ -96,3 +96,33 @@ export const CC_AUDIT = Object.fromEntries(['levain-walnut', 'crumbl-chocolate-c
   'auntie-annes-pretzels', 'cinnabon-rolls', 'pizza-hut-pan', 'starbucks-lemon-loaf', 'starbucks-banana-nut', 'starbucks-pumpkin-bread',
   'starbucks-pumpkin-muffins', 'costco-blueberry-muffins', 'magnolia-cupcakes', 'starbucks-coffee-cake', 'starbucks-vanilla-scones',
   'cheesecake-factory-original', 'costco-pumpkin-pie', 'costco-blueberry-cheesecake-croissants'].map(k => [k, { reviewed: D, baked: false }]));
+
+/* 100-recipe expansion (lib/data-100.js), audited 2026-12-13. */
+const D2 = '2026-12-13';
+const r2 = (kind, extra = [], more = {}) => ({ kind, reviewed: D2, sources: [...base, ...extra], baked: false, ...more });
+Object.assign(AUDIT, {
+  'zucchini-bread': r2('quickbread', ['tw_temps', 'https://www.kingarthurbaking.com/recipes/zucchini-bread-recipe']),
+  'beer-bread': r2('quickbread', ['tw_temps']),
+  'irish-soda-bread': r2('quickbread', ['tw_temps']),
+  'magic-bars': r2('assembled'),
+  'red-velvet-cake': r2('cake', ['tw_temps']),
+  'olive-oil-cake': r2('cake', ['tw_temps']),
+  'key-lime-pie': r2('custard', ['usda_temps', 'atk_done']),
+  'cherry-pie': r2('fruit', ['atk_done']),
+  'baked-oatmeal': r2('batter'),
+  'no-knead-bread': r2('yeast', ['tw_temps'], { internal: true }),
+});
+ALLERGEN_FREE.push('zucchini', 'caraway', 'redcolor', 'kljuice', 'limezest', 'cherries', 'dapple', 'lattice');
+Object.assign(AUDIT, {
+  'blueberry-pie': r2('fruit', ['atk_done']),
+  'sweet-potato-pie': r2('custard', ['atk_done', 'tw_temps', 'usda_temps']),
+  'chocolate-cream-pie': r2('custard', ['usda_temps']),
+  'lemon-meringue-pie': r2('custard', ['usda_temps', 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/eggs/shell-eggs-farm-table']),
+  galette: r2('fruit'),
+  'chicken-pot-pie': r2('savory', ['usda_temps']),
+  'angel-food-cake': r2('sponge', ['tw_temps']),
+  'pineapple-upside-down-cake': r2('cake', ['tw_temps']),
+  'tres-leches-cake': r2('cake', ['tw_temps']),
+  'flourless-chocolate-cake': r2('custard', ['tw_temps', 'usda_temps']),
+});
+ALLERGEN_FREE.push('peaches', 'fsugar', 'sweetpot', 'msugar', 'mtartar', 'chicken', 'stock', 'carrotd', 'celery', 'peas', 'thyme', 'fsalt', 'ubrown', 'pring', 'mcherry', 'wpow', 'wvan');

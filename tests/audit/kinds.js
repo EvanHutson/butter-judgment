@@ -9,7 +9,8 @@
 export const KINDS = {
   cookie: { fat: [0, 115], sugar: [20, 185], egg: [0, 100], water: [8, 90], soda: [0, 4.2], powder: [0, 4], saltAll: [0.1, 1.0] },
   bar: { fat: [40, 200], sugar: [60, 400], egg: [30, 170], water: [40, 170], soda: [0, 1], powder: [0, 3], saltAll: [0.2, 0.9] },
-  quickbread: { fat: [3, 70], sugar: [0, 100], egg: [0, 60], water: [45, 135], soda: [0, 3], powder: [0, 6.5], saltAll: [0.2, 1.2], lift: true },
+  // fat from 0: traditional Irish soda bread is flour, soda, salt and buttermilk only (Ballymaloe, Darina Allen).
+  quickbread: { fat: [0, 70], sugar: [0, 100], egg: [0, 60], water: [45, 135], soda: [0, 3], powder: [0, 6.5], saltAll: [0.2, 1.2], lift: true },
   cake: { fat: [35, 115], sugar: [55, 200], egg: [25, 165], water: [55, 220], soda: [0, 4], powder: [0, 5.5], saltAll: [0.05, 0.8] },
   batter: { water: [140, 500], egg: [20, 320], sugar: [0, 60], soda: [0, 2], powder: [0, 6], saltAll: [0.15, 0.8] },
   yeast: { water: [50, 90], yeast: [0.2, 2.5], salt: [1.3, 3.2], fat: [0, 70], sugar: [0, 16] },
@@ -19,4 +20,8 @@ export const KINDS = {
   sponge: { egg: [300, 700], sugar: [150, 350] },
   fruit: { thick: [0.8, 3.5] },
   custard: { internal: true },
+  // Layered bars with no batter or dough (magic bars): nothing to take a flour ratio of. Reviewed by hand.
+  assembled: {},
+  // Savory pies with cooked meat (chicken pot pie): the bake step must give the USDA reheating temperature, 165°F.
+  savory: { internal: true },
 };

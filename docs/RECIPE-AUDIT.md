@@ -63,6 +63,11 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
 Only widen a range in `kinds.js` with a source that shows real recipes outside it, and
 note the source in a comment. Never loosen a check just to make a recipe pass.
 
+Range notes (Dec 2026, 100-recipe expansion):
+- `quickbread` fat now starts at 0: traditional Irish soda bread is only flour, soda, salt and buttermilk.
+- `assembled` (magic bars): layered bars with no batter or dough, so there is no flour ratio to check. Reviewed by hand.
+- `savory` (chicken pot pie): savory pies with cooked meat must give 165°F (74°C) in the center, the USDA reheating temperature.
+
 ## 4. Test bakes
 
 Automated checks catch maths and wording mistakes, not taste. Set `baked:true` and the
