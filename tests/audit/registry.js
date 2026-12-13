@@ -126,3 +126,15 @@ Object.assign(AUDIT, {
   'flourless-chocolate-cake': r2('custard', ['tw_temps', 'usda_temps']),
 });
 ALLERGEN_FREE.push('peaches', 'fsugar', 'sweetpot', 'msugar', 'mtartar', 'chicken', 'stock', 'carrotd', 'celery', 'peas', 'thyme', 'fsalt', 'ubrown', 'pring', 'mcherry', 'wpow', 'wvan');
+Object.assign(AUDIT, {
+  challah: r2('yeast', ['tw_temps', 'https://www.kingarthurbaking.com/recipes/classic-challah-recipe'], { internal: true }),
+  ciabatta: r2('yeast', ['tw_temps']),
+  pita: r2('yeast', ['https://www.kingarthurbaking.com/recipes/pita-bread-recipe']),
+  baguettes: r2('yeast', ['tw_temps', 'https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe']),
+  'burger-buns': r2('yeast', ['tw_temps'], { internal: true }),
+  'cinnamon-swirl-bread': r2('yeast', ['tw_temps'], { internal: true }),
+  'garlic-knots': r2('yeast'),
+  babka: r2('yeast', ['tw_temps'], { internal: true }),
+  'sticky-buns': r2('yeast', ['tw_temps'], { internal: true }),
+});
+ALLERGEN_FREE.push('poppy', 'swsugar', 'swcin', 'swbrown', 'bkchoc', 'bkpsugar', 'bkcocoa', 'bksyrup', 'sthoney', 'stbrown');
