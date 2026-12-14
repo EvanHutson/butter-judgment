@@ -19,12 +19,12 @@ export type ScienceVideo = {
 export const SCIENCE_VIDEOS: ScienceVideo[] = [
   {
     id: 'oven-timeline',
-    title: 'What happens in the oven',
-    blurb: 'From melting butter to caramel, the six hand-offs in under a minute.',
-    src: '/science/oven-placeholder.mp4',
-    poster: '/science/oven-placeholder.jpg',
-    captions: '/science/oven-placeholder.vtt',
-    seconds: 14,
+    title: 'What happens to a cookie in the oven',
+    blurb: 'Butter melts, eggs set, steam lifts, sugar browns. The same hand-offs happen in every bake.',
+    src: '/science/oven-cookie.mp4',
+    poster: '/science/oven-cookie.jpg',
+    captions: '/science/oven-cookie.vtt',
+    seconds: 28,
     uploaded: '2026-12-14',
     slot: 'oven',
   },
