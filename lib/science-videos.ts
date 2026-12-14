@@ -24,7 +24,7 @@ export const SCIENCE_VIDEOS: ScienceVideo[] = [
     src: '/science/oven-cookie.mp4',
     poster: '/science/oven-cookie.jpg',
     captions: '/science/oven-cookie.vtt',
-    seconds: 28,
+    seconds: 25,
     uploaded: '2026-12-14',
     slot: 'oven',
   },
