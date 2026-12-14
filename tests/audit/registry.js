@@ -183,3 +183,13 @@ Object.assign(AUDIT, {
   'yeast-doughnuts': r2('yeast'),
 });
 ALLERGEN_FREE.push('deepoil', 'gpsugar', 'gvan');
+// Dinner, 14 Dec 2026 (lib/data-dinner.js). Internal temperatures from the USDA chart (usda_temps).
+Object.assign(AUDIT, {
+  'mac-and-cheese': r2('savory', ['usda_temps']),
+  lasagna: r2('savory', ['usda_temps']),
+  meatloaf: r2('savory', ['usda_temps']),
+  'sheet-pan-chicken': r2('savory', ['usda_temps']),
+  'roast-chicken': r2('savory', ['usda_temps']),
+  'baked-ziti': r2('savory', ['usda_temps']),
+});
+ALLERGEN_FREE.push('gbeef', 'gpork', 'gturkey', 'isausage', 'wchicken', 'thighs', 'potatoes', 'ctomato', 'tpaste', 'oregano', 'rpflake', 'paprika', 'ketchup', 'gketch', 'gbsug', 'gvin', 'lemonw', 'onionw', 'ghead', 'fthyme', 'basil');

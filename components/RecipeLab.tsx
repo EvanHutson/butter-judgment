@@ -181,7 +181,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <div className="panel">
             <div className="q"><h3 id="lvlLab">Your level</h3><div className="lvlseg" role="radiogroup" aria-labelledby="lvlLab">{Object.entries(LEVELS).map(([k, v]) => <button key={k} role="radio" aria-checked={prefs.level === k} onClick={() => setPrefs({ level: k as any })}>{v}</button>)}</div></div>
             {single ? <div className="q onestyle"><h3>One right way</h3><p className="onenote"><b>{st.t}.</b> {MT(st.d)}. {r.n} have one classic method, so instead of a texture dial you choose the size and how many. Every amount, time and step below rescales to match.</p></div> : (
-              <div className="q"><h3>Crumb Control: how do you like them?</h3>
+              <div className="q"><h3>{r.cat === 'dinner' ? 'Dinner Control: how do you like it?' : 'Crumb Control: how do you like them?'}</h3>
               <div className="presets" aria-label="Presets">{pre.map((x: any) => <button key={x.l} aria-pressed={same(x.p)} onClick={() => goPos(x.p)}>{x.l}{x.easy && <i className="badge">{prefs.level === 'beginner' ? 'Start here' : 'Easy'}</i>}<small>{x.d}</small></button>)}</div>
               {slider('A', 0, A.a)}{slider('B', 1, A.b)}
               <p className="blendnote" aria-live="polite">

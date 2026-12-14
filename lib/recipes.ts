@@ -14,5 +14,6 @@ export const CATINFO: Record<string, { color: string; blurb: string; picks: stri
   pies: { color: '#A8501E', blurb: 'Flaky crusts, fruit pies, crisps, cobblers, quiche and puffs. Butter, kept cold, doing its best work.', picks: ['apple-pie', 'croissants', 'cream-puffs'] },
   'quick-breads': { color: '#9C6A1E', blurb: 'No yeast, no waiting. Banana bread, muffins, biscuits and scones, from mixing bowl to oven in minutes.', picks: ['banana', 'muffins', 'biscuits'] },
   bread: { color: '#8E4A24', blurb: 'Loaves, rolls, bagels, focaccia and pizza dough: the yeast lab, where time does half the work.', picks: ['sandwich-bread', 'pizza-dough', 'cinnamon-rolls'] },
+  dinner: { color: '#9E3B22', blurb: 'Roast chicken, lasagna, mac and cheese and more, with safe internal temperatures in every recipe.', picks: ['roast-chicken', 'lasagna', 'mac-and-cheese'] },
   breakfast: { color: '#C07A2C', blurb: 'Pancakes, waffles and Dutch babies, plus the muffins, scones and rolls that make a brunch.', picks: ['pancakes', 'waffles', 'dutch-baby'] },
 };
