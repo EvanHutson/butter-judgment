@@ -200,3 +200,12 @@ Object.assign(AUDIT, {
   'pork-tenderloin': r2('savory', ['usda_temps']),
 });
 ALLERGEN_FREE.push('glamb', 'russet', 'bstock', 'ctort', 'bbeans', 'cumin', 'lemzest', 'dill', 'honey2', 'ptender', 'drosemary', 'gmust', 'gbrown2');
+// Stovetop cooking, 14 Dec 2026 (lib/data-cook.js).
+Object.assign(AUDIT, {
+  chili: r2('savory', ['usda_temps']),
+  'pan-seared-chicken': r2('savory', ['usda_temps']),
+  'fried-rice': r2('cooked', ['usda_temps']),
+  risotto: r2('cooked'),
+  'tomato-sauce': r2('cooked'),
+});
+ALLERGEN_FREE.push('bpepper', 'chilip', 'kbeans', 'wbeans', 'cbreast', 'crice', 'cthigh', 'scal2', 'arborio', 'hstock', 'wwine', 'mush', 'onhalf', 'sbasil');

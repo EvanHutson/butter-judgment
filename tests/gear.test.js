@@ -19,7 +19,7 @@ describe('Your kitchen gear', () => {
           if (!gearGroups(id, style).some(x => x.k === g.k)) continue;
           const s = normalize(id, { style }), c = calc(id, s, { [g.k]: o.k });
           const temps = Array.isArray(c.temp) ? c.temp : [c.temp];
-          for (const t of temps) { expect(t).toBeGreaterThanOrEqual(275); expect(t).toBeLessThanOrEqual(550); }
+          for (const t of temps) { expect(t).toBeGreaterThanOrEqual(R[id].heat === 'pot' ? 180 : 275); expect(t).toBeLessThanOrEqual(550); }
           expect(c.b1).toBeGreaterThan(c.b0); expect(c.total).toBeGreaterThan(0);
           if (!o.rec) expect(c.gear.notes.length).toBeGreaterThan(0);
           const steps = gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear);

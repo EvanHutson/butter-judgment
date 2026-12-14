@@ -114,7 +114,7 @@ describe('proportions stay inside the rules for each kind of bake', () => {
 
 /* ---------- 3. Temperatures, times and doneness ---------- */
 const DONE = /gold|brown|toothpick|skewer|spring|set\b|wobble|jiggle|°F|crisp|bubbl|puff|firm|dry|cooked through|crack|tender|mahogany|clean/i;
-const MEAT_T = { glamb: 160, salmon: 145, ptender: 145, wchicken: 165, thighs: 165, gturkey: 165, chicken: 165, gbeef: 160, gpork: 160, isausage: 160, sausage: 160 };
+const MEAT_T = { cbreast: 165, cthigh: 165, glamb: 160, salmon: 145, ptender: 145, wchicken: 165, thighs: 165, gturkey: 165, chicken: 165, gbeef: 160, gpork: 160, isausage: 160, sausage: 160 };
 const INTERNAL = /\d+°F \(\d+°C\) (?:in the (?:middle|center)|inside)|(?:about|reads) \d+°F \(\d+°C\)/;
 describe('temperatures, times and doneness cues', () => {
   for (const id of IDS) it(id, () => {
@@ -126,7 +126,7 @@ describe('temperatures, times and doneness cues', () => {
         setUnits(units, gear.scale === 'no');
         const c = run(id, s0, gear), st = steps(id, c, units), t = text(st), tag = `${id}/${label}/${units}/${JSON.stringify(gear)}`;
         // oven 250–550°F; stovetop pan surface 250–500°F; frying oil 325–375°F (USDA/Ball deep-fry range), checked with a thermometer
-        const heat = R[id].heat, [lo, hi] = heat === 'oil' ? [325, 375] : heat === 'pan' ? [250, 500] : [250, 550];
+        const heat = R[id].heat, [lo, hi] = heat === 'oil' ? [325, 375] : heat === 'pan' ? [250, 500] : heat === 'pot' ? [180, 215] : [250, 550];
         for (const T of [].concat(c.temp)) if (!(T >= lo && T <= hi) && !['pancakes', 'waffles'].includes(id)) bad.push(`${tag}: ${heat || 'oven'} ${T}°F`);
         if (heat === 'oil' && !/thermometer/i.test(t)) bad.push(`${tag}: frying needs an oil thermometer in the method`);
         if (heat === 'oil' && !/no more than (?:half|a third)/i.test(t)) bad.push(`${tag}: frying must say to fill the pot no more than half full`);

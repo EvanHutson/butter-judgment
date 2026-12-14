@@ -8,7 +8,7 @@ export const byCat = (cat: string) => [...(HOME[cat] || []), ...SLUGS.filter(id 
 /** Filter tags for the category pages: how it cooks, and whether a style can be made ahead (a rest of 4 hours or more). */
 export const METHOD: Record<string, string> = { oven: 'Oven', pan: 'Stovetop', iron: 'Waffle iron', oil: 'Fried' };
 export const tagsOf = (id: string) => {
-  const r = R[id], t = [r.heat && METHOD[r.heat] ? r.heat : r.perBase === 'griddle batch' ? 'pan' : 'oven'];
+  const r = R[id], t = [r.heat === 'pot' ? 'pan' : r.heat && METHOD[r.heat] ? r.heat : r.perBase === 'griddle batch' ? 'pan' : 'oven'];
   if (Object.values(r.styles).some((s: any) => (s.chill || 0) >= 240)) t.push('ahead');
   return t;
 };

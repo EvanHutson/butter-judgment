@@ -27,6 +27,9 @@ export const KINDS = {
   // Stovetop flatbreads (flour tortillas, scallion pancakes, yogurt flatbread): lean doughs, 55–75% hydration in
   // King Arthur and Serious Eats tortilla and scallion pancake formulas; yogurt counts as liquid.
   flatbread: { water: [45, 95], salt: [0.8, 3], fat: [0, 30] },
+  // Stovetop cooking with nothing to take a flour ratio of and no meat (risotto, tomato sauce, vegetable fried rice).
+  // Meat in any style is still held to USDA temperatures by MEAT_T in recipe-audit.test.js.
+  cooked: {},
   // Churros: a cooked flour-and-water dough. Spanish churros have no egg or fat (water about 200% of flour);
   // bakery-style ones are choux-like (about 120% egg, 90% butter). Blends between them are both real styles.
   churro: { liquid: [150, 230], egg: [0, 180], fat: [0, 100] },

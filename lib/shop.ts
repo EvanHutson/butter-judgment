@@ -83,6 +83,7 @@ const HW: Record<string, string> = {
   'A cast-iron skillet or comal': 'skillet', 'A crepe pan or nonstick skillet': 'skillet', 'A cast-iron or nonstick skillet': 'skillet', 'A cast-iron skillet or griddle': 'skillet', 'A ladle': 'cups',
   'A heavy pot or Dutch oven': 'dutch', 'A deep-fry thermometer': 'probe', 'A doughnut cutter': 'cutters',
  'A large skillet': 'skillet', 'A 12 in oven-safe skillet': 'skillet', 'A fish spatula': 'turner',
+  'A Dutch oven or heavy pot': 'dutch', 'A 12 in cast-iron or stainless skillet': 'skillet', 'A wok or 12 in skillet': 'skillet', 'A wide, heavy pan': 'dutch', 'A heavy saucepan': 'dutch', 'A wide spatula': 'turner',
   'A big pot': 'dutch', 'A rimmed half sheet pan': 'sheet', 'A 12 in cast-iron skillet or roasting pan': 'skillet', 'A rimmed sheet and foil': 'sheet',
   'A kitchen scale': 'scale', 'A light, heavy baking sheet': 'sheet', 'A heavy, light baking sheet': 'sheet', 'A baking sheet underneath': 'sheet',
   'An oven thermometer': 'oventhermo', 'A metal pan': 'square', 'A parchment sling': 'parchment', 'Parchment rounds': 'parchment',
