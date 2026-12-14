@@ -68,26 +68,38 @@ function pitch(id: string) {
   const one = a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
   return one[0].toUpperCase() + one.slice(1) + '.' + (b.length >= 2 ? ' ' + b[0][0].toUpperCase() + b[0].slice(1) + ' to ' + b[b.length - 1] + '.' : '');
 }
-/** Site-wide share card. */
+const MASCOT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210"><ellipse cx="128" cy="196" rx="108" ry="10" fill="#2a1a1033"/><g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round"><path d="M26 66L66 26H234L194 66Z" fill="#FFE68A"/><path d="M194 66L234 26V146L194 186Z" fill="#E9A800"/><rect x="26" y="66" width="168" height="120" rx="10" fill="#FFD23F"/></g><path d="M44 80H120" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/><g fill="#2a1a10"><circle cx="84" cy="128" r="9"/><circle cx="140" cy="128" r="9"/></g><g stroke="#2a1a10" stroke-width="6" fill="none" stroke-linecap="round"><path d="M70 104H98"/><path d="M126 104Q141 88 158 98"/><path d="M90 160Q114 172 140 154"/></g></svg>`;
+/** Recipe count rounded down to a tidy "N+" (e.g. 107 -> "100+"), so the card never goes stale or overclaims. */
+export const recipeCountLabel = (n = Object.keys(R).length) => (n >= 20 ? `${Math.floor(n / 10) * 10}+` : String(n));
+
+/** Site-wide share card (homepage, and the fallback for pages without their own). */
 export async function siteCard() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: INK, fontFamily: 'Fredoka', color: CREAM, position: 'relative', overflow: 'hidden' }}>
-        <div style={{ display: 'flex', position: 'absolute', right: -260, top: -140, width: 860, height: 860, borderRadius: 430, background: BUTTER }} />
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '52px 0 52px 64px', width: 640 }}>
-          <Brand size={38} dark />
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: BUTTER, fontFamily: 'Fredoka', color: INK, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', position: 'absolute', right: -170, top: -150, width: 900, height: 900, borderRadius: 450, background: CREAM }} />
+        <div style={{ display: 'flex', position: 'absolute', right: -120, top: -100, width: 800, height: 800, borderRadius: 400, border: `5px dashed ${INK}`, opacity: .18 }} />
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '46px 0 50px 60px', width: 610 }}>
+          <Brand size={34} />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.04, color: BUTTER, width: 500 }}>Better bakes start with Butter Judgment.</div>
-            <div style={{ fontSize: 30, fontWeight: 600, marginTop: 22, lineHeight: 1.25, width: 520 }}>Slide to your texture. Scale the batch. Use the pan you own.</div>
+            <div style={{ display: 'flex', flexDirection: 'column', fontSize: 104, fontWeight: 700, lineHeight: .95, letterSpacing: -2 }}>
+              <span>Bake it</span>
+              <div style={{ display: 'flex' }}><span style={{ background: INK, color: BUTTER, padding: '0 18px 8px', borderRadius: 22, marginLeft: -6 }}>your</span><span style={{ marginLeft: 22 }}>way.</span></div>
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 600, marginTop: 26, lineHeight: 1.22, width: 500 }}>{`${recipeCountLabel()} recipes that tune to you: chewy or crispy, any batch size, any pan.`}</div>
           </div>
-          <Cta size={30}>Start baking free</Cta>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+            <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, background: INK, color: BUTTER, padding: '14px 28px', borderRadius: 20, boxShadow: `0 6px 0 #00000040` }}>Start baking free</div>
+            <div style={{ display: 'flex', fontSize: 24, fontWeight: 700 }}>{host}</div>
+          </div>
         </div>
-        <div style={{ display: 'flex', position: 'absolute', right: 24, top: 40, width: 450, height: 550 }}>
-          <div style={{ display: 'flex', position: 'absolute', left: 10, top: 10 }}><Plate id="chocolate-chip-cookies" d={270} /></div>
-          <div style={{ display: 'flex', position: 'absolute', right: 0, top: 170 }}><Plate id="cinnamon-rolls" d={230} /></div>
-          <div style={{ display: 'flex', position: 'absolute', left: 50, top: 272 }}><Plate id="croissants" d={230} /></div>
-          <div style={{ display: 'flex', position: 'absolute', right: 6, bottom: -22, fontSize: 24, fontWeight: 700, color: INK }}>{host}</div>
-          <div style={{ display: 'flex', position: 'absolute', right: 20, top: 20, fontSize: 28, fontWeight: 700, background: CREAM, color: INK, padding: '10px 20px', borderRadius: 40, border: `4px solid ${INK}`, transform: 'rotate(8deg)' }}>Free to bake</div>
+        <div style={{ display: 'flex', position: 'absolute', right: 40, top: 40, width: 540, height: 560 }}>
+          <div style={{ display: 'flex', position: 'absolute', right: -10, top: 6 }}><Plate id="cinnamon-rolls" d={210} /></div>
+          <div style={{ display: 'flex', position: 'absolute', left: 30, top: 40 }}><Plate id="chocolate-chip-cookies" d={390} /></div>
+          <div style={{ display: 'flex', position: 'absolute', right: 0, top: 318, width: 250, height: 202 }}><img src={uri(MASCOT)} width={250} height={202} alt="" /></div>
+          <div style={{ display: 'flex', position: 'absolute', left: 40, bottom: 18, padding: '14px 22px 10px', background: CREAM, borderRadius: 24, border: `4px solid ${INK}`, boxShadow: `0 6px 0 ${INK}` }}>
+            <Slider labels={['Chewy', 'Crispy']} at={.32} w={250} />
+          </div>
         </div>
       </div>
     ),
