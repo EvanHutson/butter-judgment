@@ -176,3 +176,10 @@ Object.assign(AUDIT, {
   'skillet-flatbread': r2('flatbread'),
 });
 ALLERGEN_FREE.push('buckwheat', 'masa', 'lard', 'scallions', 'fryoil', 'currants', 'dust', 'cmeal', 'lemsug');
+// Fried bakes, 14 Dec 2026. Oil temperatures 350–375°F per King Arthur and Serious Eats frying guides.
+Object.assign(AUDIT, {
+  churros: r2('churro'),
+  beignets: r2('yeast'),
+  'yeast-doughnuts': r2('yeast'),
+});
+ALLERGEN_FREE.push('deepoil', 'gpsugar', 'gvan');
