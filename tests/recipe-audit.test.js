@@ -124,7 +124,11 @@ describe('temperatures, times and doneness cues', () => {
       for (const gear of gearPicks(id, style)) for (const units of ['us', 'metric']) {
         setUnits(units, gear.scale === 'no');
         const c = run(id, s0, gear), st = steps(id, c, units), t = text(st), tag = `${id}/${label}/${units}/${JSON.stringify(gear)}`;
-        for (const T of [].concat(c.temp)) if (!(T >= 250 && T <= 550) && !['pancakes', 'waffles'].includes(id)) bad.push(`${tag}: oven ${T}°F`);
+        // oven 250–550°F; stovetop pan surface 250–500°F; frying oil 325–375°F (USDA/Ball deep-fry range), checked with a thermometer
+        const heat = R[id].heat, [lo, hi] = heat === 'oil' ? [325, 375] : heat === 'pan' ? [250, 500] : [250, 550];
+        for (const T of [].concat(c.temp)) if (!(T >= lo && T <= hi) && !['pancakes', 'waffles'].includes(id)) bad.push(`${tag}: ${heat || 'oven'} ${T}°F`);
+        if (heat === 'oil' && !/thermometer/i.test(t)) bad.push(`${tag}: frying needs an oil thermometer in the method`);
+        if (heat === 'oil' && !/no more than (?:half|a third)/i.test(t)) bad.push(`${tag}: frying must say to fill the pot no more than half full`);
         if (!(c.b0 >= 1 && c.b1 >= c.b0)) bad.push(`${tag}: bake ${c.b0}–${c.b1}`);
         if (c.b1 / base.b1 > 1.4 || c.b1 / base.b1 < .75) bad.push(`${tag}: kitchen choice moved the time from ${base.b1} to ${c.b1} min`);
         // every °F in the method also gives °C, and the two agree

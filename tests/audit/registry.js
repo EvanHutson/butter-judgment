@@ -164,3 +164,15 @@ Object.assign(AUDIT, {
   'breakfast-cookies': r2('assembled'),
 });
 ALLERGEN_FREE.push('pseed', 'sausage', 'dmustard', 'dsugar', 'dcin');
+// Stovetop bakes, 14 Dec 2026 (lib/data-stove.js). Pan temperatures are surface temperatures.
+Object.assign(AUDIT, {
+  crepes: r2('batter'),
+  'english-muffins': r2('yeast', [], { internal: true }),
+  crumpets: r2('stovebatter'),
+  'flour-tortillas': r2('flatbread'),
+  'corn-tortillas': r2('assembled'),
+  'scallion-pancakes': r2('flatbread'),
+  'welsh-cakes': r2('cookie'),
+  'skillet-flatbread': r2('flatbread'),
+});
+ALLERGEN_FREE.push('buckwheat', 'masa', 'lard', 'scallions', 'fryoil', 'currants', 'dust', 'cmeal', 'lemsug');

@@ -147,7 +147,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   /* ----- derived text ----- */
   const bake = c.b0 + '–' + c.b1 + ' min', unitWord = r.batch === 'pan' ? 'pan' : r.perBase;
   const heatL = r.heat || (r.perBase === 'griddle batch' ? 'griddle' : 'oven'), chillL = r.chillL || (id === 'pancakes' || id === 'muffins' || id === 'waffles' ? 'rest' : 'chill');
-  const stats: [string, string][] = [[tempShort(c.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
+  const stats: [string, string][] = [[tempShort(c.temp), heatL], [bake, r.slots === 1 && r.batch === 'count' ? (r.heat === 'iron' ? 'each' : r.unit === 'pizzas' ? 'per pizza' : 'per batch') : (r.heat === 'pan' || r.heat === 'oil') ? 'cook' : 'bake'], [st.chill ? fmtMin(st.chill) : 'None', chillL], [fmtMin(c.total), 'start to finish'], [String(c.units), unitWord + (c.units > 1 ? (/(ch|sh)$/.test(unitWord) ? 'es' : 's') : '')]];
   const svg = drawAny(id, st, c.s, r);
   const dial: any = r.sizes ? dialFor(id, c.s.style) : null;
   const dialPct = (v: number) => dial ? Math.round((v - dial.lo) / (dial.hi - dial.lo) * 1000) / 10 : 0;
@@ -251,7 +251,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {prefs.sciHidden ? <button className="sciopen" onClick={() => setPrefs({ sciHidden: false })}>Show the science here</button> : (
               <div className="verdict"><h3>The science, in brief<button onClick={() => setPrefs({ sciHidden: true })}>Hide</button></h3>
                 <ul>{st.why.slice(0, 2).map((w: string[]) => <li key={w[0]}><b>{w[0]}:</b> {w[1]}</li>)}{act.map(([gk, o]: any) => <li key={gk}><b>{GLABEL[gk]} → {o.l}:</b> {o.eff.join(', ').toLowerCase()}.</li>)}</ul>
-                <a className="more" href="#rsci">Full science and the oven timeline ↓</a></div>
+                <a className="more" href="#rsci">Full science and the {r.heat === 'pan' || r.heat === 'oil' ? 'cooking' : 'oven'} timeline ↓</a></div>
             )}
           </div>
         </div>
@@ -326,7 +326,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         <h2 style={{ marginTop: 44 }}>Meet this recipe’s cast</h2>
         <div className="cast">{r.cast.map((x: string[]) => <div key={x[0]}><b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
         <div className="two">
-          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.perBase === 'griddle batch' ? 'pan' : 'oven'}</h2><p className="lede2">{r.timeline ? <>Minute by minute for your {st.t.toLowerCase()} {r.full} at {tempShort(c.temp)}, {c.b0}–{c.b1} minutes for the size you picked.</> : <>What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</>}</p>
+          <div><h2>Inside the {r.heat === 'iron' ? 'waffle iron' : r.heat === 'oil' ? 'pot' : (r.heat === 'pan' || r.perBase === 'griddle batch') ? 'pan' : 'oven'}</h2><p className="lede2">{r.timeline ? <>Minute by minute for your {st.t.toLowerCase()} {r.full} at {tempShort(c.temp)}, {c.b0}–{c.b1} minutes for the size you picked.</> : <>What’s happening to your {r.n.toLowerCase()} as the temperature climbs.</>}</p>
             {r.timeline ? <ol className="oven tl">{r.timeline.map(([at, f, h, p]: [number, number | null, string, string], j: number) => {
               const mid = (c.b0 + c.b1) / 2, lab = at === 0 ? 'Minute 0' : at < 1 ? `Minute ${Math.max(1, Math.round(at * mid))}` : at === 1 ? `${c.b0}–${c.b1} min` : 'After';
               const inside = f ? (prefs.units === 'metric' ? `${Math.round((f - 32) * 5 / 9)}°C` : `${f}°F`) + (f >= 212 ? ' at the surface' : ' inside') : '';

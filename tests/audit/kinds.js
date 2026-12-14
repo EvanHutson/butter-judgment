@@ -24,4 +24,9 @@ export const KINDS = {
   assembled: {},
   // Savory pies with cooked meat (chicken pot pie): the bake step must give the USDA reheating temperature, 165°F.
   savory: { internal: true },
+  // Stovetop flatbreads (flour tortillas, scallion pancakes, yogurt flatbread): lean doughs, 55–75% hydration in
+  // King Arthur and Serious Eats tortilla and scallion pancake formulas; yogurt counts as liquid.
+  flatbread: { water: [45, 95], salt: [0.8, 3], fat: [0, 30] },
+  // Yeasted griddle batters with no egg (crumpets): very wet, a pinch of soda for the holes.
+  stovebatter: { water: [120, 220], soda: [0, 1.2], saltAll: [0.2, 1.2] },
 };
