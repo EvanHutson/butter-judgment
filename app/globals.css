@@ -744,3 +744,21 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .cckick{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;opacity:.8}
 .seometa span.ccnew{background:#FFD23F;color:#2a1a10}
 .ccnote{margin-top:22px;opacity:.85}
+
+/* Science shorts beside the oven timeline (components/ScienceVideo.tsx) */
+.ovwrap{container-type:inline-size}
+.ovenvid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "vid" "list";column-gap:clamp(20px,3vw,44px)}
+.ovenvid>.ovhead{grid-area:head}.ovenvid>.oven{grid-area:list}.ovenvid>.ovside{grid-area:vid;margin-top:26px}
+@container (min-width:580px){.ovenvid{grid-template-columns:minmax(0,1fr) clamp(190px,34%,300px);grid-template-areas:"head vid" "list vid"}.ovenvid>.ovside{margin-top:14px;align-self:start;position:sticky;top:96px}}
+.scivid{margin:0 auto;max-width:300px;position:relative}
+.scitag{position:absolute;z-index:2;top:-13px;left:16px;background:var(--butter);color:var(--bInk);border:2px solid #2a1a10;border-radius:999px;padding:2px 12px;font:800 13px var(--font-body),sans-serif}
+.scibox{position:relative;aspect-ratio:9/16;border:2.5px solid var(--line2);border-radius:20px;box-shadow:6px 6px 0 var(--line2);overflow:hidden;background:#fff}
+.scibox video{display:block;width:100%;height:100%;object-fit:cover;background:#fff}
+.scibox video::cue{font:600 15px var(--font-body),sans-serif;background:#2a1a10e6;color:#fff6df}
+.sciplay,.scisound{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;font:800 15px var(--font-body),sans-serif;cursor:pointer;white-space:nowrap}
+.sciplay{left:50%;top:50%;transform:translate(-50%,-50%);padding:0 20px;background:var(--butter);color:var(--bInk);border:2.5px solid #2a1a10;box-shadow:4px 4px 0 #2a1a10}
+.sciplay:hover{transform:translate(calc(-50% - 1px),calc(-50% - 1px));box-shadow:5px 5px 0 #2a1a10}
+.scisound{right:10px;top:10px;padding:0 14px;background:#2a1a10;color:var(--by);border:2px solid #2a1a10;font-size:14px}
+.sciplay:focus-visible,.scisound:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.scivid figcaption{margin-top:16px}.scivid figcaption b{display:block;font-family:var(--font-display),sans-serif;font-size:18px;line-height:1.25}
+.scivid figcaption span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
