@@ -114,7 +114,7 @@ describe('proportions stay inside the rules for each kind of bake', () => {
 
 /* ---------- 3. Temperatures, times and doneness ---------- */
 const DONE = /gold|brown|toothpick|skewer|spring|set\b|wobble|jiggle|°F|crisp|bubbl|puff|firm|dry|cooked through|crack|tender|mahogany|clean/i;
-const MEAT_T = { wchicken: 165, thighs: 165, gturkey: 165, chicken: 165, gbeef: 160, gpork: 160, isausage: 160, sausage: 160 };
+const MEAT_T = { glamb: 160, salmon: 145, ptender: 145, wchicken: 165, thighs: 165, gturkey: 165, chicken: 165, gbeef: 160, gpork: 160, isausage: 160, sausage: 160 };
 const INTERNAL = /\d+°F \(\d+°C\) (?:in the (?:middle|center)|inside)|(?:about|reads) \d+°F \(\d+°C\)/;
 describe('temperatures, times and doneness cues', () => {
   for (const id of IDS) it(id, () => {
@@ -149,6 +149,7 @@ describe('temperatures, times and doneness cues', () => {
         const need = Math.max(0, ...Object.keys(c.ing).map(k => MEAT_T[k] || 0));
         if (need) {
           const reads = [...t.matchAll(/(?:reads|about) (\d+)°F \(\d+°C\)|(\d+)°F \(\d+°C\) in the (?:center|middle)/g)].map(m => +(m[1] || m[2]));
+          if (c.ing.ptender && !/rest at least 3 minutes/i.test(t)) bad.push(`${tag}: whole-cut pork needs the USDA 3-minute rest`);
           if (!reads.length) bad.push(`${tag}: meat or poultry needs an internal temperature`);
           else if (Math.min(...reads) < need) bad.push(`${tag}: internal ${Math.min(...reads)}°F is below the USDA ${need}°F for this meat`);
         }

@@ -193,3 +193,10 @@ Object.assign(AUDIT, {
   'baked-ziti': r2('savory', ['usda_temps']),
 });
 ALLERGEN_FREE.push('gbeef', 'gpork', 'gturkey', 'isausage', 'wchicken', 'thighs', 'potatoes', 'ctomato', 'tpaste', 'oregano', 'rpflake', 'paprika', 'ketchup', 'gketch', 'gbsug', 'gvin', 'lemonw', 'onionw', 'ghead', 'fthyme', 'basil');
+Object.assign(AUDIT, {
+  'shepherds-pie': r2('savory', ['usda_temps']),
+  enchiladas: r2('savory', ['usda_temps']),
+  'roast-salmon': r2('savory', ['usda_temps']),
+  'pork-tenderloin': r2('savory', ['usda_temps']),
+});
+ALLERGEN_FREE.push('glamb', 'russet', 'bstock', 'ctort', 'bbeans', 'cumin', 'lemzest', 'dill', 'honey2', 'ptender', 'drosemary', 'gmust', 'gbrown2');
