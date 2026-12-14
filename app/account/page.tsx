@@ -21,7 +21,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     sb.from('profiles').select('first_name,level').eq('id', user.id).maybeSingle(),
     sb.from('subscriptions').select('status,plan,current_period_end').eq('user_id', user.id).maybeSingle(),
     sb.from('judge_scores').select('*').eq('user_id', user.id).maybeSingle(),
-    sb.from('reviews').select('id,recipe,stars,body,tags,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }),
+    sb.from('reviews').select('id,recipe,stars,body,tags,updated_at,created_at,baked_on').eq('user_id', user.id).order('created_at', { ascending: false }),
     sb.from('saved_recipes').select('id,recipe,name,setup,notes,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false }),
     sb.from('bake_logs').select('id,saved_id,recipe,baked_on,result,notes').eq('user_id', user.id).order('baked_on', { ascending: false }).limit(30),
   ]);

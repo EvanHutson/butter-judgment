@@ -98,7 +98,15 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     // Picking a style or moving a slider leaves a copycat favorite; size, count and swaps keep it.
     setS((prev: S) => normalize(id, { ...prev, ...patch, ...('style' in patch || 'pos' in patch ? { cc: undefined } : {}) }));
     if (anim) { setPop(true); setTimeout(() => setPop(false), 160); }
-  };  /* Free accounts use one swap at a time; Lab Pro stacks as many as they like. */
+  };  /* "Use these settings" on a verdict: load that baker's setup into the lab. Free accounts keep one swap. */
+  const trySetup = (st: any) => {
+    let n = normalize(id, st || {});
+    const ks = Object.keys(n.sw || {});
+    if (!pro && ks.length > 1) { n = normalize(id, { ...n, sw: { [ks[0]]: n.sw[ks[0]] } }); setGate('swaps'); }
+    setTweaks(x => x + 1); setS(n);
+    document.getElementById('rtop')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  /* Free accounts use one swap at a time; Lab Pro stacks as many as they like. */
   const trySw = (g: string, val: string) => {
     const others = Object.keys(SW).filter(k => k !== g && groupPresent(k, c) && swapFor(k, c)).length;
     if (val && others >= 1 && !pro) { setGate('swaps'); return; }
@@ -341,7 +349,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
         </div>
       </div></section>
 
-      <Reviews id={id} c={c} />
+      <Reviews id={id} c={c} prefs={prefs} onTry={trySetup} />
 
       {!single && <section className="band cmp" id="compare"><div className="wrap">
         <h2>The {Object.keys(r.styles).length} styles side by side</h2>
