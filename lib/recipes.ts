@@ -5,6 +5,13 @@ export const NEW = new Set(SLUGS.filter(id => R[id].isNew));
 export const blurb = (id: string) => R[id].lede.split('. ')[0] + '.';
 /** A category's recipes: its own first (in shelf order), then ones borrowed from other categories. */
 export const byCat = (cat: string) => [...(HOME[cat] || []), ...SLUGS.filter(id => R[id].also?.includes(cat))];
+/** Filter tags for the category pages: how it cooks, and whether a style can be made ahead (a rest of 4 hours or more). */
+export const METHOD: Record<string, string> = { oven: 'Oven', pan: 'Stovetop', iron: 'Waffle iron', oil: 'Fried' };
+export const tagsOf = (id: string) => {
+  const r = R[id], t = [r.heat && METHOD[r.heat] ? r.heat : r.perBase === 'griddle batch' ? 'pan' : 'oven'];
+  if (Object.values(r.styles).some((s: any) => (s.chill || 0) >= 240)) t.push('ahead');
+  return t;
+};
 export const FEATURED = ['gingerbread','peanut-butter-blossoms','chocolate-chip-cookies','cinnamon-rolls','croissants','pizza-dough','chocolate-cake','sugar-cookies'];
 export { R, AX };
 
