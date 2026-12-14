@@ -19,12 +19,12 @@ export type ScienceVideo = {
 export const SCIENCE_VIDEOS: ScienceVideo[] = [
   {
     id: 'oven-timeline',
-    title: 'What happens to a cookie in the oven',
-    blurb: 'Butter melts, eggs set, steam lifts, sugar browns. The same hand-offs happen in every bake.',
+    title: 'Why a cookie spreads, puffs and browns',
+    blurb: 'Melting fat, setting eggs, steam, Maillard browning and carryover heat, explained in under a minute.',
     src: '/science/oven-cookie.mp4',
     poster: '/science/oven-cookie.jpg',
     captions: '/science/oven-cookie.vtt',
-    seconds: 25,
+    seconds: 52,
     uploaded: '2026-12-14',
     slot: 'oven',
   },
