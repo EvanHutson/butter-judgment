@@ -190,6 +190,9 @@ table.cmpp td:nth-child(n+2),table.cmpp th:nth-child(n+2){text-align:center}
 .rform input,.rform textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line2);border-radius:12px;background:var(--bg);color:var(--ink)}
 .rform textarea{min-height:80px}
 .rform .setup{font-size:14px;color:var(--soft)}
+.rform .bdate{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}.rform .bdate input{width:auto;min-height:40px}
+.ritem .cfg2{font-size:13px;color:var(--soft);margin:0 0 6px}
+.loved{background:var(--tint);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
 .rlist{display:grid;gap:12px}
 .ritem{border:2px solid var(--line2);border-radius:14px;padding:14px 16px;background:var(--card)}
 .ritem .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
