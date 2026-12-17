@@ -98,6 +98,12 @@ function ask(extra, now) {
     if (n === seq) $('#root').classList.remove('busy');
   }, now ? 0 : 140);
 }
+// "Chewy brownies", but "Gingerbread people" rather than "Gingerbread people gingerbread cookies".
+function title() {
+  const w = (t) => t.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const sw = w(v.style.name), fw = w(v.full);
+  return fw.some(x => x.length > 3 && sw.includes(x)) ? v.style.name : v.style.name + ' ' + v.full;
+}
 function slider(s) {
   const val = Math.round(s.value * 100);
   return '<div class="sl"><label for="sl' + s.axis + '"><span>' + esc(s.label) + '</span><output id="o' + s.axis + '">' + esc(s.word) + '</output></label>' +
@@ -124,7 +130,7 @@ function render(nv) {
     '<div class="card">' +
     '<div class="top">${LOGO.replace(/'/g, "\\'")}<span class="brand">Butter Judgment</span><span class="pill">' + esc(v.style.name) + '</span></div>' +
     '<div class="hero"><div class="stage" role="img" aria-label="' + esc(v.style.name + ' ' + v.full) + '"><svg viewBox="0 0 400 400">' + v.art + '</svg></div>' +
-    '<div><h1>' + esc(v.style.name) + ' ' + esc(v.full) + '</h1><p class="sub">' + esc(v.style.description) + '</p>' +
+    '<div><h1>' + esc(title()) + '</h1><p class="sub">' + esc(v.style.description) + '</p>' +
     '<div class="stats"><div class="stat"><b>' + esc(v.stats.temp) + '</b><span>oven</span></div><div class="stat"><b>' + esc(v.stats.bake) + '</b><span>bake</span></div><div class="stat"><b>' + esc(v.stats.chill) + '</b><span>chill</span></div><div class="stat"><b>' + esc(v.stats.total) + '</b><span>start to finish</span></div></div></div></div>' +
     '<div class="sec"><h2>Pick your texture</h2>' + v.sliders.map(slider).join('') +
     '<div class="chips" aria-label="Presets">' + v.presets.map((p, i) => '<button type="button" class="chip" data-preset="' + i + '" aria-pressed="' + same(p.pos) + '">' + esc(p.name) + '</button>').join('') + '</div></div>' +
@@ -135,7 +141,6 @@ function render(nv) {
     '<div class="cta"><a class="btn" id="open" href="' + esc(v.url) + '" target="_blank" rel="noopener">Open the full recipe at butterjudgment.com</a></div>' +
     '</div>';
   if (focusId) { const el = document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
-  requestAnimationFrame(() => app.sendSizeChanged({ height: Math.ceil(document.documentElement.scrollHeight) }).catch(() => {}));
 }
 
 document.addEventListener('input', (e) => {

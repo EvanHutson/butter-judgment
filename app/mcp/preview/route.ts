@@ -47,7 +47,9 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   document.getElementById('said').textContent = 'You: ' + document.getElementById('q').value;
   await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: { extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: ['text/html;profile=mcp-app'] } } }, clientInfo: { name: 'bj-preview', version: '1' } }).catch(() => {});
   if (!html) html = (await rpc('resources/read', { uri: 'ui://butter-judgment/recipe-lab-v1.html' })).contents[0].text;
-  const result = await rpc('tools/call', { name: 'open_recipe_lab', arguments: args });
+  const tool = args.tool || 'open_recipe_lab'; delete args.tool;
+  const result = await rpc('tools/call', { name: tool, arguments: args });
+  if (tool !== 'open_recipe_lab') { document.getElementById('said').textContent = (result.content || []).map(c => c.text).join('\\n'); return; }
   pending = { args, result };
   frame.srcdoc = html;
 });
