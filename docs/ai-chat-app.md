@@ -19,9 +19,9 @@ Free features only, as ChatGPT doesn't allow ads, plans or upgrade prompts insid
 ## Try it
 - Preview deployments: open `/mcp/preview`. Put `"tool":"fix_my_bake"` (or another tool) in the arguments box to call a text tool.
 - In Claude: Settings > Connectors > Add custom connector, URL `https://butterjudgment.com/mcp` (once live).
-- In ChatGPT: Settings > Apps > Advanced settings > Developer mode, then create an app with the same URL.
+- In ChatGPT: turn on developer mode in ChatGPT's settings, then add an app with the same URL.
 
 ## Before submitting
-- Add an "AI apps" section to /privacy (what the app receives: the recipe and settings asked for, nothing personal).
+- Privacy: /privacy has a "Butter Judgment in ChatGPT and Claude" section.
 - ChatGPT: verify identity in the OpenAI Platform dashboard, then submit with screenshots, test prompts and the privacy URL.
 - Claude: submit at claude.ai/directory/manage as an MCP connector, with 3 to 5 PNG screenshots of the card.
