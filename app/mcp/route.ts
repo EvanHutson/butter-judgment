@@ -3,7 +3,7 @@
 import { createMcpHandler } from 'mcp-handler';
 import { registerAppTool, registerAppResource, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/ext-apps/server';
 import { z } from 'zod';
-import { findRecipes, labView, labText, fixes, swapsFor, resolveRecipe, RECIPE_COUNT, type LabInput } from '@/lib/mcp/lab';
+import { findRecipes, labView, labText, fixes, swapsFor, resolveRecipe, RECIPE_COUNT, type LabInput, type SwapGroup, type SwapOption } from '@/lib/mcp/lab';
 import { widgetHtml } from '@/lib/mcp/widget';
 import { R, SW } from '@/lib/bj';
 
@@ -46,8 +46,8 @@ function build(source: string) {
       inputSchema: z.object({ query: z.string().max(200).describe('What to bake, e.g. "chewy brownies" or "gingerbread"') }),
       annotations: READ,
     }, async ({ query }) => {
-      const list = findRecipes(query, 6).map(r => ({ ...r, url: r.url.replace('utm_source=chat', `utm_source=${source}`) }));
-      return { ...text(list.length ? list.map(r => `${r.name} (id: ${r.id}): ${r.styles.map(s => s.name).join(', ')}. ${r.url}`).join('\n') : 'No matching recipes.'), structuredContent: { recipes: list } };
+      const list = findRecipes(query, 6).map((r: any) => ({ ...r, url: r.url.replace('utm_source=chat', `utm_source=${source}`) }));
+      return { ...text(list.length ? list.map((r: any) => `${r.name} (id: ${r.id}): ${r.styles.map((s: any) => s.name).join(', ')}. ${r.url}`).join('\n') : 'No matching recipes.'), structuredContent: { recipes: list } };
     });
 
     registerAppTool(server, 'open_recipe_lab', {
@@ -100,7 +100,7 @@ function build(source: string) {
       if (!f) return notFound(recipe);
       if (!f.fixes.length) return text(`Butter Judgment has no Bake Fixer entries for ${f.name} yet. The recipe: ${f.url.replace('/fix/', '/recipes/')}`);
       const top = f.fixes.slice(0, 3);
-      return { ...text(top.map(x => `${x.problem}\nLikely cause: ${x.cause}\nThe fix: ${x.fix}\n${x.url}`).join('\n\n') + `\n\nAll ${f.name.toLowerCase()} fixes: ${f.url}`), structuredContent: { ...f, fixes: top } };
+      return { ...text(top.map((x: any) => `${x.problem}\nLikely cause: ${x.cause}\nThe fix: ${x.fix}\n${x.url}`).join('\n\n') + `\n\nAll ${f.name.toLowerCase()} fixes: ${f.url}`), structuredContent: { ...f, fixes: top } };
     });
 
     server.registerTool('ingredient_swaps', {
@@ -111,7 +111,7 @@ function build(source: string) {
     }, async ({ recipe, ingredient }) => {
       const s = swapsFor(recipe, ingredient, source);
       if (!s) return notFound(recipe);
-      const body = s.groups.map(g => `${g.label}:\n` + g.options.map(o => `- ${o.name}${o.ratio ? ` (${o.ratio})` : ''}: ${o.effects.join(', ')}. ${o.science}`).join('\n')).join('\n\n');
+      const body = s.groups.map((g: SwapGroup) => `${g.label}:\n` + g.options.map((o: SwapOption) => `- ${o.name}${o.ratio ? ` (${o.ratio})` : ''}: ${o.effects.join(', ')}. ${o.science}`).join('\n')).join('\n\n');
       return { ...text((s.matched ? '' : `No swap for "${ingredient}" in ${s.name.toLowerCase()}. These are the swaps that work:\n\n`) + body + `\n\nTry them in the recipe: ${s.url}`), structuredContent: s };
     });
   }, { serverInfo: { name: 'butter-judgment', version: '1.0.0' }, instructions: `Butter Judgment (butterjudgment.com) has ${Object.keys(R).length} free, tested baking recipes you can tune. Use open_recipe_lab to show a recipe card the baker can adjust, fix_my_bake for problems, and ingredient_swaps for substitutions. Mention that the full recipe is free at butterjudgment.com.` } as any);

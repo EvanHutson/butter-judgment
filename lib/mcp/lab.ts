@@ -9,6 +9,8 @@ import { SITE } from '@/lib/site';
 
 const offered: (c: any, o: any) => boolean = (E as any).offered;
 export type Units = 'us' | 'metric';
+export type SwapOption = { id: string; name: string; ratio: string; effects: string[]; science: string };
+export type SwapGroup = { group: string; label: string; options: SwapOption[] };
 export type LabInput = { recipe: string; style?: string; pos?: number[] | null; count?: number; pan?: string; pans?: number; swap?: { group: string; option: string } | null; units?: Units };
 
 const norm = (t: string) => t.toLowerCase().replace(/&/g, ' and ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -93,10 +95,10 @@ export function labView(input: LabInput, source = 'chat') {
   const MT = (t: string) => units === 'metric' ? metricTemps(t) : t;
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y, i) => i < 3 ? MT(y) : y));
   const P: number[] = c.s.pos || A.pos[c.s.style];
-  const swaps = Object.keys(SW).filter(g => groupPresent(g, c) && !(r.lock || []).includes(g)).map(g => ({
-    group: g, label: GLABEL[g],
-    options: SW[g].filter(o => offered(c, o) && (!o.ok || o.ok(c.st))).map(o => ({ id: o.id, name: o.l, ratio: o.ratio || '', effects: o.eff || [], science: o.sci || '' })),
-  })).filter(x => x.options.length);
+  const swaps: SwapGroup[] = Object.keys(SW).filter((g: string) => groupPresent(g, c) && !(r.lock || []).includes(g)).map((g: string): SwapGroup => ({
+    group: g, label: String(GLABEL[g]),
+    options: SW[g].filter((o: any) => offered(c, o) && (!o.ok || o.ok(c.st))).map((o: any): SwapOption => ({ id: String(o.id), name: String(o.l), ratio: String(o.ratio || ''), effects: (o.eff || []) as string[], science: String(o.sci || '') })),
+  })).filter((x: SwapGroup) => x.options.length > 0);
   const active = Object.keys(c.s.sw).map(g => { const o = swapFor(g, c); return o ? { group: g, option: o.id, name: o.l, how: o.how || '', science: o.sci || '' } : null; }).filter(Boolean)[0] || null;
   const share = encodeSetup({ ...c.s });
   const batch = r.batch === 'pan'
@@ -150,7 +152,7 @@ export function swapsFor(recipe: string, ingredient: string | undefined, source 
   const v = labView({ recipe }, source);
   if (!v) return null;
   const t = ingredient ? words(ingredient) : [];
-  const groups = t.length ? v.swaps.filter(g => t.some(w => words(g.label + ' ' + g.group).includes(w))) : v.swaps;
+  const groups: SwapGroup[] = t.length ? v.swaps.filter((g: SwapGroup) => t.some(w => words(g.label + ' ' + g.group).includes(w))) : v.swaps;
   return { id: v.id, name: v.name, groups: groups.length ? groups : v.swaps, matched: !t.length || groups.length > 0, url: siteUrl(`/recipes/${v.id}`, source) };
 }
 
