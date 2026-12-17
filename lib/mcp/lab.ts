@@ -85,13 +85,13 @@ export function labView(input: LabInput, source = 'chat') {
   // One swap at a time, as on a free account, and only one this recipe offers.
   let swapNote = '';
   if (input.swap?.group && input.swap.option) {
-    const g = input.swap.group, o = (SW[g] || []).find(x => x.id === input.swap!.option);
+    const g = input.swap.group, o = (SW[g] || []).find((x: any) => x.id === input.swap!.option);
     if (o && groupPresent(g, c) && !(r.lock || []).includes(g) && offered(c, o) && (!o.ok || o.ok(c.st))) {
       s = normalize(id, { ...s, sw: { [g]: o.id } }); setUnits(units); c = calc(id, { ...s, ex: { ...s.ex }, sw: { ...s.sw } });
     } else swapNote = 'That swap doesn’t work in this recipe or style, so it was left out.';
   }
   setUnits(units);
-  const L = lines(c), st = c.st, ctx = buildCtx(id, c, units);
+  const L: any[] = lines(c), st = c.st, ctx = buildCtx(id, c, units);
   const MT = (t: string) => units === 'metric' ? metricTemps(t) : t;
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y, i) => i < 3 ? MT(y) : y));
   const P: number[] = c.s.pos || A.pos[c.s.style];
@@ -111,8 +111,8 @@ export function labView(input: LabInput, source = 'chat') {
     presets: A.presets.map((x: any) => ({ name: x[0], pos: x[1] ? A.pos[x[1]] : x[2] })),
     pos: P, batch,
     stats: { temp: MT(tempTxt(c.temp)), bake: `${c.b0}–${c.b1} min`, chill: st.chill ? fmtMin(st.chill) : 'None', total: fmtMin(c.total) },
-    ingredients: L.map((x: any) => ({ amount: x.amt, name: x.name, note: x.note || '' })),
-    steps: steps.map(x => ({ title: x[0], text: x[1], why: x[2] || '' })),
+    ingredients: L.map((x: any): { amount: string; name: string; note: string } => ({ amount: String(x.amt), name: String(x.name || ''), note: String(x.note || '') })),
+    steps: steps.map((x: string[]): { title: string; text: string; why: string } => ({ title: String(x[0]), text: String(x[1]), why: String(x[2] || '') })),
     swaps, swap: active, swapNote,
     allergens: allergens(c),
     art: drawAny(id, st, c.s, r),
