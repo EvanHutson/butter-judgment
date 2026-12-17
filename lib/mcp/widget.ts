@@ -104,7 +104,13 @@ function slider(s) {
     '<input type="range" id="sl' + s.axis + '" data-axis="' + s.axis + '" min="0" max="100" value="' + val + '" aria-valuetext="' + esc(s.word) + '">' +
     '<div class="ends"><span>' + esc(s.ends[0]) + '</span><span>' + esc(s.ends[1]) + '</span></div></div>';
 }
+let dragging = false, pendingView = null;
+document.addEventListener('pointerdown', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) dragging = true; }, true);
+document.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; if (pendingView) { const p = pendingView; pendingView = null; render(p); } }, true);
 function render(nv) {
+  // Never rebuild the card under a finger that is still dragging a slider: that would drop the drag.
+  if (dragging) { pendingView = nv; return; }
+  const focusId = document.activeElement && document.activeElement.id;
   v = nv;
   document.documentElement.style.setProperty('--hero', v.hero);
   const same = (p) => Math.hypot(p[0] - v.pos[0], p[1] - v.pos[1]) < 0.03;
@@ -128,13 +134,15 @@ function render(nv) {
     '<div class="sec"><details id="method"' + (stepsOpen ? ' open' : '') + '><summary>Method, with the why</summary><ol class="steps">' + v.steps.map(s => '<li><b>' + esc(s.title) + '.</b> ' + esc(s.text) + (s.why ? '<span class="why">Why: ' + esc(s.why) + '</span>' : '') + '</li>').join('') + '</ol></details></div>' +
     '<div class="cta"><a class="btn" id="open" href="' + esc(v.url) + '" target="_blank" rel="noopener">Open the full recipe at butterjudgment.com</a></div>' +
     '</div>';
+  if (focusId) { const el = document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
+  requestAnimationFrame(() => app.sendSizeChanged({ height: Math.ceil(document.documentElement.scrollHeight) }).catch(() => {}));
 }
 
 document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.matches && t.matches('input[type=range]')) {
     const ax = +t.dataset.axis, p = v.pos.slice(); p[ax] = +t.value / 100;
-    ask({ pos: p });
+    ask({ pos: p }, false);
   }
 });
 document.addEventListener('change', (e) => {

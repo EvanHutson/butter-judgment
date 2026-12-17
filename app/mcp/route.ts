@@ -5,7 +5,7 @@ import { registerAppTool, registerAppResource, RESOURCE_MIME_TYPE } from '@model
 import { z } from 'zod';
 import { findRecipes, labView, labText, fixes, swapsFor, resolveRecipe, RECIPE_COUNT, type LabInput, type SwapGroup, type SwapOption } from '@/lib/mcp/lab';
 import { widgetHtml } from '@/lib/mcp/widget';
-import { R, SW } from '@/lib/bj';
+import { R } from '@/lib/bj';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -22,16 +22,19 @@ function sourceOf(req: Request) {
   return ua.includes('openai') || ua.includes('chatgpt') ? 'chatgpt' : ua.includes('claude') || ua.includes('anthropic') ? 'claude' : 'ai_chat';
 }
 
-/** A swap named in plain words ("flax egg", "gluten-free flour") as a group and option. */
+/** A swap named in plain words ("flax egg", "gluten-free flour"), picked from the swaps this recipe offers. */
 function pickSwap(recipe: string, words?: string | null) {
   if (!words) return null;
-  const id = resolveRecipe(recipe); if (!id) return null;
-  const t = words.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  for (const g of Object.keys(SW)) for (const o of SW[g]) {
-    const n = String(o.l).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    if (o.id === words || n === t || n.includes(t) || t.includes(n)) return { group: g, option: o.id };
+  const v = labView({ recipe });
+  if (!v) return null;
+  const clean = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const t = clean(words);
+  let best: { group: string; option: string } | null = null, score = 0;
+  for (const g of v.swaps) for (const o of g.options) {
+    const n = clean(o.name), sc = o.id === words || n === t ? 3 : n.includes(t) ? 2 : t.includes(n) ? 1 : 0;
+    if (sc > score) { score = sc; best = { group: g.group, option: o.id }; }
   }
-  return null;
+  return best;
 }
 
 function build(source: string) {
