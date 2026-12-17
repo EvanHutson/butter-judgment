@@ -14,15 +14,19 @@
     "@anthropic-ai/sdk": "^1.18.0",
     "@fontsource-variable/nunito-sans": "^5.3.1",
     "@fontsource/fredoka": "^5.3.1",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "mcp-handler": "^2.6.0",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
-    "stripe": "^23.2.0"
+    "stripe": "^23.2.0",
+    "zod": "^4.2.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
