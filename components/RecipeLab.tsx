@@ -90,6 +90,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   useEffect(() => { if (swWant) setSwOpen(true); }, [swWant]);
   const MT = (t: any) => prefs.units === 'metric' ? metricTemps(t) : t;
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y: string, i: number) => i < 3 ? MT(y) : y));
+  const equip: any[] = equipFor(steps), musts = equip.filter((e: any) => e.must);
   const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
   const gearVal = (g: any) => (prefs.gear || {})[g.k] && g.opts.some((o: any) => o.k === prefs.gear[g.k]) ? prefs.gear[g.k] : (g.opts.find((o: any) => o.rec) || g.opts[0]).k;
 
@@ -228,9 +229,10 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             )}
             {batch && <figure className="batch"><figcaption><b>Your batch, to scale</b><span>{batch.cap}{batch.more > 0 ? ` (picture shows ${r.batch === 'count' && r.slots === 1 ? c.pieces - batch.more : c.units - batch.more} of ${r.batch === 'count' && r.slots === 1 ? c.pieces : c.units})` : ''}</span></figcaption>
               <svg viewBox={`0 0 400 ${batch.h}`} role="img" aria-label={`To-scale picture: ${batch.cap}`} dangerouslySetInnerHTML={{ __html: batch.svg }} /></figure>}
-            <details className="fold kitq"><summary><span>Your kitchen<span className="fsum">{gearG.map((g: any) => (g.opts.find((o: any) => o.k === gearVal(g)) || g.opts[0]).l).join(' · ')}</span></span><span className="fchg">Change</span></summary>
+            <details className="fold kitq"><summary><span>Your kitchen<span className="fsum">{musts.length > 0 && <b className="mustsum">You’ll need: {musts.map((e: any) => e.n.toLowerCase()).join(', ')}. </b>}{gearG.map((g: any) => (g.opts.find((o: any) => o.k === gearVal(g)) || g.opts[0]).l).join(' · ')}</span></span><span className="fchg">Change</span></summary>
               <p className="fine" style={{ marginTop: 0 }}>Pick what you actually have. The temperature, timing and method adjust to match.</p>
               {gearG.map((g: any) => <div key={g.k} className="kitrow"><span className="kitl">{g.l}</span><Seg label={g.l} value={gearVal(g)} onPick={k => pickGear(g.k, k)} opts={g.opts.map((o: any) => [o.k, <>{o.l}{o.rec && <small>Recommended</small>}</>])} /></div>)}
+              {equip.length > 0 && <div className="swapnote needs"><b>Equipment to check</b><ul>{equip.map((e: any) => <li key={e.k}><b>{e.n}:</b> {MT(e.what)} {e.must ? <strong className="must">{MT(e.must)}</strong> : <span><i>Don’t have one?</i> {MT(e.swap)}</span>}</li>)}</ul></div>}
               {c.gear.changed && <p className="kitsum">Adjusted for your kitchen: <b>{tempShort(c.temp)}</b>, {bake}. <a href="#recipe">See the changes in the method ↓</a></p>}
             </details>
             <details className="fold" open={swOpen} onToggle={e => setSwOpen(e.currentTarget.open)}><summary><span>Swaps and diet versions<span className="fsum">{act.length ? act.map(([gk, o]: any) => `${GLABEL[gk]} → ${o.l}`).join(' · ') : 'Out of something? Swap it here.'}{s.ls ? ' · 25% less sugar' : ''}</span></span><span className="fchg">{act.length ? 'Edit' : 'Open'}</span></summary>
@@ -307,7 +309,6 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <div className="card"><h3>Method</h3>
             {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
             {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {MT(n[1])}</li>)}</ul></div>}
-            {(() => { const eq = equipFor(steps); return eq.length > 0 && <div className="swapnote needs"><b>Equipment to check</b><ul>{eq.map((e: any) => <li key={e.k}><b>{e.n}:</b> {MT(e.what)} {e.must ? <strong className="must">{MT(e.must)}</strong> : <span><i>Don’t have one?</i> {MT(e.swap)}</span>}</li>)}</ul></div>; })()}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
             <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
