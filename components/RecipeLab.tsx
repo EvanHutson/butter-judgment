@@ -14,9 +14,10 @@ import ProUpsell from './ProUpsell';
 import KitchenMode from './KitchenMode';
 import { usePro } from '@/lib/usePro';
 import { AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
-import { gearFor } from '@/lib/shop';
-import { equipFor } from '@/lib/equip';
+import { gearFor, byId, amazonUrl } from '@/lib/shop';
+import { equipFor, stepLinks } from '@/lib/equip';
 import GearCard from './GearCard';
+import { track } from '@/lib/track';
 import { ProCard, ProNudge } from './ProCta';
 import ShareBar from './ShareBar';
 import { decodeSetup } from '@/lib/share';
@@ -91,6 +92,19 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const MT = (t: any) => prefs.units === 'metric' ? metricTemps(t) : t;
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y: string, i: number) => i < 3 ? MT(y) : y));
   const equip: any[] = equipFor(steps), musts = equip.filter((e: any) => e.must);
+  const slinks = stepLinks(steps).map((l: any) => ({ ...l, url: amazonUrl(byId[l.e.p]) })).filter((l: any) => l.url);
+  const stepText = (t: string, i: number) => {
+    const ls = slinks.filter((l: any) => l.step === i).sort((a: any, b: any) => a.at - b.at);
+    if (!ls.length) return t;
+    const out: any[] = []; let pos = 0;
+    for (const l of ls) {
+      out.push(t.slice(pos, l.at));
+      out.push(<a key={l.e.k} className="steplink" href={l.url} target="_blank" rel="sponsored nofollow noopener" onClick={e => { e.stopPropagation(); track('affiliate_click', { item: l.e.p, place: 'recipe_step', recipe: id }); }}>{t.slice(l.at, l.at + l.len)}</a>);
+      pos = l.at + l.len;
+    }
+    out.push(t.slice(pos));
+    return out;
+  };
   const gearG = gearGroups(id, c.s.style), pickGear = (g: string, k: string) => setPrefs({ gear: { ...(prefs.gear || {}), [g]: k } });
   const gearVal = (g: any) => (prefs.gear || {})[g.k] && g.opts.some((o: any) => o.k === prefs.gear[g.k]) ? prefs.gear[g.k] : (g.opts.find((o: any) => o.rec) || g.opts[0]).k;
 
@@ -311,7 +325,8 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {MT(n[1])}</li>)}</ul></div>}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
-            <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
+            <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map((x, si) => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{stepText(x[1], si)}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
+            {slinks.length > 0 && <p className="fine affnote">Underlined tool names link to Amazon. As an Amazon Associate, we earn from qualifying purchases, at no extra cost to you.</p>}
           </div>
         </div>
       </div></section>

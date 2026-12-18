@@ -48,7 +48,8 @@ it('every method says where the bake goes once it is done', () => {
 });
 
 // Less common equipment is explained on the page, with a swap or a clear "you need this".
-import { EQUIP, equipFor } from '../lib/equip.js';
+import { EQUIP, equipFor, stepLinks } from '../lib/equip.js';
+import { byId } from '../lib/shop.ts';
 const stepsOf = (id, state) => { const c = calc(id, normalize(id, state), {}); return gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear); };
 describe('equipment to check', () => {
   it('every item says what it is and gives a swap or says it is a must', () => {
@@ -62,6 +63,32 @@ describe('equipment to check', () => {
     expect(ks('churros', 'bakery')).toEqual(expect.arrayContaining(['fry', 'piping']));
     expect(ks('pizza-dough', 'ny')).toEqual(expect.arrayContaining(['stone', 'peel']));
     expect(ks('soft-pretzels', 'classic')).not.toContain('stone');
+    expect(ks('chocolate-chip-cookies', 'chewy')).toEqual([]);
+  });
+});
+
+describe('amazon links in the steps', () => {
+  it('every linked item is a real catalog product', () => {
+    for (const e of EQUIP) if (e.p) expect(byId[e.p], e.k).toBeTruthy();
+  });
+  it('stays sparing: at most two per method, each linked once, must-haves first', () => {
+    let linked = 0;
+    for (const id of Object.keys(R)) for (const style of Object.keys(R[id].styles)) {
+      const steps = stepsOf(id, { style }), ls = stepLinks(steps);
+      expect(ls.length, id + '/' + style).toBeLessThanOrEqual(2);
+      expect(new Set(ls.map(l => l.e.k)).size).toBe(ls.length);
+      for (const l of ls) expect(steps[l.step][1].slice(l.at, l.at + l.len).length).toBeGreaterThan(2);
+      if (ls.length) linked++;
+    }
+    expect(linked).toBeGreaterThan(5);
+  });
+  it('links the tool where you need it', () => {
+    const ks = (id, style) => stepLinks(stepsOf(id, { style })).map(l => l.e.k);
+    expect(ks('yule-log', 'classic')).toContain('towel');
+    expect(ks('spritz-cookies', 'classic')).toContain('press');
+    expect(ks('angel-food-cake', 'classic')).toContain('tube');
+    expect(ks('madeleines', 'classic')).toContain('madeleine');
+    expect(ks('churros', 'bakery')[0]).toBe('fry');
     expect(ks('chocolate-chip-cookies', 'chewy')).toEqual([]);
   });
 });
