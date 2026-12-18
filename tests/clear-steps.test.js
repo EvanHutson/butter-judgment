@@ -46,3 +46,22 @@ it('every method says where the bake goes once it is done', () => {
   const where = /rack|plate|board|towel|[Ss]erve|bowls|tray|on the (sheet|pan|parchment)|chill|fridge|\bRest\b/;
   expect(tails.filter(([, t]) => !where.test(t)).map(([n]) => n)).toEqual([]);
 });
+
+// Less common equipment is explained on the page, with a swap or a clear "you need this".
+import { EQUIP, equipFor } from '../lib/equip.js';
+const stepsOf = (id, state) => { const c = calc(id, normalize(id, state), {}); return gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear); };
+describe('equipment to check', () => {
+  it('every item says what it is and gives a swap or says it is a must', () => {
+    for (const e of EQUIP) { expect(e.what, e.k).toBeTruthy(); expect(!!e.swap !== !!e.must, e.k).toBe(true); }
+  });
+  it('picks up the items each method uses', () => {
+    const ks = (id, style) => equipFor(stepsOf(id, { style })).map(e => e.k);
+    expect(ks('yule-log', 'classic')).toContain('towel');
+    expect(ks('angel-food-cake', 'classic')).toContain('tube');
+    expect(ks('spritz-cookies', 'classic')).toContain('press');
+    expect(ks('churros', 'bakery')).toEqual(expect.arrayContaining(['fry', 'piping']));
+    expect(ks('pizza-dough', 'ny')).toEqual(expect.arrayContaining(['stone', 'peel']));
+    expect(ks('soft-pretzels', 'classic')).not.toContain('stone');
+    expect(ks('chocolate-chip-cookies', 'chewy')).toEqual([]);
+  });
+});

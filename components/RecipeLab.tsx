@@ -15,6 +15,7 @@ import KitchenMode from './KitchenMode';
 import { usePro } from '@/lib/usePro';
 import { AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
 import { gearFor } from '@/lib/shop';
+import { equipFor } from '@/lib/equip';
 import GearCard from './GearCard';
 import { ProCard, ProNudge } from './ProCta';
 import ShareBar from './ShareBar';
@@ -306,6 +307,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
           <div className="card"><h3>Method</h3>
             {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
             {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {MT(n[1])}</li>)}</ul></div>}
+            {(() => { const eq = equipFor(steps); return eq.length > 0 && <div className="swapnote needs"><b>Equipment to check</b><ul>{eq.map((e: any) => <li key={e.k}><b>{e.n}:</b> {MT(e.what)} {e.must ? <strong className="must">{MT(e.must)}</strong> : <span><i>Don’t have one?</i> {MT(e.swap)}</span>}</li>)}</ul></div>; })()}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
             <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map(x => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{x[1]}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>

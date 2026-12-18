@@ -352,6 +352,7 @@ li:has(.ck:checked) .itx{opacity:.5;text-decoration:line-through}
 .steps b{display:block}
 .why1{display:block;margin-top:5px;font-size:14px;color:var(--soft);border-left:3px solid var(--butter);padding-left:10px}
 .swapnote{background:var(--tint);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}.swapnote p{margin:4px 0 0}
+.needs ul{margin:4px 0 0;padding-left:18px}.needs li{margin:4px 0}.needs .must{font-weight:800}
 .toast{font-size:14px;color:var(--soft);min-height:1.4em;margin:8px 0 0}
 @media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 
