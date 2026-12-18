@@ -770,3 +770,6 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .filterchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.filterchips button{font:inherit;font-weight:800;border:2.5px solid #2a1a10;border-radius:999px;padding:7px 14px;background:#fff;color:#2a1a10;cursor:pointer}.filterchips button small{opacity:.6;margin-left:3px}.filterchips button[aria-pressed=true]{background:#2a1a10;color:#FFD23F;border-color:#FFD23F}
 .fsum .mustsum{color:#2a1a10;font-weight:800}
 .steplink{color:inherit;text-decoration:underline;text-decoration-color:#FFD23F;text-decoration-thickness:3px;text-underline-offset:2px}.affnote{margin-top:6px}
+.ingsec+.ingsec{margin-top:14px}.ingh{font-family:Fredoka,sans-serif;font-size:16px;font-weight:600;margin:0 0 4px;padding-bottom:4px;border-bottom:2px solid #FFD23F;display:inline-block}
+.instep{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px;cursor:pointer}.instep input{width:20px;height:20px;accent-color:#FFD23F}
+.inamt{font-weight:800;white-space:nowrap}

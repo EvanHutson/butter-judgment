@@ -16,6 +16,8 @@ import { usePro } from '@/lib/usePro';
 import { AFF_NOTE, AMAZON_TAG } from '@/lib/aff';
 import { gearFor, byId, amazonUrl } from '@/lib/shop';
 import { equipFor, stepLinks } from '@/lib/equip';
+import { sectionsFor } from '@/lib/sections';
+import { inlineAmts } from '@/lib/inline';
 import GearCard from './GearCard';
 import { track } from '@/lib/track';
 import { ProCard, ProNudge } from './ProCta';
@@ -93,15 +95,18 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
   const steps: string[][] = gearSteps(st.steps(ctx), c.gear).map((x: string[]) => x.map((y: string, i: number) => i < 3 ? MT(y) : y));
   const equip: any[] = equipFor(steps), musts = equip.filter((e: any) => e.must);
   const slinks = stepLinks(steps).map((l: any) => ({ ...l, url: amazonUrl(byId[l.e.p]) })).filter((l: any) => l.url);
+  const ins: { at: number; text: string }[][] = prefs.inSteps ? inlineAmts(id, r, steps, L) : steps.map(() => []);
   const stepText = (t: string, i: number) => {
-    const ls = slinks.filter((l: any) => l.step === i).sort((a: any, b: any) => a.at - b.at);
-    if (!ls.length) return t;
+    const ls = slinks.filter((l: any) => l.step === i);
+    const ev = [...ls.map((l: any) => ({ at: l.at, end: l.at + l.len, l })), ...(ins[i] || []).filter(n => !ls.some((l: any) => n.at > l.at && n.at < l.at + l.len)).map(n => ({ at: n.at, end: n.at, n }))].sort((a: any, b: any) => a.at - b.at || (a.n ? 1 : -1));
+    if (!ev.length) return t;
     const out: any[] = []; let pos = 0;
-    for (const l of ls) {
-      out.push(t.slice(pos, l.at));
-      out.push(<a key={l.e.k} className="steplink" href={l.url} target="_blank" rel="sponsored nofollow noopener" onClick={e => { e.stopPropagation(); track('affiliate_click', { item: l.e.p, place: 'recipe_step', recipe: id }); }}>{t.slice(l.at, l.at + l.len)}</a>);
-      pos = l.at + l.len;
-    }
+    ev.forEach((e: any, j: number) => {
+      out.push(t.slice(pos, e.at));
+      if (e.l) out.push(<a key={'l' + j} className="steplink" href={e.l.url} target="_blank" rel="sponsored nofollow noopener" onClick={ev2 => { ev2.stopPropagation(); track('affiliate_click', { item: e.l.e.p, place: 'recipe_step', recipe: id }); }}>{t.slice(e.at, e.end)}</a>);
+      else out.push(<span key={'n' + j} className="inamt"> ({e.n.text})</span>);
+      pos = e.end;
+    });
     out.push(t.slice(pos));
     return out;
   };
@@ -312,7 +317,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {saveMsg && <p className="fmsg" aria-live="polite">{saveMsg}</p>}
             {gate === 'kitchen' && <ProUpsell title="Kitchen mode" onClose={() => setGate('')}>Big text, one step at a time, built-in timers, and your screen stays on while your hands are covered in flour.</ProUpsell>}
             {gate === 'print' && <ProUpsell title="Printable recipe cards" onClose={() => setGate('')}>A clean, one-page card with your exact version: amounts, method and notes, no ads or extras.</ProUpsell>}
-            <ul className="ings">{L.map((x: any, i: number) => <li key={x.k + i}><label><input className="ck" type="checkbox" /><span className="itx"><span className="amt">{x.amt}</span> {x.name}{x.sw && <span className="tag">swap</span>}{x.note && <span className="inote">{x.note}</span>}</span></label></li>)}</ul>
+            {sectionsFor(id, r, L).map((g: any) => <div key={g.label || 'all'} className="ingsec">{g.label && <h4 className="ingh">{g.label}</h4>}<ul className="ings">{g.items.map((x: any, i: number) => <li key={x.k + i}><label><input className="ck" type="checkbox" /><span className="itx"><span className="amt">{x.amt}</span> {x.name}{x.sw && <span className="tag">swap</span>}{x.note && <span className="inote">{x.note}</span>}</span></label></li>)}</ul></div>)}
             <p className="toast" aria-live="polite">{toast}</p>
             <p className="allergen">{allergens(c)}</p>
             <details className="report"><summary>Report a problem with this recipe</summary>
@@ -324,6 +329,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
             {prefs.level === 'beginner' && <div className="before"><b>Before you start</b><ul><li>Read the whole recipe once, top to bottom.</li><li>Weigh the flour if you have a scale. If not, spoon it into the cup and level it off.</li><li>{r.begin}</li><li>Tick off each step as you go. The “Why?” notes explain what you’re seeing.</li></ul></div>}
             {c.gear.notes.length > 0 && <div className="swapnote kitnote"><b>Adjusted for your kitchen</b><ul>{c.gear.notes.map((n: string[]) => <li key={n[0]}><b>{n[0]}:</b> {MT(n[1])}</li>)}</ul></div>}
             {act.filter(([, o]: any) => o.how).map(([gk, o]: any) => <div key={gk} className="swapnote"><b>Swap note: {o.l}</b><p>{o.how}</p></div>)}
+            <label className="instep"><input type="checkbox" checked={!!prefs.inSteps} onChange={e => setPrefs({ inSteps: e.target.checked })} /> Show amounts in the steps</label>
             {prefs.level === 'confident' && <button className="btn" style={{ marginBottom: 10 }} onClick={() => setPrefs({ showWhy: !prefs.showWhy })}>{prefs.showWhy ? 'Hide' : 'Show'} the why notes</button>}
             <ol className={'steps' + (prefs.level === 'confident' && !prefs.showWhy ? ' hidewhy' : '')}>{steps.map((x, si) => <li key={x[0]}><label><input className="ck" type="checkbox" aria-label={'Done: ' + x[0]} /><span className="n" aria-hidden="true" /><span className="itx"><b>{x[0]}</b>{x[3] && <span className="kitadj" title={'Changed for your kitchen: ' + x[3]}>Fits your kitchen</span>}{stepText(x[1], si)}{x[2] && <span className="why1"><b style={{ display: 'inline' }}>Why?</b> {x[2]}</span>}</span></label></li>)}</ol>
             {slinks.length > 0 && <p className="fine affnote">Underlined tool names link to Amazon. As an Amazon Associate, we earn from qualifying purchases, at no extra cost to you.</p>}
