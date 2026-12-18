@@ -5,7 +5,7 @@ export default function Privacy() {
   return (
     <section className="band"><div className="wrap prose">
       <h1>Privacy</h1>
-      <p className="fine">Last updated 12 December 2026. This page explains what Butter Judgment collects when you use butterjudgment.com, why, and the choices you have.</p>
+      <p className="fine">Last updated 17 December 2026. This page explains what Butter Judgment collects when you use butterjudgment.com, why, and the choices you have.</p>
       <h2>What we collect</h2>
       <ul>
         <li><b>Account:</b> your email address (to sign you in), an optional first name and your baking level.</li>
@@ -17,6 +17,8 @@ export default function Privacy() {
         <li><b>On your device:</b> your recipe settings and preferences are saved in your browser’s local storage.</li>
         <li><b>Recipe reports:</b> the problem you describe and the recipe setup you were using.</li>
       </ul>
+      <h2>Butter Judgment in ChatGPT and Claude</h2>
+      <p>If you use the Butter Judgment app inside ChatGPT or Claude, the chat app sends us only what’s needed to answer: the recipe, style, batch size, units and swap you asked for, or the bake problem you describe for the Bake Fixer. You don’t sign in, and we don’t receive your name, email address or the rest of your conversation. We use the request to work out the recipe and send it back, and we don’t keep it, apart from the short-lived request logs our host (Vercel) keeps to run the site. Links from the app back to butterjudgment.com are tagged with the chat app’s name so we can count those visits. OpenAI and Anthropic handle your conversation under their own privacy policies.</p>
       <h2>Why we use it</h2>
       <p>To sign you in, save your recipes and bake log, show your verdicts and rank, answer your Butter Judge questions, run Lab Pro billing, send the emails you asked for, and fix recipes that go wrong. We don’t sell your personal information.</p>
       <h2>Who helps us run the site</h2>
