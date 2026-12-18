@@ -120,7 +120,7 @@ export function stepUses(steps: { text: string; title?: string }[], L: { amount:
   return { uses, places };
 }
 const ADJ = new Set([...[...LOOSE].filter(w => !['for', 'the', 'and', 'or', 'of', 'a', 'to', 'in'].includes(w)), ...DESCR, 'toasted', 'chopped', 'sliced', 'diced', 'grated', 'beaten', 'whipped', 'heavy', 'sour', 'filling', 'topping', 'frosting', 'glaze', 'remaining', 'reserved', 'hot', 'boiling', 'room-temperature', 'ripe', 'mashed', 'shredded', 'lukewarm', 'coarse', 'flaky', 'icy']);
-const PART = /\b(half|quarter|third|thirds|rest|most|all but|last|some|each|part|handful|spoonful|cup|tablespoons?|teaspoons?|pinch|bit|little|splash|drizzle)(\s+of)?(\s+(a|an|the))?\s*$/i;
+const PART = /\b(half|layer|film|quarter|third|thirds|rest|most|all but|last|some|each|part|handful|spoonful|cup|tablespoons?|teaspoons?|pinch|bit|little|splash|drizzle)(\s+of)?(\s+(a|an|the))?\s*$/i;
 const UNIT = /\b(cups?|tbsp|tsp|g|kg|oz|lb|ml|l|pinch|sticks?|cans?|cloves?|sprigs?|bunch)\b/i;
 const showAmt = (a: string) => a.replace(/\s*·\s*(.+)$/, ' ($1)');
 const shortName = (n: string) => n.replace(/\([^)]*\)/g, '').split(',')[0].trim().toLowerCase();
