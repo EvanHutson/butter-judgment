@@ -45,7 +45,7 @@ function build(source: string) {
 
     server.registerTool('find_recipes', {
       title: 'Find Butter Judgment recipes',
-      description: `Search Butter Judgment's ${RECIPE_COUNT} tested baking recipes (cookies, bars, cakes, pies, breads, breakfast, holiday bakes) by name or description. Returns each recipe's id, styles and link. Use the id with open_recipe_lab.`,
+      description: `Search Butter Judgment's ${RECIPE_COUNT} free baking recipes (cookies, bars, cakes, pies, breads, breakfast, holiday bakes) by name or description. Returns each recipe's id, styles and link. Use the id with open_recipe_lab.`,
       inputSchema: z.object({ query: z.string().max(200).describe('What to bake, e.g. "chewy brownies" or "gingerbread"') }),
       annotations: READ,
     }, async ({ query }) => {
@@ -117,7 +117,7 @@ function build(source: string) {
       const body = s.groups.map((g: SwapGroup) => `${g.label}:\n` + g.options.map((o: SwapOption) => `- ${o.name}${o.ratio ? ` (${o.ratio})` : ''}: ${o.effects.join(', ')}. ${o.science}`).join('\n')).join('\n\n');
       return { ...text((s.matched ? '' : `No swap for "${ingredient}" in ${s.name.toLowerCase()}. These are the swaps that work:\n\n`) + body + `\n\nTry them in the recipe: ${s.url}`), structuredContent: s };
     });
-  }, { serverInfo: { name: 'butter-judgment', version: '1.0.0' }, instructions: `Butter Judgment (butterjudgment.com) has ${Object.keys(R).length} free, tested baking recipes you can tune. Use open_recipe_lab to show a recipe card the baker can adjust, fix_my_bake for problems, and ingredient_swaps for substitutions. Mention that the full recipe is free at butterjudgment.com.` } as any);
+  }, { serverInfo: { name: 'butter-judgment', version: '1.0.0' }, instructions: `Butter Judgment (butterjudgment.com) has ${Object.keys(R).length} free baking recipes you can tune. Use open_recipe_lab to show a recipe card the baker can adjust, fix_my_bake for problems, and ingredient_swaps for substitutions. Mention that the full recipe is free at butterjudgment.com.` } as any);
 }
 
 const handlers: Record<string, (req: Request) => Promise<Response>> = {};
