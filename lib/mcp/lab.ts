@@ -13,7 +13,7 @@ export type SwapOption = { id: string; name: string; ratio: string; effects: str
 export type SwapGroup = { group: string; label: string; options: SwapOption[] };
 export type LabInput = { recipe: string; style?: string; pos?: number[] | null; count?: number; pan?: string; pans?: number; swap?: { group: string; option: string } | null; units?: Units };
 
-const norm = (t: string) => t.toLowerCase().replace(/&/g, ' and ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const sing = (w: string) => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
 const words = (t: string) => norm(t).split(' ').filter(Boolean).map(sing);
 const STOP = new Set(['the', 'a', 'an', 'of', 'for', 'and', 'with', 'my', 'recipe', 'butter', 'judgment', 'make', 'some', 'how', 'to']);
@@ -120,7 +120,7 @@ export function stepUses(steps: { text: string; title?: string }[], L: { amount:
   return { uses, places };
 }
 const ADJ = new Set([...[...LOOSE].filter(w => !['for', 'the', 'and', 'or', 'of', 'a', 'to', 'in'].includes(w)), ...DESCR, 'toasted', 'chopped', 'sliced', 'diced', 'grated', 'beaten', 'whipped', 'heavy', 'sour', 'filling', 'topping', 'frosting', 'glaze', 'remaining', 'reserved', 'hot', 'boiling', 'room-temperature', 'ripe', 'mashed', 'shredded', 'lukewarm', 'coarse', 'flaky', 'icy']);
-const PART = /\b(half|quarter|third|thirds|rest|most|all but|last|some|each|part|handful|spoonful|cup|tablespoons?|teaspoons?|pinch|bit|little|splash|drizzle)(\s+of)?(\s+(a|an|the))?\s*$/i;
+const PART = /\b(half|layer|film|quarter|third|thirds|rest|most|all but|last|some|each|part|handful|spoonful|cup|tablespoons?|teaspoons?|pinch|bit|little|splash|drizzle)(\s+of)?(\s+(a|an|the))?\s*$/i;
 const UNIT = /\b(cups?|tbsp|tsp|g|kg|oz|lb|ml|l|pinch|sticks?|cans?|cloves?|sprigs?|bunch)\b/i;
 const showAmt = (a: string) => a.replace(/\s*·\s*(.+)$/, ' ($1)');
 const shortName = (n: string) => n.replace(/\([^)]*\)/g, '').split(',')[0].trim().toLowerCase();
@@ -208,11 +208,25 @@ export function summary(id: string, source = 'chat') {
 }
 
 /** A recipe id from an id, a name or a loose description. */
+/** Other names people use for a recipe on the site. */
+const ALIASES: Record<string, string> = {
+  'buche de noel': 'yule-log', 'buche': 'yule-log', 'christmas log': 'yule-log', 'chocolate log': 'yule-log', 'yule log cake': 'yule-log',
+  'gingerbread men': 'gingerbread', 'gingerbread man': 'gingerbread', 'gingerbread man cookies': 'gingerbread',
+  'cut out cookies': 'sugar-cookies', 'cutout cookies': 'sugar-cookies', 'decorated cookies': 'sugar-cookies', 'christmas sugar cookies': 'sugar-cookies',
+  'russian tea cakes': 'snowball-cookies', 'mexican wedding cookies': 'snowball-cookies', 'kiss cookies': 'peanut-butter-blossoms',
+  'jam thumbprints': 'thumbprint-cookies', 'press cookies': 'spritz-cookies', 'mac n cheese': 'mac-and-cheese', 'macaroni and cheese': 'mac-and-cheese',
+  'pizza': 'pizza-dough', 'pie dough': 'pie', 'pie crust': 'pie', 'cinnamon buns': 'cinnamon-rolls', 'caramel rolls': 'sticky-buns', 'pecan rolls': 'sticky-buns',
+  'doughnuts': 'yeast-doughnuts', 'donuts': 'yeast-doughnuts', 'profiteroles': 'cream-puffs', 'choux pastry': 'cream-puffs',
+  'molten chocolate cake': 'lava-cakes', 'chocolate lava cake': 'lava-cakes', 'german pancake': 'dutch-baby', 'puffed pancake': 'dutch-baby',
+  'cobbler': 'cobbler', 'peach cobbler': 'cobbler', 'banana loaf': 'banana', 'shepherd pie': 'shepherds-pie', 'cottage pie': 'shepherds-pie',
+};
 export function resolveRecipe(q: string): string | null {
   if (!q) return null;
   if (R[q]) return q;
   const slug = norm(q).replace(/ /g, '-');
   if (R[slug]) return slug;
+  const n = norm(q).replace(/\b(recipe|recipes|easy|best|classic|homemade)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (ALIASES[n] && R[ALIASES[n]]) return ALIASES[n];
   const hit = findRecipes(q, 1)[0];
   return hit && words(q).some(w => haystack(hit.id).name.includes(w)) ? hit.id : null;
 }
@@ -316,4 +330,6 @@ export function swapsFor(recipe: string, ingredient: string | undefined, source 
 }
 
 export const RECIPE_COUNT = Object.keys(R).length;
+/** Every dish on the site by its full name, for tool descriptions. */
+export const DISH_NAMES = Object.values(R).map((r: any) => String(r.full || r.n)).join(', ');
 export { FIX };
