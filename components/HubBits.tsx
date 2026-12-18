@@ -46,7 +46,7 @@ export function MascotQuip() {
   return (
     <div className="mwrap"><div className="bubble" aria-live="polite">{QUIPS[i]}</div>
       <button className="mascotbtn" aria-label="Tap the butter for another verdict" onClick={tap}><Mascot /></button>
-      <p className={'mhint' + (hint ? ' on' : '')} aria-hidden="true" onClick={tap}>{hint || '\u00a0'}</p></div>
+      <div className={'mhint' + (hint ? ' on' : '')} aria-hidden="true" onClick={tap}>{hint || '\u00a0'}</div></div>
   );
 }
 
