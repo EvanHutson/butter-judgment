@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GSC_VERIFY || undefined,
     other: {
       ...(process.env.NEXT_PUBLIC_BING_VERIFY ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFY } : {}),
-      ...(process.env.NEXT_PUBLIC_PINTEREST_VERIFY ? { 'p:domain_verify': process.env.NEXT_PUBLIC_PINTEREST_VERIFY } : {}),
+      'p:domain_verify': process.env.NEXT_PUBLIC_PINTEREST_VERIFY || '4c7c9ee474b98f777b88c6a2c804ed62',
       ...(ADSENSE ? { 'google-adsense-account': ADSENSE } : {}),
     },
   },
