@@ -9,10 +9,13 @@ import { CC, ccSetup } from '../lib/copycat.js';
 
 setUnits('us');
 const methods = [];
+const tails = [];
 const add = (name, id, state) => {
   const c = calc(id, normalize(id, state), {});
   const steps = gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear);
   methods.push([name, steps.map(x => x[1] + (x[2] ? ' ' + x[2] : '')).join('\n')]);
+  const last = steps.map(x => x[1]).reduce((a, t, i) => (/\b(Bake|bake|Roast|Fry|Cook)\b/.test(t) ? i : a), steps.length - 1);
+  tails.push([name, steps.slice(last).map(x => x[1]).join(' ')]);
 };
 for (const id of Object.keys(R)) for (const style of Object.keys(R[id].styles)) add(id + '/' + style, id, { style });
 for (const k of Object.keys(CC)) add('copycat ' + k, CC[k].id, ccSetup(k));
@@ -36,4 +39,10 @@ describe('method steps are clear for beginners', () => {
     const bad = methods.filter(([, t]) => find.test(t) && (need ? !need.test(t) : true)).map(([n, t]) => n + ': ' + (t.match(find) || [''])[0]);
     expect(bad).toEqual([]);
   });
+});
+
+// After the oven, every method says where the bake goes: a wire rack, a plate or board, the table, or the fridge.
+it('every method says where the bake goes once it is done', () => {
+  const where = /rack|plate|board|towel|[Ss]erve|bowls|tray|on the (sheet|pan|parchment)|chill|fridge|\bRest\b/;
+  expect(tails.filter(([, t]) => !where.test(t)).map(([n]) => n)).toEqual([]);
 });
