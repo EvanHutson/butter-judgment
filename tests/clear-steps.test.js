@@ -27,6 +27,7 @@ const RULES = [
   ['crimp is explained', /\bcrimp\b/, /wavy pattern|tuck/],
   ['peaks are explained', /\b(soft|stiff|firm) peaks\b/, /lift the (whisk|beaters)|droop at the tip|stand straight up/],
   ['cutting in fat says how', /\b[Cc]ut in the cold\b/, /pastry blender|fingertips/],
+  ['peeling parchment follows rolling between two sheets', /Peel off the top sheet of parchment/, /between two sheets of parchment/],
   ['folds say how', /\bsets? of folds\b|stretch and fold/i, /wet hand|over itself|stretch (one|each) side/],
 ];
 
