@@ -58,7 +58,8 @@ select{border:2px solid var(--edge);border-radius:10px;padding:6px 8px;backgroun
 ul.ing{list-style:none;padding:0;margin:0}ul.ing li{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
 ul.ing b{font-weight:800}ul.ing small{color:var(--soft)}
 .swnote{margin:8px 0 0;font-size:13px;background:var(--tint);border-radius:10px;padding:8px 10px}
-details summary{cursor:pointer;font:600 16px 'Fredoka',system-ui;list-style:none}details summary::after{content:' +';color:var(--soft)}details[open] summary::after{content:' –'}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.mhead h2{margin:0 auto 0 0}.mhead .ask{font-size:13px;font-weight:700;color:var(--soft)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.uses span{background:var(--tint);border-radius:8px;padding:2px 8px;font-size:13.5px}.uses b{font-weight:800}
 ol.steps{padding-left:22px;margin:10px 0 0}ol.steps li{margin:0 0 10px}ol.steps .why{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
 .allergen{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 .cta{display:flex;justify-content:center;padding:14px}
@@ -75,7 +76,7 @@ const { App, applyDocumentTheme } = globalThis.McpApps;
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = new App({ name: 'Butter Judgment recipe lab', version: '1.0.0' }, {}, { autoResize: true });
-let v = null, stepsOpen = false, timer = 0, seq = 0;
+let v = null, inline = false, timer = 0, seq = 0;
 
 function setup(extra) {
   const s = { recipe: v.id, units: v.units, pos: v.pos };
@@ -137,7 +138,8 @@ function render(nv) {
     '<div class="sec"><h2>How many</h2><div class="row">' + batch + '<span class="seg" style="margin-left:auto"><button type="button" data-units="us" aria-pressed="' + (v.units === 'us') + '">Cups</button><button type="button" data-units="metric" aria-pressed="' + (v.units === 'metric') + '">Grams</button></span></div></div>' +
     '<div class="sec"><h2>Swap one ingredient</h2>' + swapSel + (v.swap ? '<p class="swnote"><b>' + esc(v.swap.name) + ':</b> ' + esc(v.swap.how) + ' ' + esc(v.swap.science) + '</p>' : '') + (v.swapNote ? '<p class="swnote">' + esc(v.swapNote) + '</p>' : '') + '</div>' +
     '<div class="sec"><h2>Ingredients</h2><ul class="ing">' + v.ingredients.map(i => '<li><b>' + esc(i.amount) + '</b><span>' + esc(i.name) + (i.note ? ' <small>' + esc(i.note) + '</small>' : '') + '</span></li>').join('') + '</ul><p class="allergen">' + esc(v.allergens) + '</p></div>' +
-    '<div class="sec"><details id="method"' + (stepsOpen ? ' open' : '') + '><summary>Method, with the why</summary><ol class="steps">' + v.steps.map(s => '<li><b>' + esc(s.title) + '.</b> ' + esc(s.text) + (s.why ? '<span class="why">Why: ' + esc(s.why) + '</span>' : '') + '</li>').join('') + '</ol></details></div>' +
+    '<div class="sec" id="method"><div class="mhead"><h2>Method, with the why</h2><span class="ask" id="askl">Amounts in each step?</span><span class="seg" role="group" aria-labelledby="askl"><button type="button" id="inl1" data-inline="1" aria-pressed="' + inline + '">Yes</button><button type="button" id="inl0" data-inline="0" aria-pressed="' + !inline + '">No</button></span></div>' +
+    '<ol class="steps">' + v.steps.map(s => '<li><b>' + esc(s.title) + '.</b> ' + esc(s.text) + (inline && s.uses && s.uses.length ? '<span class="uses">' + s.uses.map(u => '<span><b>' + esc(u.amount) + '</b> ' + esc(u.name) + '</span>').join('') + '</span>' : '') + (s.why ? '<span class="why">Why: ' + esc(s.why) + '</span>' : '') + '</li>').join('') + '</ol></div>' +
     '<div class="cta"><a class="btn" id="open" href="' + esc(v.url) + '" target="_blank" rel="noopener">Open the full recipe at butterjudgment.com</a></div>' +
     '</div>';
   if (focusId) { const el = document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
@@ -155,12 +157,12 @@ document.addEventListener('change', (e) => {
   if (t.id === 'pan') ask({ pan: t.value }, true);
   if (t.id === 'swap') { const [g, o] = t.value.split(':'); ask({ swap: t.value ? { group: g, option: o } : null }, true); }
 });
-document.addEventListener('toggle', (e) => { if (e.target.id === 'method') stepsOpen = e.target.open; }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest ? e.target.closest('button,a') : null;
   if (!t || !v) return;
   if (t.dataset.preset) ask({ pos: v.presets[+t.dataset.preset].pos }, true);
   else if (t.dataset.units) ask({ units: t.dataset.units }, true);
+  else if (t.dataset.inline) { inline = t.dataset.inline === '1'; render(v); }
   else if (t.id === 'minus' || t.id === 'plus') {
     const d = t.id === 'plus' ? 1 : -1, b = v.batch;
     if (b.kind === 'pan') ask({ pans: Math.min(4, Math.max(1, b.pans + d)) }, true);

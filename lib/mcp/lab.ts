@@ -18,6 +18,102 @@ const sing = (w: string) => w.length > 3 && w.endsWith('s') && !w.endsWith('ss')
 const words = (t: string) => norm(t).split(' ').filter(Boolean).map(sing);
 const STOP = new Set(['the', 'a', 'an', 'of', 'for', 'and', 'with', 'my', 'recipe', 'butter', 'judgment', 'make', 'some', 'how', 'to']);
 
+/* Which ingredient lines each step uses, so the card can show amounts inside the method.
+   A line goes to the step that names it: a plain line to the first step that names it, a line meant
+   "for the topping" (or rolling, glaze, filling) to the step that says so, or else the last step that names it.
+   Lines no step names stay in the ingredient list only. */
+const LOOSE = new Set(['all', 'purpose', 'unsalted', 'salted', 'light', 'dark', 'fine', 'large', 'small', 'packed', 'fresh', 'ground', 'whole', 'plain', 'pure', 'room', 'temperature', 'softened', 'melted', 'cold', 'chopped', 'extra', 'virgin', 'kosher', 'sea', 'for', 'the', 'and', 'or', 'of', 'a', 'to', 'in', 'very', 'soft', 'raw', 'full', 'fat']);
+const HEADLESS = new Set(['extract', 'powder', 'halves', 'paste', 'pieces']);
+const wordsOf = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, ' ').split(/[,:;]/)[0].replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+function phrases(label: string): string[] {
+  const w = wordsOf(label).filter(x => !/^\d/.test(x)); const out: string[] = [];
+  const add = (ws: string[]) => { for (let i = 0; i < ws.length; i++) { const sl = ws.slice(i); if (!LOOSE.has(sl[0]) && !out.includes(sl.join(' '))) out.push(sl.join(' ')); } };
+  // "Currants or raisins": each choice is a name of its own.
+  const parts = w.join(' ').split(' or ').map(x => x.split(' ').filter(Boolean)).filter(x => x.length);
+  for (const ws of parts.length > 1 ? [w, ...parts] : [w]) {
+    add(ws);
+    if (ws.length > 1 && HEADLESS.has(ws[ws.length - 1]) && ws[ws.length - 2] !== 'baking') add(ws.slice(0, -1));
+  }
+  return out;
+}
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const stem = (w: string) => { const b = w.toLowerCase().replace(/(ing|ed|s)$/, ''); return /(.)\1$/.test(b) && !/ll$/.test(b) ? b.slice(0, -1) : b; };
+const SYN: Record<string, string[]> = { frost: ['frost', 'whip', 'ic'], whip: ['whip'], ic: ['ic', 'frost'], dust: ['dust', 'toss', 'sprinkl'], roll: ['roll', 'toss', 'coat'], top: ['top', 'sprinkl', 'crumb'], glaze: ['glaz'], serve: ['serv'], brush: ['brush'], dip: ['dip'], soak: ['soak'], fill: ['fill'] };
+const DESCR = ['cold', 'melted', 'softened', 'browned', 'cubed', 'toasted', 'chilled', 'warm'];
+const ALIAS: [RegExp, RegExp][] = [
+  [/cinnamon|ginger|nutmeg|clove|allspice|cardamom|spice/i, /\bspices?\b/i],
+  [/almond|pecan|walnut|hazelnut|pistachio|macadamia/i, /\bnuts\b/i],
+  [/berr|apple|peach|cherr|plum|pear|rhubarb/i, /\bfruit\b/i],
+  [/chips|chunks|raisin|cranberr|nuts/i, /\bmix-ins\b/i],
+  [/yolk/i, /\beggs?\b/i],
+];
+type Mention = { before: string; plural: boolean };
+export function stepUses(steps: { text: string; title?: string }[], L: { amount: string; name: string; note?: string }[]) {
+  const uses: number[][] = steps.map(() => []);
+  const labels = L.map(l => (/[a-z]{3}/i.test(l.amount) ? `${l.amount.split('+')[0]} ${l.name}` : l.name || l.amount).trim());
+  const multi = labels.map(l => phrases(l).filter(p => p.includes(' ')).map(p => p.replace(/s$/, '')));
+  const purposeOf = (l: string) => { const m = l.match(/\b(?:for (?:the )?|to )(\w+)(?: (\w+))?/i); return m ? stem(m[1] === 'whipped' && m[2] ? 'whip' : m[1]) : ''; };
+  const mentions = (si: number, base: string, li: number): Mention[] => {
+    const text = steps[si].text; const out: Mention[] = [];
+    for (const m of text.matchAll(new RegExp(`\\b(both\\s+)?((?:[\\w-]+\\s+){0,2})(${esc(base)})(s|es)?\\b`, 'gi'))) {
+      const at = (m.index || 0) + m[0].length - m[3].length - (m[4] || '').length;
+      const lead = text.slice(0, at).trimEnd();
+      // A sentence that opens with the word and then "the" uses it as a verb: "Butter the dish".
+      if ((!lead || /[.!?:]$/.test(lead)) && /^\s+(?:the|a|an|your)\b/i.test(text.slice((m.index || 0) + m[0].length))) continue;
+      const said = `${(m[2] || '').toLowerCase()}${base}`;
+      // "sugar" in "brown sugar" belongs to the brown sugar line.
+      if (multi.some((ps, j) => j !== li && ps.some(p => p !== base && p.length > base.length && said.endsWith(p)))) continue;
+      out.push({ before: (m[2] || '').toLowerCase(), plural: !!m[1] || (!!m[4] && !base.endsWith('s')) });
+    }
+    return out;
+  };
+  const given = new Map<string, number>(); // noun -> how many singular mentions were given out, per step: `${base}@${si}`
+  const giveOut = (base: string, si: number) => given.set(`${base}@${si}`, (given.get(`${base}@${si}`) || 0) + 1);
+  const free = (base: string, si: number, ms: Mention[]) => ms.some(m => m.plural) || ms.length > (given.get(`${base}@${si}`) || 0);
+  const isPurpose = (li: number) => !!purposeOf(labels[li]);
+  const order = L.map((_, i) => i).sort((a, b) => Number(isPurpose(b)) - Number(isPurpose(a)));
+  for (const li of order) {
+    const label = labels[li], line = L[li], purpose = purposeOf(label);
+    const words = purpose ? (SYN[purpose] || [purpose.slice(0, Math.max(4, purpose.length))]) : [];
+    const desc = DESCR.filter(d => new RegExp(`\\b${d}\\b`, 'i').test(`${label} ${line.note || ''}`));
+    const hasWord = (t: string) => words.some(w => new RegExp(`\\b${esc(w)}`, 'i').test(t));
+    let placed = false;
+    // A line "for the soak" belongs in the step called Soak, even if that step calls it something else.
+    const titled = purpose ? steps.findIndex(x => new RegExp(`^${esc(purpose)}`, 'i').test(x.title || '')) : -1;
+    for (const ph of phrases(label)) {
+      const base = ph.replace(/oes$/, 'o').replace(/s$/, '');
+      const per = steps.map((_, si) => mentions(si, base, li));
+      const can = (si: number) => per[si].length > 0 && free(base, si, per[si]);
+      let hit = -1;
+      if (purpose) {
+        const own = new RegExp(`\\b${esc(purpose)}`, 'i');
+        hit = per.findIndex((_, si) => can(si) && own.test(steps[si].title || ''));
+        if (hit < 0) hit = per.findIndex((ms, si) => can(si) && ms.some(m => hasWord(m.before)));
+        if (hit < 0) hit = per.findIndex((_, si) => can(si) && own.test(steps[si].text));
+        if (hit < 0) for (let si = steps.length - 1; si >= 0 && hit < 0; si--) if (can(si) && hasWord(`${steps[si].title || ''} ${steps[si].text}`)) hit = si;
+      } else {
+        if (desc.length) hit = per.findIndex((ms, si) => can(si) && ms.some(m => desc.some(d => m.before.includes(d))));
+        if (hit < 0) hit = per.findIndex((_, si) => can(si));
+      }
+      if (hit >= 0) { if (!per[hit].some(m => m.plural)) giveOut(base, hit); uses[hit].push(li); placed = true; break; }
+    }
+    if (!placed && titled >= 0) { uses[titled].push(li); placed = true; }
+    if (!placed && purpose) for (const ph of phrases(label)) {
+      const base = ph.replace(/oes$/, 'o').replace(/s$/, ''); let hit = -1;
+      for (let si = steps.length - 1; si >= 0 && hit < 0; si--) { const ms = mentions(si, base, li); if (ms.length && free(base, si, ms)) hit = si; }
+      if (hit >= 0) { giveOut(base, hit); uses[hit].push(li); placed = true; break; }
+    }
+    if (!placed) for (const [what, word] of ALIAS) if (what.test(label)) { const si = steps.findIndex(x => word.test(x.text)); if (si >= 0) { uses[si].push(li); break; } }
+  }
+  return uses;
+}
+type Step = { title: string; text: string; why: string };
+function withUses(st: Step[], L: any[]): (Step & { uses: { amount: string; name: string }[] })[] {
+  const ing = L.map((x: any) => ({ amount: String(x.amt), name: String(x.name || '') }));
+  const u = stepUses(st.map(x => ({ text: x.text, title: x.title })), L.map((x: any) => ({ amount: String(x.amt), name: String(x.name || ''), note: String(x.note || '') })));
+  return st.map((x, i) => ({ ...x, uses: [...u[i]].sort((a, b) => a - b).map(j => ing[j]) }));
+}
+
 /** Link to a page on the site, tagged so analytics can tell which chat app sent the visit. */
 export function siteUrl(path: string, source: string, extra: Record<string, string> = {}) {
   const u = new URL(path, SITE.url);
@@ -112,7 +208,7 @@ export function labView(input: LabInput, source = 'chat') {
     pos: P, batch,
     stats: { temp: MT(tempTxt(c.temp)), bake: `${c.b0}–${c.b1} min`, chill: st.chill ? fmtMin(st.chill) : 'None', total: fmtMin(c.total) },
     ingredients: L.map((x: any): { amount: string; name: string; note: string } => ({ amount: String(x.amt), name: String(x.name || ''), note: String(x.note || '') })),
-    steps: steps.map((x: string[]): { title: string; text: string; why: string } => ({ title: String(x[0]), text: String(x[1]), why: String(x[2] || '') })),
+    steps: withUses(steps.map((x: string[]): { title: string; text: string; why: string } => ({ title: String(x[0]), text: String(x[1]), why: String(x[2] || '') })), L),
     swaps, swap: active, swapNote,
     allergens: allergens(c),
     art: drawAny(id, st, c.s, r),
