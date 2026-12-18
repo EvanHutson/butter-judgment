@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
-export type Prefs = { units: 'us' | 'metric'; level: 'beginner' | 'comfortable' | 'confident'; sciHidden: boolean; showWhy: boolean; gear: Record<string, string> };
+export type Prefs = { units: 'us' | 'metric'; level: 'beginner' | 'comfortable' | 'confident'; sciHidden: boolean; showWhy: boolean; inSteps?: boolean; gear: Record<string, string> };
 const DEF: Prefs = { units: 'us', level: 'comfortable', sciHidden: false, showWhy: false, gear: {} };
 const KEY = 'bj-prefs';
 /* Units and the kitchen scale must agree: grams need a scale, and "No scale" means cups.

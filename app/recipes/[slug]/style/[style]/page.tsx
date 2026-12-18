@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { sectionsFor } from '@/lib/sections';
 import { notFound } from 'next/navigation';
 import { R, buildCtx, calc, lines, setUnits, normalize, tempTxt, fmtMin } from '@/lib/bj';
 import { stylePages, styleTitle } from '@/lib/seo';
@@ -41,7 +42,7 @@ export default async function StylePage({ params }: { params: Promise<{ slug: st
       <ul className="seowhy">{st.why.map((w: string[]) => <li key={w[0]}><b>{w[0]}.</b> {w[1]}</li>)}</ul>
       <div className="seorecipe">
         <div><h2>Ingredients</h2><p className="fine">For {c.pieces} {r.unit}. Change the batch, units or bakeware <a href={lab}>in the lab</a>.</p>
-          <ul>{ing.map((x: any, i: number) => <li key={i}><b>{x.amt}</b> {x.name}{x.note ? <em>, {x.note}</em> : null}</li>)}</ul></div>
+          {sectionsFor(slug, R[slug], ing).map((g: any) => <div key={g.label || 'all'}>{g.label && <h3 className="ingh">{g.label}</h3>}<ul>{g.items.map((x: any, i: number) => <li key={i}><b>{x.amt}</b> {x.name}{x.note ? <em>, {x.note}</em> : null}</li>)}</ul></div>)}</div>
         <div><h2>Method</h2><ol>{steps.map(s => <li key={s[0]}><b>{s[0]}.</b> {s[1]}{s[2] ? <span className="fine"> {s[2]}</span> : null}</li>)}</ol></div>
       </div>
       <h2 style={{ marginTop: 30 }}>Other ways to make {r.full}</h2>

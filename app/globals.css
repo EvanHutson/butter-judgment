@@ -775,3 +775,6 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .mhint.on{opacity:.68}
 @media(prefers-reduced-motion:reduce){.mhint{transition:none}}
 @media(max-width:700px){.hhero .mhint{font-size:12.5px;margin-top:0}}
+.ingsec+.ingsec{margin-top:14px}.ingh{font-family:Fredoka,sans-serif;font-size:16px;font-weight:600;margin:0 0 4px;padding-bottom:4px;border-bottom:2px solid #FFD23F;display:inline-block}
+.instep{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px;cursor:pointer}.instep input{width:20px;height:20px;accent-color:#FFD23F}
+.inamt{font-weight:800;white-space:nowrap}
