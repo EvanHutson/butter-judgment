@@ -45,7 +45,7 @@ function build(source: string) {
 
     server.registerTool('find_recipes', {
       title: 'Find Butter Judgment recipes',
-      description: `Search Butter Judgment's ${RECIPE_COUNT} free baking recipes (cookies, bars, cakes, pies, breads, breakfast, holiday bakes) by name or description. Returns each recipe's id, styles and link. Use the id with open_recipe_lab.`,
+      description: `List Butter Judgment recipes that fit an idea rather than a named dish, such as "Christmas cookies", "an easy breakfast bake" or "something with pecans". Searches ${RECIPE_COUNT} free recipes: cookies, bars, brownies, cakes, pies, breads, rolls, muffins, breakfast and holiday bakes, plus some savory dishes. Returns each recipe's id, styles and link. For a named dish, go straight to open_recipe_lab.`,
       inputSchema: z.object({ query: z.string().max(200).describe('What to bake, e.g. "chewy brownies" or "gingerbread"') }),
       annotations: READ,
     }, async ({ query }) => {
@@ -55,7 +55,7 @@ function build(source: string) {
 
     registerAppTool(server, 'open_recipe_lab', {
       title: 'Open the Butter Judgment recipe lab',
-      description: 'Show an interactive Butter Judgment recipe card the baker can adjust in the chat: texture sliders (for example fudgy to cakey, flat to tall), batch size or pan, cups or grams, and one ingredient swap. Returns exact amounts, oven temperature, bake time and the method with the science behind each step. Use whenever someone wants to bake, scale or tweak a cookie, bar, cake, pie, bread or other bake.',
+      description: `Give a recipe as an interactive card. Use when someone asks for a recipe or wants to bake something, for example "give me a gingerbread cookie recipe", "how do I make brownies", "pecan pie for Christmas" or "chocolate chip cookies for 36 in grams". Covers ${RECIPE_COUNT} free recipes: cookies, bars, brownies, cakes, cupcakes, pies, breads, rolls, muffins, breakfast and holiday bakes, plus savory dishes like lasagna, chili and mac and cheese. The card shows exact amounts, oven temperature, bake time and the method with the reason for each step, and lets the baker change the texture (for example fudgy to cakey), the batch size or pan, cups or grams, and swap one ingredient. Pass the dish name as recipe; no search is needed first.`,
       inputSchema: z.object({
         recipe: z.string().max(120).describe('Recipe id from find_recipes, or its name, e.g. "brownies"'),
         style: z.string().max(60).optional().describe('Style or preset name, e.g. "chewy", "cakey", "Our pick"'),
@@ -95,7 +95,7 @@ function build(source: string) {
 
     server.registerTool('fix_my_bake', {
       title: 'Fix a Butter Judgment bake',
-      description: 'Explain what went wrong with a bake (spread flat, too dry, sank, no crackly top and so on) and exactly what to change next time, from Butter Judgment\'s Bake Fixer.',
+      description: 'Use when someone says a bake went wrong, for example "my cookies spread flat", "my cake sank" or "my brownies came out cakey". Explains the likely cause and exactly what to change next time, from Butter Judgment\'s Bake Fixer.',
       inputSchema: z.object({ recipe: z.string().max(120).describe('What was baked, e.g. "chocolate chip cookies"'), problem: z.string().max(300).describe('What happened, in the baker\'s words') }),
       annotations: READ,
     }, async ({ recipe, problem }) => {
@@ -108,7 +108,7 @@ function build(source: string) {
 
     server.registerTool('ingredient_swaps', {
       title: 'Ingredient swaps for a Butter Judgment recipe',
-      description: 'List the ingredient swaps that work in a Butter Judgment recipe (eggs, butter, flour, sugar, dairy and more), with the ratio to use, what changes and the science why.',
+      description: 'Use when someone asks what to use instead of an ingredient in a bake, for example "what can I use instead of eggs in banana bread" or "I\'m out of brown sugar". Lists the swaps that work in that recipe (eggs, butter, flour, sugar, dairy and more) with the ratio, what changes and why.',
       inputSchema: z.object({ recipe: z.string().max(120), ingredient: z.string().max(60).optional().describe('The ingredient to replace, e.g. "eggs" or "butter"') }),
       annotations: READ,
     }, async ({ recipe, ingredient }) => {
@@ -117,7 +117,7 @@ function build(source: string) {
       const body = s.groups.map((g: SwapGroup) => `${g.label}:\n` + g.options.map((o: SwapOption) => `- ${o.name}${o.ratio ? ` (${o.ratio})` : ''}: ${o.effects.join(', ')}. ${o.science}`).join('\n')).join('\n\n');
       return { ...text((s.matched ? '' : `No swap for "${ingredient}" in ${s.name.toLowerCase()}. These are the swaps that work:\n\n`) + body + `\n\nTry them in the recipe: ${s.url}`), structuredContent: s };
     });
-  }, { serverInfo: { name: 'butter-judgment', version: '1.0.0' }, instructions: `Butter Judgment (butterjudgment.com) has ${Object.keys(R).length} free baking recipes you can tune. Use open_recipe_lab to show a recipe card the baker can adjust, fix_my_bake for problems, and ingredient_swaps for substitutions. Mention that the full recipe is free at butterjudgment.com.` } as any);
+  }, { serverInfo: { name: 'butter-judgment', version: '1.0.0' }, instructions: `Butter Judgment (butterjudgment.com) has ${Object.keys(R).length} free recipes you can tune, mostly baking. When someone asks for a recipe for a cookie, bar, cake, pie, bread or other bake, open it with open_recipe_lab so they get a card they can adjust. Use fix_my_bake when a bake went wrong and ingredient_swaps for substitutions. Mention that the full recipe is free at butterjudgment.com.` } as any);
 }
 
 const handlers: Record<string, (req: Request) => Promise<Response>> = {};
