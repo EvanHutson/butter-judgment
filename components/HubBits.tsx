@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { R, QUIPS } from '@/lib/bj';
+import { R } from '@/lib/bj';
+import { QUIPS, HINTS } from '@/lib/mascot-lines';
 import { Mascot } from './Logo';
 import { usePrefs } from '@/lib/prefs';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -10,11 +11,42 @@ import Fixer from './Fixer';
 const LEVELS = { beginner: 'Beginner', comfortable: 'Comfortable', confident: 'Confident' } as const;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Each homepage visit shows the next tap hint (shuffled, no repeats until all are seen)
+// and the bubble picks up where the last visit left off. Chosen after mount so the
+// server HTML stays stable; the hint fades in once picked.
+function nextHint(): number {
+  try {
+    let st = JSON.parse(localStorage.getItem('bj-hints') || 'null');
+    if (!st || !Array.isArray(st.o) || st.o.length !== HINTS.length || st.p >= st.o.length) {
+      const o = HINTS.map((_, k) => k);
+      for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; }
+      if (st?.last != null && o[0] === st.last && o.length > 1) [o[0], o[1]] = [o[1], o[0]];
+      st = { o, p: 0 };
+    }
+    const h = st.o[st.p];
+    localStorage.setItem('bj-hints', JSON.stringify({ o: st.o, p: st.p + 1, last: h }));
+    return h;
+  } catch { return Math.floor(Math.random() * HINTS.length); }
+}
+const clicky = (t: string) => t.replace(/\bTap\b/g, 'Click').replace(/\btap\b/g, 'click');
+
 export function MascotQuip() {
   const [i, setI] = useState(0);
+  const [hint, setHint] = useState<string | null>(null);
+  useEffect(() => {
+    let q = 0;
+    try { q = (Number(localStorage.getItem('bj-quip')) || 0) % QUIPS.length; } catch {}
+    setI(q);
+    try { localStorage.setItem('bj-quip', String((q + 1) % QUIPS.length)); } catch {}
+    const mouse = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    const h = HINTS[nextHint()];
+    setHint(mouse ? clicky(h) : h);
+  }, []);
+  const tap = () => setI(n => { const m = (n + 1) % QUIPS.length; try { localStorage.setItem('bj-quip', String((m + 1) % QUIPS.length)); } catch {} return m; });
   return (
     <div className="mwrap"><div className="bubble" aria-live="polite">{QUIPS[i]}</div>
-      <button className="mascotbtn" aria-label="Tap the butter for another verdict" onClick={() => setI((i + 1) % QUIPS.length)}><Mascot /></button></div>
+      <button className="mascotbtn" aria-label="Tap the butter for another verdict" onClick={tap}><Mascot /></button>
+      <p className={'mhint' + (hint ? ' on' : '')} aria-hidden="true" onClick={tap}>{hint || '\u00a0'}</p></div>
   );
 }
 
