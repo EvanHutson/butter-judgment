@@ -10,7 +10,7 @@ import { R } from '@/lib/bj';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const UI = 'ui://butter-judgment/recipe-lab-v2.html';
+const UI = 'ui://butter-judgment/recipe-lab-v3.html';
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const units = z.enum(['us', 'metric']).optional().describe('us = cups and °F, metric = grams and °C. Default us.');
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
