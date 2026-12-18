@@ -1,0 +1,38 @@
+// Method steps must be clear to a beginner: say what to line a pan with, explain kitchen terms the first
+// time they appear in a style (sling, crimp, peaks, cutting in fat, re-rolling scraps), and avoid "tent".
+import { describe, it, expect } from 'vitest';
+import { R } from '../lib/data.js';
+import { calc, normalize, setUnits } from '../lib/engine.js';
+import { buildCtx } from '../lib/ctx.js';
+import { gearSteps } from '../lib/gear.js';
+import { CC, ccSetup } from '../lib/copycat.js';
+
+setUnits('us');
+const methods = [];
+const add = (name, id, state) => {
+  const c = calc(id, normalize(id, state), {});
+  const steps = gearSteps(c.st.steps(buildCtx(id, c, 'us')), c.gear);
+  methods.push([name, steps.map(x => x[1] + (x[2] ? ' ' + x[2] : '')).join('\n')]);
+};
+for (const id of Object.keys(R)) for (const style of Object.keys(R[id].styles)) add(id + '/' + style, id, { style });
+for (const k of Object.keys(CC)) add('copycat ' + k, CC[k].id, ccSetup(k));
+
+// [rule, phrase that needs explaining, explanation that must appear in the same method]
+const RULES = [
+  ['lined sheet says parchment', /(?<!parchment-)(?<!foil-)\blined (baking )?sheets?\b/, null],
+  ['"line ..." says with what', /\bline (your|the|a|two)( baking| muffin| cupcake)? (sheets?|tin|pans?)\s*[.,]/, null],
+  ['no "tent" jargon', /\btent\b/i, null],
+  ['scraps say how to re-roll', /\bscraps once\b|Re-roll scraps/, null],
+  ['parchment sling is explained', /parchment sling/, /hanging over two sides/],
+  ['crimp is explained', /\bcrimp\b/, /wavy pattern|tuck/],
+  ['peaks are explained', /\b(soft|stiff|firm) peaks\b/, /lift the (whisk|beaters)|droop at the tip|stand straight up/],
+  ['cutting in fat says how', /\b[Cc]ut in the cold\b/, /pastry blender|fingertips/],
+  ['folds say how', /\bsets? of folds\b|stretch and fold/i, /wet hand|over itself|stretch (one|each) side/],
+];
+
+describe('method steps are clear for beginners', () => {
+  for (const [rule, find, need] of RULES) it(rule, () => {
+    const bad = methods.filter(([, t]) => find.test(t) && (need ? !need.test(t) : true)).map(([n, t]) => n + ': ' + (t.match(find) || [''])[0]);
+    expect(bad).toEqual([]);
+  });
+});

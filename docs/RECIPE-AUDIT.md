@@ -12,6 +12,11 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
    Write the sources into `tests/audit/registry.js` (`SOURCES` keys or URLs).
 2. **Method.** Read every step in every style. Order, temperatures, times, pan prep and
    mixing method must match how the bake really works.
+2b. **Clarity.** Read the steps as a first-time baker. Say what to line a pan with
+   (parchment, a silicone mat, paper liners), and explain a kitchen term the first time it
+   appears in a style: parchment sling, crimp, soft/stiff peaks, cutting in fat, stretch and
+   folds, re-rolling scraps. Say "lay foil loosely over the top", not "tent". Clear, not
+   longer: one short clause per term. `tests/clear-steps.test.js` enforces this.
 3. **Doneness.** Every bake step gives a cue a beginner can see (golden, toothpick clean,
    center wobbles like jelly, hollow when tapped). Custards, cheesecakes, pies with egg
    fillings, quiche, enriched breads and cinnamon rolls also give an internal temperature
