@@ -40,7 +40,7 @@ export default function Home() {
       </div></section>
       <section className="band howband"><div className="wrap">
         <div className="how">
-          <div><b>Make the call</b><span>Chewy or crumbly, fudgy or cakey. Slide between tested styles and the recipe rebuilds itself.</span></div>
+          <div><b>Make the call</b><span>Chewy or crumbly, fudgy or cakey. Slide between styles and the recipe rebuilds itself.</span></div>
           <div><b>Scale the batch</b><span>Any count or pan size. Eggs, sticks of butter and teaspoons all recalculate.</span></div>
           <div><b>Hear the verdict</b><span>Out of butter? Bold. Swap in shortening and see exactly what changes, and why.</span></div>
         </div>

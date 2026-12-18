@@ -174,14 +174,14 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
     if (!rep.trim()) { setRepMsg('Tell us what happened first.'); return; }
     const sb = supabaseBrowser(); const { data } = await sb.auth.getUser();
     const { error } = await sb.from('recipe_reports').insert({ recipe: id, user_id: data.user?.id ?? null, setup: { style: c.s.style, pos: s.pos, sw: s.sw, size: s.size, units: prefs.units }, body: rep.trim().slice(0, 1000) });
-    if (error) setRepMsg('Couldn’t send just now. Try again in a moment.'); else { setRep(''); setRepMsg('Thanks. Every report gets read before the next test bake.'); }
+    if (error) setRepMsg('Couldn’t send just now. Try again in a moment.'); else { setRep(''); setRepMsg('Thanks. Every report gets read before the next update.'); }
   };
 
   return (
     <div style={{ ['--hero' as any]: readableBg(r.hero) }}>
       <section className="rhero band" id="rtop"><div className="wrap">
         <div className="crumbs"><a href="/">Butter Judgment</a> / <a href="/recipes">Recipes</a>{r.cat && CATS[r.cat] ? <> / <a href={`/recipes/category/${r.cat}`}>{CATS[r.cat]}</a></> : null} / <span>{r.n}</span></div>
-        <h1>{id in H1 ? (H1 as any)[id] : r.n}<RatingBadge id={id} />{r.isNew && <span className="tested">New: test bake pending</span>}</h1>
+        <h1>{id in H1 ? (H1 as any)[id] : r.n}<RatingBadge id={id} />{r.isNew && <span className="tested">New</span>}</h1>
         <p className="lede">{r.lede}</p>
         <a className="stars" href="#reviews">{rating && rating.review_count ? <><b>{'★★★★★'.slice(0, Math.round(rating.avg_stars)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(rating.avg_stars))}</b> {Number(rating.avg_stars).toFixed(1)} from {rating.review_count} baker verdict{rating.review_count > 1 ? 's' : ''} →</> : 'No verdicts yet. Be the first →'}</a>
         <a className="rjump" href="#recipe">Jump to recipe ↓</a>
@@ -195,7 +195,7 @@ export default function RecipeLab({ id, initialRating }: { id: string; initialRa
               <p className="blendnote" aria-live="polite">
                 {hit && <><b>You’re on a preset:</b><span className="hit">{hit.l}</span><br /></>}
                 <b>Your bake:</b> {AXW(A.a, P[0]).toLowerCase()} and {AXW(A.b, P[1]).toLowerCase()}. Dots and labels on the sliders mark the presets.<br />
-                {st.cc ? <>Copycat favorite: <b>{st.t}</b>, inspired by {st.by}. Drag the sliders to blend your own, or <a href={`/copycat/${(CC as any)[st.cc].slug}`}>read what makes it taste like theirs</a>.</> : c.blend ? `Custom blend: amounts, oven and timing are interpolated between our tested styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
+                {st.cc ? <>Copycat favorite: <b>{st.t}</b>, inspired by {st.by}. Drag the sliders to blend your own, or <a href={`/copycat/${(CC as any)[st.cc].slug}`}>read what makes it taste like theirs</a>.</> : c.blend ? `Custom blend: amounts, oven and timing are interpolated between our written styles. The method follows the closest one, ${c.blend.near.t.toLowerCase()}.` : `Style: ${st.t}. Drag the sliders to blend your own.`}
               </p>
             </div>
             )}

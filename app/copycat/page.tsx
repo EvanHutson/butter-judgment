@@ -10,7 +10,7 @@ const C_: Record<string, any> = CC as any, G: [string, string, string, string[]]
 const N = Object.keys(C_).length;
 export const metadata: Metadata = {
   title: `Copycat favorites: ${N} restaurant and bakery recipes to make at home`,
-  description: 'Home versions of the cookies, biscuits, rolls, pretzels, loaves and cheesecake people line up for. Each one is built on a tested recipe lab, so you can scale it, swap ingredients and see why it tastes the way it does.',
+  description: 'Home versions of the cookies, biscuits, rolls, pretzels, loaves and cheesecake people line up for. Each one is built on a recipe lab, so you can scale it, swap ingredients and see why it tastes the way it does.',
   alternates: { canonical: '/copycat' },
   openGraph: { title: 'Copycat favorites · Butter Judgment', description: 'Restaurant and bakery favorites, made at home and explained.' },
 };
@@ -47,7 +47,7 @@ export default function Copycat() {
         </div></section>
       ))}
       <section className="band"><div className="wrap" style={{ maxWidth: 760 }}>
-        <p className="fine ccnote">These are new and still waiting on our test bakes. {CC_NOTE}</p>
+        <p className="fine ccnote">{CC_NOTE}</p>
       </div></section>
       <section className="band news"><div className="wrap newsgrid"><div>
         <h2>Bake Better, every Thursday</h2>
