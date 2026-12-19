@@ -17,7 +17,7 @@ export const HOLIDAY: HolidayPick[] = [
 
 export const SECTIONS: { k: string; t: string; d: string; picks: HolidayPick[] }[] = [
   { k: 'morning', t: 'Christmas morning', d: 'Make-ahead breakfasts so you can stay in your pyjamas.', picks: [
-    { id: 'monkey-bread', style: 'classic', name: 'Monkey bread', why: 'Sticky cinnamon caramel pull-apart bread. Shape it the night before and bake in the morning.', chips: ['Overnight rise', 'Feeds 12'], tag: 'New' },
+    { id: 'monkey-bread', style: 'classic', name: 'Monkey bread', why: 'Sticky cinnamon caramel pull-apart bread. Shape it the night before, let it rise slowly in the fridge and bake in the morning.', chips: ['Overnight rise', 'Feeds 12'], tag: 'New' },
     { id: 'cinnamon-rolls', style: 'gooey', mix: 'orange', name: 'Orange cinnamon rolls', why: 'Soft, gooey and bright with orange. Shape them the night before and bake in the morning.', chips: ['Overnight rise'] },
     { id: 'croissants', style: 'classic', mix: 'choc', name: 'Pain au chocolat', why: 'The weekend project that makes the morning feel special.', chips: ['Start 2 days ahead'] },
     { id: 'sandwich-bread', style: 'milk', mix: 'cinswirl', name: 'Cinnamon swirl milk bread', why: 'Pillowy slices that make the best French toast.', chips: ['Bake the day before'] },
