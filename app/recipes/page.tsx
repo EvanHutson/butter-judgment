@@ -4,6 +4,7 @@ import CatTile from '@/components/CatTile';
 import { SLUGS, R, CATS } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
 import RatingBadge from '@/components/RatingBadge';
+import SearchBox from '@/components/SearchBox';
 
 export const metadata: Metadata = pageMeta('Recipes', `The Butter Judgment recipe library: ${SLUGS.length} interactive recipes across cookies, cakes, pies, quick breads, yeast breads and breakfast, each with texture sliders, batch scaling, swaps and the science.`, '/recipes');
 
@@ -14,7 +15,8 @@ export default function Library() {
     <section className="band"><div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h1 style={{ fontSize: 'clamp(34px,5vw,56px)' }}>The recipe library</h1>
-      <p className="lede2">{SLUGS.length} recipes in {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][Object.keys(CATS).length] || Object.keys(CATS).length} kitchens. Pick a category, then a recipe, then tell it exactly how you like it.</p>
+      <p className="lede2">{SLUGS.length} recipes in {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][Object.keys(CATS).length] || Object.keys(CATS).length} kitchens. Pick a category, then a recipe, then tell it exactly how you like it. Or just type what you want to bake.</p>
+      <div className="libsearch"><SearchBox big /></div>
       <div className="tiles catgrid">{Object.keys(CATS).map(k => <CatTile key={k} cat={k} />)}</div>
       <section className="azlist" aria-labelledby="az"><h2 id="az">Every recipe, A to Z</h2>
         <ul>{az.map(id => <li key={id}><a href={`/recipes/${id}`}>{R[id].n}</a><RatingBadge id={id} />{R[id].isNew && <small> new</small>}</li>)}</ul></section>

@@ -6,6 +6,7 @@ import { drawAny } from '@/lib/ccdraw';
 import { encodeSetup } from '@/lib/share';
 import { fixFor } from '@/lib/seo';
 import { SITE } from '@/lib/site';
+import { ALIASES as SEARCH_ALIASES } from '@/lib/search';
 
 const offered: (c: any, o: any) => boolean = (E as any).offered;
 export type Units = 'us' | 'metric';
@@ -209,17 +210,7 @@ export function summary(id: string, source = 'chat') {
 
 /** A recipe id from an id, a name or a loose description. */
 /** Other names people use for a recipe on the site. */
-const ALIASES: Record<string, string> = {
-  'buche de noel': 'yule-log', 'buche': 'yule-log', 'christmas log': 'yule-log', 'chocolate log': 'yule-log', 'yule log cake': 'yule-log',
-  'gingerbread men': 'gingerbread', 'gingerbread man': 'gingerbread', 'gingerbread man cookies': 'gingerbread',
-  'cut out cookies': 'sugar-cookies', 'cutout cookies': 'sugar-cookies', 'decorated cookies': 'sugar-cookies', 'christmas sugar cookies': 'sugar-cookies',
-  'russian tea cakes': 'snowball-cookies', 'mexican wedding cookies': 'snowball-cookies', 'kiss cookies': 'peanut-butter-blossoms',
-  'jam thumbprints': 'thumbprint-cookies', 'press cookies': 'spritz-cookies', 'mac n cheese': 'mac-and-cheese', 'macaroni and cheese': 'mac-and-cheese',
-  'pizza': 'pizza-dough', 'pie dough': 'pie', 'pie crust': 'pie', 'cinnamon buns': 'cinnamon-rolls', 'caramel rolls': 'sticky-buns', 'pecan rolls': 'sticky-buns',
-  'doughnuts': 'yeast-doughnuts', 'donuts': 'yeast-doughnuts', 'profiteroles': 'cream-puffs', 'choux pastry': 'cream-puffs',
-  'molten chocolate cake': 'lava-cakes', 'chocolate lava cake': 'lava-cakes', 'german pancake': 'dutch-baby', 'puffed pancake': 'dutch-baby',
-  'cobbler': 'cobbler', 'peach cobbler': 'cobbler', 'banana loaf': 'banana', 'shepherd pie': 'shepherds-pie', 'cottage pie': 'shepherds-pie',
-};
+const ALIASES: Record<string, string> = SEARCH_ALIASES;
 export function resolveRecipe(q: string): string | null {
   if (!q) return null;
   if (R[q]) return q;
