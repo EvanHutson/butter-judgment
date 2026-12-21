@@ -35,7 +35,7 @@ export default function SciEpisode({ v, cast }: { v: SV; cast: [string, string, 
         if (calm || !el.paused || el.ended || sound) return;
         el.muted = true;
         el.play().then(() => { if (!seen.current) { seen.current = true; track('science_video_view', { video: v.id, place: 'episode_page' }); } }).catch(() => { });
-      } else if (!el.paused) el.pause();
+      } else if (!el.paused && el.muted) el.pause(); // a muted preview stops off screen; one they chose to hear keeps playing
     }, { threshold: .5 });
     io.observe(el);
     return () => io.disconnect();
