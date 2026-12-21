@@ -17,6 +17,11 @@ halves pass: the manual review below and `npm test` (which runs `tests/recipe-au
    appears in a style: parchment sling, crimp, soft/stiff peaks, cutting in fat, stretch and
    folds, re-rolling scraps. Say "lay foil loosely over the top", not "tent". Clear, not
    longer: one short clause per term. `tests/clear-steps.test.js` enforces this.
+2c. **Wait times.** Every wait says how long: rises and proofs (plus what ready looks like:
+   doubled, puffy, domed above the rim, or the bagel float test), rests, chills, soaks, and
+   cooling ("cool completely, about 1 hour, before frosting"). Dough that comes out of the
+   fridge says how long it sits out first, or that it goes in cold. `tests/wait-times.test.js`
+   enforces this for every style, mix-in and copycat.
 3. **Doneness.** Every bake step gives a cue a beginner can see (golden, toothpick clean,
    center wobbles like jelly, hollow when tapped). Custards, cheesecakes, pies with egg
    fillings, quiche, enriched breads and cinnamon rolls also give an internal temperature
