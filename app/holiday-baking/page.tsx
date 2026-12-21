@@ -19,7 +19,7 @@ const PLAN: [string, string][] = [
   ['2 to 3 weeks ahead', 'Freeze cookie dough, pie crust discs and unbaked scones. Bake the long keepers: shortbread and gingersnaps.'],
   ['The weekend before', 'Bake and decorate cut-out cookies. Bake cranberry orange mini loaves for gifts and freeze them wrapped.'],
   ['2 days ahead', 'Bake the cheesecake and the yule log: both are better after a day or two in the fridge.'],
-  ['The day before', 'Bake the pecan and pumpkin pies, dinner rolls and cornbread. Shape and coat the yeasted monkey bread in its pan, wrap it tightly and refrigerate it overnight, 8 to 16 hours, in place of the second rise. Cinnamon rolls can be shaped and chilled overnight too.'],
+  ['The day before', 'Bake the pecan and pumpkin pies, dinner rolls and cornbread. Shape and coat the yeasted monkey bread in its pan, wrap it tightly and refrigerate it overnight, 8 to 16 hours, in place of the second rise. Cinnamon rolls work the same way: shape them in their pan, wrap tightly and refrigerate overnight, 8 to 16 hours.'],
   ['The big day', 'Set the monkey bread out first thing, still covered, and let it finish rising until puffy and nearly at the rim, 1 to 2 hours. Heat the oven for the last 20 minutes and bake. Chilled cinnamon rolls get the same morning rise. Warm the dinner rolls in a low oven just before dinner.'],
 ];
 
