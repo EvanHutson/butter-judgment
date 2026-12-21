@@ -812,7 +812,7 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .syehead h1{font-size:clamp(40px,6.4vw,72px);margin:4px 0 8px;color:#2a1a10}
 .syehero .lede{color:#3b2317;font-size:18px;margin:0;max-width:620px}
 .syecount{font-weight:800;margin:16px 0 0;color:#3b2317}
-@media(max-width:760px){.syehead{grid-template-columns:minmax(0,1fr)}.syehero .catart{max-width:240px}}
+@media(max-width:760px){.syehead{grid-template-columns:minmax(0,1fr)}.syehero .catart{max-width:190px;margin-top:-8px}}
 .sye-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin-top:22px}
 .sye-grid-sm{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 @media(max-width:540px){.sye-grid,.sye-grid-sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}

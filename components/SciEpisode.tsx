@@ -46,6 +46,9 @@ export default function SciEpisode({ v, cast }: { v: SV; cast: [string, string, 
     if (!sound) { setSound(true); track('science_video_sound', { video: v.id, place: 'episode_page' }); }
     el.muted = false; el.loop = false; el.controls = true; el.currentTime = t;
     el.play().catch(() => { });
+    // On a phone the video sits above the steps: bring it back into view so the jump can be seen.
+    const box = el.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     track('science_step', { video: v.id, how: why, at: Math.round(t) });
   };
 
