@@ -9,7 +9,7 @@ import SearchBox from './SearchBox';
 const gifty = () => { const m = new Date().getMonth(); return m >= 10 ? 'Gift guide' : 'Gear we love'; };
 // Kept short on purpose: three everyday links, the rest under More (and in the footer).
 const MAIN: [string, string][] = [['/recipes', 'Recipes'], ['/fix', 'Fix a bake'], ['/proof-it', 'Proof It']];
-const MORE: [string, string][] = [['/holiday-baking', 'Holiday baking'], ['/copycat', 'Copycat favorites'], ['/shop', gifty()], ['/science', 'Science 101'], ['/swaps', 'Swap guide']];
+const MORE: [string, string][] = [['/holiday-baking', 'Holiday baking'], ['/copycat', 'Copycat favorites'], ['/shop', gifty()], ['/science', 'Science You Can Eat'], ['/swaps', 'Swap guide']];
 
 export default function Nav() {
   const path = usePathname();

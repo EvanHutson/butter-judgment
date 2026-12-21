@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/track';
 import { SITE } from '@/lib/site';
-import type { ScienceVideo as SV } from '@/lib/science-videos';
+import { episodeHref, type ScienceVideo as SV } from '@/lib/science-videos';
 
 const dur = (s: number) => s < 60 ? `${s} sec` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -47,7 +47,7 @@ export default function ScienceVideo({ v, place, schema = false }: { v: SV; plac
 
   return (
     <figure className="scivid">
-      <span className="scitag">Watch it happen</span>
+      <span className="scitag">Science You Can Eat</span>
       <div className="scibox">
         <video ref={ref} poster={v.poster} muted={!sound} loop={!sound} playsInline preload="none" controls={sound}
           aria-label={`${v.title}, ${dur(v.seconds)}`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
@@ -61,7 +61,7 @@ export default function ScienceVideo({ v, place, schema = false }: { v: SV; plac
         </button>}
         {sound && done && <button type="button" className="sciplay" onClick={withSound}><span aria-hidden="true">↻</span> Watch again</button>}
       </div>
-      <figcaption><b>{v.title}</b><span>{v.blurb} {dur(v.seconds)}.</span></figcaption>
+      <figcaption><b>{v.title}</b><span>{v.blurb} {dur(v.seconds)}.</span><a className="scistep" href={episodeHref(v)}>Walk through it step by step →</a></figcaption>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
     </figure>
   );

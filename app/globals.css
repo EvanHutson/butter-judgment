@@ -4,7 +4,7 @@
    IDEA: flat 2D cartoon kitchen. A judging butter-stick mascot; each recipe is a bench with dials.
    PICTURE: flat, ink-outlined illustrations of each bake that change with texture, size, mix-ins and swaps.
    COLOR and TYPE: butter yellow + ink outlines + hard sticker shadows on white; each bake keeps a deep hero color; Fredoka + Nunito Sans.
-   LAYOUT: sticky nav, hub of four lab tiles + Science 101 + swap guide; recipe = configurator, card, swap station, science, compare. */
+   LAYOUT: sticky nav, hub of four lab tiles + Science You Can Eat (video series) + swap guide; recipe = configurator, card, swap station, science, compare. */
 :root{color-scheme:light dark;--line2:light-dark(#2a1a10,#f5ebe1);--by:#FFD23F;--bg:light-dark(#ffffff,#160f0b);--ink:light-dark(#2a1a10,#f5ebe1);--soft:light-dark(#6d5646,#c9b6a6);--card:light-dark(#ffffff,#21170f);--line:light-dark(#eadfd4,#3a2a1f);--hero:#3b2317;--butter:#FFD23F;--bInk:#3b2317;--tint:light-dark(#fdf3dc,#2b2012)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -805,3 +805,53 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .sccl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .sccl a{display:flex;flex-direction:column;padding:14px 16px;border:2px solid var(--line2);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .sccl a:hover{background:var(--tint)}.sccl small{color:var(--soft)}
+
+/* Science You Can Eat: series hub (/science) and episode pages (/science/[slug]) */
+.syehero{background:var(--butter);color:#2a1a10;border-bottom:2.5px solid #2a1a10}
+.syehead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.syehead h1{font-size:clamp(40px,6.4vw,72px);margin:4px 0 8px;color:#2a1a10}
+.syehero .lede{color:#3b2317;font-size:18px;margin:0;max-width:620px}
+.syecount{font-weight:800;margin:16px 0 0;color:#3b2317}
+@media(max-width:760px){.syehead{grid-template-columns:minmax(0,1fr)}.syehero .catart{max-width:240px}}
+.sye-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin-top:22px}
+.sye-grid-sm{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media(max-width:540px){.sye-grid,.sye-grid-sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.sye-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.sye-poster{position:relative;display:block;aspect-ratio:9/16;border:2.5px solid var(--line2);border-radius:18px;box-shadow:5px 5px 0 var(--line2);overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+.sye-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.sye-card:hover .sye-poster,.sye-card:focus-visible .sye-poster{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line2)}
+.sye-dur{position:absolute;left:10px;bottom:10px;background:#2a1a10;color:var(--by);border-radius:999px;padding:3px 10px;font:800 13px var(--font-body),sans-serif}
+.sye-n{margin-top:8px;font-weight:800;font-size:13px;color:var(--soft)}
+.sye-card b{font-family:var(--font-display),sans-serif;font-weight:600;font-size:18px;line-height:1.2}
+.syeep h1{font-size:clamp(32px,4.6vw,52px);max-width:900px}
+.sye-crumbs,.sye-crumbs a{color:var(--soft)}.sye-crumbs a{text-decoration:underline}
+.sye-ep{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
+.sye-player{max-width:340px;width:100%;margin:0 auto}
+@media(min-width:860px){.sye-ep{grid-template-columns:minmax(260px,340px) minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-items:start}
+  .sye-player{position:sticky;top:96px;margin:0}.sye-cast{grid-column:1/-1}}
+.sye-steps h2,.sye-cast h2{font-size:clamp(24px,3vw,32px)}
+.sye-hint{color:var(--soft);margin:6px 0 14px;font-size:15px}
+.sye-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sye-steps li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;transition:background .2s,border-color .2s,box-shadow .2s}
+.sye-steps li button:hover{border-color:var(--line2)}
+.sye-steps .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #2a1a10;background:var(--card);font:800 16px var(--font-body),sans-serif}
+.sye-steps .tx b{display:block;font-family:var(--font-display),sans-serif;font-weight:600;font-size:19px;line-height:1.25}
+.sye-steps .tx>span{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+.sye-steps .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sye-steps .who i{font-style:normal;font-weight:800;font-size:12px;border:1.5px solid var(--line2);border-radius:999px;padding:1px 9px}
+.sye-steps .at{font:700 13px var(--font-body),sans-serif;color:var(--soft);padding-top:6px}
+.sye-steps li.on button{background:var(--tint);border:2.5px solid #2a1a10;box-shadow:4px 4px 0 #2a1a10}
+.sye-steps li.on .n{background:var(--butter);color:#2a1a10}
+.sye-steps li.on .tx>span{color:var(--ink)}
+.sye-steps li.on .who i{background:var(--butter);color:#2a1a10;border-color:#2a1a10}
+.sye-steps li.past .n{background:#2a1a10;color:var(--by)}
+.sye-cast .cast>div{position:relative;transition:background .25s,transform .25s}
+.sye-cast .cast>div.on{background:var(--butter);color:#2a1a10;transform:translate(-2px,-2px)}
+.sye-cast .cast>div.on i,.sye-cast .cast>div.on p{color:#3b2317}
+.sye-cast .live{position:absolute;top:-12px;right:14px;background:#2a1a10;color:var(--by);border-radius:999px;padding:2px 10px;font:800 12px var(--font-body),sans-serif}
+.sye-bake{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:44px;padding:20px 22px;border:2.5px solid #2a1a10;border-radius:18px;box-shadow:6px 6px 0 #2a1a10;background:var(--tint)}
+.sye-bake b{font-family:var(--font-display),sans-serif;font-weight:600;font-size:22px}.sye-bake p{margin:4px 0 0;color:var(--soft)}
+.sye-bake .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-size:16px;text-decoration:none}
+.sye-moreh{font-size:clamp(24px,3vw,32px);margin-top:52px}
+.sye-all{font-weight:800;color:var(--ink)}
+.scistep{display:inline-block;margin-top:8px;font-weight:800;font-size:14px;color:var(--ink)}

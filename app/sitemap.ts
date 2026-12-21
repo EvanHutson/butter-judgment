@@ -4,6 +4,7 @@ import { SITE } from '@/lib/site';
 import { R } from '@/lib/bj';
 import { SEASONS } from '@/lib/seasons';
 import { CC } from '@/lib/copycat';
+import { SCIENCE_VIDEOS } from '@/lib/science-videos';
 import { fixPages, fixFor, swapPages, stylePages } from '@/lib/seo';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(CC as Record<string, any>).map(C => ({ url: `${SITE.url}/copycat/${C.slug}`, lastModified: now, priority: 0.8 })),
     ...Object.keys(R).filter(id => fixFor(id).length).map(id => ({ url: `${SITE.url}/fix/${id}`, lastModified: now, priority: 0.6 })),
     ...fixPages().map(p => ({ url: `${SITE.url}/fix/${p.id}/${p.slug}`, lastModified: now, priority: 0.6 })),
+    ...SCIENCE_VIDEOS.map(v => ({ url: `${SITE.url}/science/${v.slug}`, lastModified: now, priority: 0.7 })),
     ...swapPages().map(p => ({ url: `${SITE.url}/swaps/${p.g}/${p.slug}`, lastModified: now, priority: 0.6 })),
   ];
 }
