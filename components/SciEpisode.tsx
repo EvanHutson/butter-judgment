@@ -50,6 +50,7 @@ export default function SciEpisode({ v, cast }: { v: SV; cast: [string, string, 
   };
 
   return (
+    <>
     <div className="sye-ep">
       <div className="sye-player">
         <div className="scibox">
@@ -80,12 +81,13 @@ export default function SciEpisode({ v, cast }: { v: SV; cast: [string, string, 
           </li>
         ))}</ol>
       </div>
+    </div>
       <div className="sye-cast">
         <h2>Meet the cast</h2>
         <p className="lede2">The ingredients doing the work in this bake. Whoever is on stage in the step you’re watching lights up.</p>
         <div className="cast">{cast.map(x => <div key={x[0]} className={onCourt.has(x[0]) ? 'on' : undefined}>
           {onCourt.has(x[0]) && <span className="live">In this step</span>}<b>{x[0]}</b><i>{x[1]}</i><p>{x[2]}</p></div>)}</div>
       </div>
-    </div>
+    </>
   );
 }

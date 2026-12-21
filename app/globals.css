@@ -828,7 +828,8 @@ li .rbadge{font-size:12px;padding:1px 7px;vertical-align:1px}
 .sye-ep{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
 .sye-player{max-width:340px;width:100%;margin:0 auto}
 @media(min-width:860px){.sye-ep{grid-template-columns:minmax(260px,340px) minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-items:start}
-  .sye-player{position:sticky;top:96px;margin:0}.sye-cast{grid-column:1/-1}}
+  .sye-player{position:sticky;top:96px;margin:0}}
+.sye-cast{margin-top:48px}
 .sye-steps h2,.sye-cast h2{font-size:clamp(24px,3vw,32px)}
 .sye-hint{color:var(--soft);margin:6px 0 14px;font-size:15px}
 .sye-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
